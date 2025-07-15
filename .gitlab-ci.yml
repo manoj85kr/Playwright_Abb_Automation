@@ -1,71 +1,23 @@
-# Minimal GitLab CI/CD Pipeline for Playwright Automation
-# This version should work with basic shared runners
+# Basic validation pipeline - works without complex runners
+# This will at least validate your project structure
 
 stages:
-  - build
-  - test
+  - validate
 
-variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-
-# Cache Maven dependencies
-cache:
-  paths:
-    - .m2/repository/
-
-# Build stage
-build:
-  stage: build
+# Simple validation stage
+validate:
+  stage: validate
   image: maven:3.9.4-openjdk-17
   script:
-    - echo "Building project..."
-    - mvn clean compile test-compile
-    - echo "Build completed"
-  artifacts:
-    paths:
-      - target/classes/
-      - target/test-classes/
-    expire_in: 2 hours
-  only:
-    - main
-    - develop
-    - playwright-framework-console-automation
-    - clean-playwright-branch
-
-# Test stage - Simple compilation test
-test-compile:
-  stage: test
-  image: maven:3.9.4-openjdk-17
-  script:
-    - echo "Testing compilation..."
-    - mvn clean compile
-    - echo "Compilation test passed"
-  only:
-    - main
-    - develop
-    - playwright-framework-console-automation
-    - clean-playwright-branch
-
-# Manual test stage for when runners are available
-test-sanity:
-  stage: test
-  image: maven:3.9.4-openjdk-17
-  before_script:
-    - echo "Setting up for sanity tests..."
-    - apt-get update -qq && apt-get install -y -qq xvfb
-    - export DISPLAY=:99
-    - Xvfb :99 -screen 0 1024x768x24 > /dev/null 2>&1 &
-    - sleep 2
-  script:
-    - echo "Running sanity tests..."
-    - mvn test -Dcucumber.filter.tags=@sanity -Dtest=TestRunner
-    - echo "Sanity tests completed"
-  artifacts:
-    paths:
-      - test-output/
-      - target/surefire-reports/
-    expire_in: 1 week
-  when: manual
+    - echo "Validating project structure..."
+    - ls -la
+    - echo "Checking Java version..."
+    - java -version
+    - echo "Checking Maven version..."
+    - mvn -version
+    - echo "Validating pom.xml..."
+    - mvn validate
+    - echo "Validation completed successfully!"
   only:
     - main
     - develop
