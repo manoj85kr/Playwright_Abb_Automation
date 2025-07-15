@@ -1,0 +1,11 @@
+Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
+1,"What will be the monthly EMI if I take a home loan of $200000, for a duration of 20 years and an interest rate of 6%?",emi_calculator,loan_type:home loan|loan_amount:$200000|loan_tenure:20 years|loan_interest_rate:6%,,,
+2,What will be the monthly EMI if I take a personal loan of $15000 for 3 years at an interest rate of 11.5%?,emi_calculator,loan_type:personal loan|loan_amount:$15000|loan_tenure:3 years|loan_interest_rate:11.5%,,,
+3,What will be the monthly EMI if I take a personal loan of $20000 for a tenure of 2 years at an interest rate of 12%?,emi_calculator,loan_type:personal loan|loan_amount:$20000|loan_tenure:2 years|loan_interest_rate:12%,,,
+4,What will be the monthly EMI if I take a personal loan of INR 200000 for a tenure of 2 years at an interest rate of 12%?,emi_calculator,loan_type:personal loan|loan_amount:INR 200000|loan_tenure:2 years|loan_interest_rate:12%,,,
+5,What will be the monthly EMI if I take a personal loan of Rs 200000 for a period of 2 years at an interest rate of 12%?,emi_calculator,loan_type:personal loan|loan_amount:Rs 200000|loan_tenure:2 years|loan_interest_rate:12%,,,
+6,What will be the monthly EMI if I take a personal loan worth $20000 for a tenure of 2 years with an interest rate of 12%?,emi_calculator,loan_type:personal loan|loan_amount:$20000|loan_tenure:2 years|loan_interest_rate:12%,,,
+7,"What would be the EMI for a car loan of $25000, with a tenure of 3 years and interest rate of 7.5%?",emi_calculator,loan_type:car loan|loan_amount:$25000|loan_tenure:3 years|loan_interest_rate:7.5%,,,
+8,"What would be the EMI for a personal loan of Rs 100000, with tenure of 2 years and interest rate of 12%?",emi_calculator,loan_type:personal loan|loan_amount:Rs 100000|loan_tenure:2 years|loan_interest_rate:12%,,,
+9,"What would be the monthly EMI for a loan amount of $15000, with tenure of 8 years and interest rate of 5%?",emi_calculator,loan_amount:$15000|loan_tenure:8 years|loan_interest_rate:5%,,,
+10,What would be the monthly EMI if I borrow Rs 300000 as a personal loan for a tenure of 4 years at an interest rate of 10%?,emi_calculator,loan_type:personal loan|loan_amount:Rs 300000|loan_tenure:4 years|loan_interest_rate:10%,,,

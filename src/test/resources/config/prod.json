@@ -1,0 +1,50 @@
+{
+  "browser": "chromium",
+  "headless": true,
+  "timeout": 45000,
+  "baseUrl": "https://console.gupshup.io/unified/login",
+  "username": "prod-admin@company.com",
+  "password": "ProdPassword123",
+  "project": "Production_Project",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "videoRecording": false,
+  "screenshotOnFailure": true,
+  "parallel": true,
+  "threadCount": 4,
+  "retryCount": 1,
+  "implicitWait": 15,
+  "pageLoadTimeout": 45,
+  "scriptTimeout": 45,
+  "downloadPath": "./Downloads",
+  "reportsPath": "./test-output",
+  "screenshotsPath": "./test-output/screenshots",
+  "videosPath": "./test-output/videos",
+  "logsPath": "./logs",
+  "email": {
+    "enabled": true,
+    "smtpHost": "smtp.company.com",
+    "smtpPort": 587,
+    "username": "automation@company.com",
+    "password": "secure_password",
+    "recipients": ["qa-team@company.com", "dev-team@company.com"],
+    "subject": "Production Test Execution Report"
+  },
+  "testData": {
+    "defaultProject": "Production_Project",
+    "defaultOrganization": "Production Org",
+    "testFiles": {
+      "catalog": "src/test/resources/files/Catalogue.zip",
+      "teachFile": "src/test/resources/files/Teach_Screen/200_Utterances_Of_Combination_FAQ_Non_FAQ.csv"
+    }
+  },
+  "features": {
+    "captchaHandling": true,
+    "videoRecording": false,
+    "screenshotCapture": true,
+    "parallelExecution": true,
+    "retryFailedTests": false
+  }
+} 

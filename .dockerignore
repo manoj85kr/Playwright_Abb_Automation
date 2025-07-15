@@ -1,0 +1,78 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+target/
+build/
+out/
+*.jar
+*.war
+*.ear
+
+# Test outputs
+test-output/
+screenshots/
+videos/
+logs/
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Documentation
+*.md
+docs/
+
+# Backup files
+backup_*/
+legacy_backup/
+
+# Docker files (except Dockerfile)
+docker-compose*.yml
+.dockerignore
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Maven wrapper (optional)
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# IDE specific
+.settings/
+.project
+.classpath 

@@ -1,0 +1,50 @@
+{
+  "browser": "chromium",
+  "headless": false,
+  "timeout": 30000,
+  "baseUrl": "https://qa-unified.smsgupshup.dev/unified/login",
+  "username": "AI-admin@mailinator.com",
+  "password": "A!Admin5",
+  "project": "QA_Proj",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "videoRecording": true,
+  "screenshotOnFailure": true,
+  "parallel": false,
+  "threadCount": 1,
+  "retryCount": 2,
+  "implicitWait": 10,
+  "pageLoadTimeout": 30,
+  "scriptTimeout": 30,
+  "downloadPath": "./Downloads",
+  "reportsPath": "./test-output",
+  "screenshotsPath": "./test-output/screenshots",
+  "videosPath": "./test-output/videos",
+  "logsPath": "./logs",
+  "email": {
+    "enabled": false,
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": 587,
+    "username": "reports@company.com",
+    "password": "app_password",
+    "recipients": ["team@company.com"],
+    "subject": "Test Execution Report - QA Environment"
+  },
+  "testData": {
+    "defaultProject": "QA_Proj",
+    "defaultOrganization": "Test Org",
+    "testFiles": {
+      "catalog": "src/test/resources/files/Catalogue.zip",
+      "teachFile": "src/test/resources/files/Teach_Screen/200_Utterances_Of_Combination_FAQ_Non_FAQ.csv"
+    }
+  },
+  "features": {
+    "captchaHandling": true,
+    "videoRecording": true,
+    "screenshotCapture": true,
+    "parallelExecution": false,
+    "retryFailedTests": true
+  }
+} 

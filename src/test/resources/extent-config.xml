@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <!-- report theme -->
+        <theme>dark</theme>
+        
+        <!-- document encoding -->
+        <encoding>UTF-8</encoding>
+        
+        <!-- protocol for script and stylesheets -->
+        <protocol>https</protocol>
+        
+        <!-- title of the document -->
+        <documentTitle>Unified Console AI Admin - Test Execution Report</documentTitle>
+        
+        <!-- report name -->
+        <reportName>Automation Test Results</reportName>
+        
+        <!-- report headline -->
+        <reportHeadline>Unified Console AI Admin Test Execution Report</reportHeadline>
+        
+        <!-- global date format override -->
+        <dateFormat>MMM dd, yyyy HH:mm:ss</dateFormat>
+        
+        <!-- global time format override -->
+        <timeFormat>HH:mm:ss</timeFormat>
+        
+        <!-- dashboard configuration -->
+        <dashboard>
+            <title>Test Execution Dashboard</title>
+            <heading>Unified Console AI Admin Test Results</heading>
+        </dashboard>
+        
+        <!-- custom javascript -->
+        <scripts>
+            <![CDATA[
+                $(document).ready(function() {
+                    $('.logo').html('<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDdiZmYiLz48dGV4dCB4PSIxMDAiIHk9IjMwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VbmlmaWVkIENvbnNvbGUgQUkgQWRtaW48L3RleHQ+PC9zdmc+" />');
+                    
+                    // Update dashboard labels to show Tests instead of Features
+                    $('.dashboard-view .card-title:contains("Features")').text('Tests');
+                    $('.dashboard-view .card-title:contains("Scenarios")').text('Log Events');
+                    
+                    // Update footer text
+                    $('.card-footer small:contains("features passed")').text('tests passed');
+                    $('.card-footer small:contains("features failed")').text('tests failed');
+                    
+                    // Auto-switch to dashboard view on page load
+                    setTimeout(function() {
+                        toggleView('dashboard-view');
+                    }, 100);
+                });
+            ]]>
+        </scripts>
+        
+        <!-- custom styles -->
+        <styles>
+            <![CDATA[
+                .logo { text-align: center; }
+                .badge { background-color: #007bff; }
+                .test-status.pass { background-color: #28a745; }
+                .test-status.fail { background-color: #dc3545; }
+                .test-status.skip { background-color: #ffc107; }
+                .dashboard-view .card-title { font-weight: bold; }
+                .dashboard-view .card-body { padding: 1rem; }
+                .dashboard-view { display: block !important; }
+                .test-view { display: none !important; }
+                
+                /* Bootstrap theme enhancements */
+                .card { border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+                .card-header { background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white; }
+                .card-body { background: #f8f9fa; }
+                .text-pass { color: #28a745 !important; }
+                .text-fail { color: #dc3545 !important; }
+                .btn-primary { background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); border: none; }
+                .btn-primary:hover { background: linear-gradient(135deg, #0056b3 0%, #004085 100%); }
+                .navbar { background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); }
+                .side-nav { background: #343a40; }
+                .side-nav-menu li a { color: #fff; }
+                .side-nav-menu li a:hover { background: #495057; }
+            ]]>
+        </styles>
+    </configuration>
+</extentreports> 

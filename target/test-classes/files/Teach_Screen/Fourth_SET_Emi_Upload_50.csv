@@ -1,0 +1,11 @@
+Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
+31,"Calculate the EMI for an education loan of $30000, with tenure of 4 years and interest rate of 6%.",emi_calculator,,,,
+32,"Calculate the EMI for an education loan of $50000, with a tenure of 4 years and interest rate of 5.5%.",emi_calculator,,,,
+33,"Calculate the EMI on a personal loan of Rs 100000, for a tenure of 2 years and an interest rate of 12%.",emi_calculator,,,,
+34,"Calculate the monthly EMI for a business loan of $1000000, with a tenure of 10 years and an interest rate of 8%.",emi_calculator,,,,
+35,"Calculate the monthly EMI for a business loan of $1000000, with a tenure of 15 years and an interest rate of 11%.",emi_calculator,,,,
+36,"Calculate the monthly EMI for a business loan of $50000, with a tenure of 10 years and an interest rate of 10%.",emi_calculator,,,,
+37,"Calculate the monthly EMI for a business loan of 1 crore, with tenure of 10 years and interest rate of 7.5%.",emi_calculator,,,,
+38,"Calculate the monthly EMI for a education loan of Rs 1000000, with tenure of 5 years and interest rate of 9%.",emi_calculator,,,,
+39,"Calculate the monthly EMI for a home loan of $200000, with a tenure of 20 years and an interest rate of 6.5%.",emi_calculator,,,,
+40,"Calculate the monthly EMI for a home loan of $200000, with tenure of 10 years and interest rate of 6%.",emi_calculator,,,,

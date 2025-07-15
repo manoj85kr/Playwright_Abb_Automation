@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  playwright-automation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - GITLAB_PRIVATE_TOKEN=${GITLAB_PRIVATE_TOKEN:-}
+        - CI_JOB_TOKEN=${CI_JOB_TOKEN:-}
+        - GITLAB_USER_EMAIL=${GITLAB_USER_EMAIL:-}
+    image: playwright-automation:latest
+    container_name: playwright-automation-amd64
+    platform: linux/amd64
+    environment:
+      - TESTMO_COOKIES=${TESTMO_COOKIES:-testmo_mix={"treeVisible":false,"treeWidth":250,"detailsWidth":840}; testmo_sidebar={"forceCollapsed":true,"userStatePreference":"expanded","compactMenu":false}; testmo_session=eyJpdiI6IjJRb0h2bDZUaXhnaEUrRzMvZmw3S0E9PSIsInZhbHVlIjoiRisvY1hZdFl3Z29iaHM5dWtqakkwcWlYTVdLemtlbEpYU0FiNyttZkpWWCswbk95bWl2Zm1PZW5KWDlLYkJPSkJZSEZnWUJVRG5kaW5ycUJBbS9ubmgvam5ZRjBwSjNKWFdPdlQyUnBZWFhIWWxZZGppazJuSHhjd1BWeTNCZk8iLCJtYWMiOiI2NzJiNWI0NjM2MWZlYjZlNzkzZjIwNGVjNTQwMWEzZjU4ODYxOTUzZDgyMTYyOTlkNDgzYjU0NDYwYzY3YmViIiwidGFnIjoiIn0%3D; testmo_iframe=eyJpdiI6IlBsTlVKL2ZVQ3VhR2xtUkcxM1Y4S1E9PSIsInZhbHVlIjoiM0xFaE1DbU50VXpMTEdYOE5YN0Uyd1dicjNjNzJIQ1IvTW5pZHBpU005dFNsTGJoTHFUdHh1dm9NY2o0TGxsZVkxWnRpanlEamhvbEVTRkRaNExWTzZmWXJOTjhUSUNLVk84UUpHdzFUVWlqNllNdlJDVzlESnpZbFd0aCtwREgiLCJtYWMiOiIxMjAyMzg4NzBjZDY1YzBlOTQ1NmIwMTY4YTI4Nzk2NDQ1NTY4YmE5ODM4NzcyYmRmMzM2ZmJjZjMyY2NmNDBiIiwidGFnIjoiIn0%3D}
+      - audience=oauth-automation
+      - console_auth_url_ext=https://console-be-da-ext.smsgupshup.dev
+      - console_auth_url_int=https://console-be-da-int.smsgupshup.dev
+      - console_password=Gupshup@123
+      - console_url=https://console-be-da.smsgupshup.dev
+      - console_user=eks@gupshup.io
+      - cucumber.filter.tags=@Api and @Console
+      - DB_HOST=wass1-mysql.cluster-cxkqykw4of35.ap-south-1.rds.amazonaws.com
+      - DB_NAME=wass_console-be-da
+      - DB_PASSWORD=TheR0ck.2024
+      - DB_USERNAME=devops
+      - environment=console
+      - HOST=https://console-be-da-ext.smsgupshup.dev
+      - PHONE_NUMBER=919355044894
+      - REDIS_HOST=console-be-da-ec-dev-ec-cluster-ynthlm.serverless.aps1.cache.amazonaws.com
+      - REDIS_PASSWORD=EawnUmOnd2024012
+      - RMQ_HOST=10.232.159.3
+      - RMQ_PASSWORD=EawnUmOnd
+      - RMQ_QUEUE_NAME=k8s-ss-automation-q
+      - RMQ_USERNAME=rmq_readwrite
+      - RUN_PRECONDITIONS=true
+      - SERVICE_HOST=console-be-da-ext.smsgupshup.dev
+      - PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=0
+    volumes:
+      - ./test-output:/app/test-output
+      - ./screenshots:/app/screenshots
+      - ./videos:/app/videos
+      - ./logs:/app/logs
+      - ./src:/app/src
+    ports:
+      - "8080:8080"
+    networks:
+      - automation-network
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+networks:
+  automation-network:
+    driver: bridge 

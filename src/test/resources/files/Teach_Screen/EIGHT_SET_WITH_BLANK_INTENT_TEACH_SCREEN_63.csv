@@ -1,0 +1,11 @@
+Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
+71,"Can you calculate the monthly EMI for a personal loan of $15000, with a tenure of 2 years and an interest rate of 12%?",,loan_type:personal loan|loan_amount:$15000|loan_tenure:2 years|loan_interest_rate:12%,,,
+72,"Can you calculate the monthly EMI for an education loan of $50000, with tenure of 10 years and interest rate of 7%?",,loan_type:education loan|loan_amount:$50000|loan_tenure:10 years|loan_interest_rate:7%,,,
+73,Can you help me calculate the EMI for a business loan of Rs 2000000 for 5 years at an interest rate of 15%?,,loan_type:business loan|loan_amount:Rs 2000000|loan_tenure:5 years|loan_interest_rate:15%,,,
+74,"Can you help me calculate the EMI for a car loan of Rs 700000, with tenure of 5 years and interest rate of 9.5%?",,loan_type:car loan|loan_amount:Rs 700000|loan_tenure:5 years|loan_interest_rate:9.5%,,,
+75,"Can you help me calculate the EMI for a car loan of Rs 800000, with a tenure of 5 years and an interest rate of 9%?",,loan_type:car loan|loan_amount:Rs 800000|loan_tenure:5 years|loan_interest_rate:9%,,,
+76,"Can you help me calculate the EMI for a home loan of Rs 1000000, with tenure of 10 years and interest rate of 9%?",,loan_type:home loan|loan_amount:Rs 1000000|loan_tenure:10 years|loan_interest_rate:9%,,,
+77,"Can you help me calculate the EMI for a personal loan of $20000, with tenure of 2 years and an interest rate of 12%?",,loan_type:personal loan|loan_amount:$20000|loan_tenure:2 years|loan_interest_rate:12%,,,
+78,"Can you help me calculate the EMI for a personal loan of Rs 1000000, with tenure of 4 years and interest rate of 9%?",,loan_type:personal loan|loan_amount:Rs 1000000|loan_tenure:4 years|loan_interest_rate:9%,,,
+79,"Can you help me calculate the EMI for an education loan of $5000, with a tenure of 2 years and an interest rate of 6%?",,loan_type:education loan|loan_amount:$5000|loan_tenure:2 years|loan_interest_rate:6%,,,
+80,"Can you help me calculate the EMI for an education loan of $5000, with a tenure of 4 years and an interest rate of 6%?",,loan_type:education loan|loan_amount:$5000|loan_tenure:4 years|loan_interest_rate:6%,,,

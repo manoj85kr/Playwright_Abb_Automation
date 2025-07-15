@@ -1,0 +1,10 @@
+Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
+22,"Calculate the EMI for a loan amount of $15000, for a period of 4 years at an interest rate of 11%.",emi_calculator,,,,
+23,"Calculate the EMI for a personal loan of $15000, with a tenure of 3 years and an interest rate of 11%.",emi_calculator,,,,
+24,"Calculate the EMI for a personal loan of $15000, with a tenure of 3 years and an interest rate of 15%.",emi_calculator,,,,
+25,"Calculate the EMI for a personal loan of $20000, with a tenure of 2 years and an interest rate of 12%.",emi_calculator,,,,
+26,"Calculate the EMI for a personal loan of $20000, with a tenure of 4 years and an interest rate of 12%.",emi_calculator,,,,
+27,"Calculate the EMI for a personal loan of $25000, with tenure of 3 years and interest rate of 10%.",emi_calculator,,,,
+28,"Calculate the EMI for a personal loan of $25000, with tenure of 3 years and interest rate of 11%.",emi_calculator,,,,
+29,"Calculate the EMI for a personal loan of Rs 100000, with tenure of 2 years and interest rate of 12%.",emi_calculator,,,,
+30,"Calculate the EMI for a personal loan of Rs 1000000, with a tenure of 2 years and an interest rate of 12%.",emi_calculator,,,,

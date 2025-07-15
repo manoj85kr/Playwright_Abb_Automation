@@ -1,0 +1,12 @@
+Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
+11,"Calculate the EMI for a home loan of $200000, with a tenure of 20 years and interest rate of 6%.",emi_calculator,,,,
+12,"Calculate the EMI for a home loan of $200000, with tenure of 10 years and interest rate of 6%.",emi_calculator,,,,
+13,"Calculate the EMI for a home loan of $200000, with tenure of 20 years and interest rate of 6%.",emi_calculator,,,,
+14,"Calculate the EMI for a home loan of $300000, with tenure of 20 years and interest rate of 5%.",emi_calculator,,,,
+15,"Calculate the EMI for a home loan of $300000, with tenure of 20 years and interest rate of 7.8%.",emi_calculator,,,,
+16,Calculate the EMI for a home loan of Rs 1000000 with a tenure of 15 years and an interest rate of 7.5%.,emi_calculator,,,,
+17,"Calculate the EMI for a home loan of Rs 1000000, with a tenure of 10 years and an interest rate of 9%.",emi_calculator,,,,
+18,"Calculate the EMI for a home loan of Rs 1000000, with a tenure of 15 years and an interest rate of 9%.",emi_calculator,,,,
+19,"Calculate the EMI for a home loan of Rs 1000000, with tenure of 15 years and an interest rate of 9%.",emi_calculator,,,,
+20,"Calculate the EMI for a home loan of Rs 1000000, with tenure of 20 years and interest rate of 9%.",emi_calculator,,,,
+21,"Calculate the EMI for a home loan of Rs 1000000, with tenure of 20 years and interest rate of 9.5%.",emi_calculator,,,,
