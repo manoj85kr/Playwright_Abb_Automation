@@ -27,7 +27,7 @@ Feature: Verify user able to create a generic workspace with content,Intent,Enti
     And the user saves and trains the intent
     Then the intent should be created successfully
     And the user skips to the next step
-    Then the workspace status should be "Ready"
+    Then the workspace Intent status should be "Ready"
     When the user navigates to the Entities tab
     And the user clicks on Create Entity button
     And the user fills the entity form with name "Order_Item" and description "Item to be ordered"
@@ -38,7 +38,7 @@ Feature: Verify user able to create a generic workspace with content,Intent,Enti
     And the user adds root value "pizza"
     And the user adds accepted values "burger;pasta;salad"
     And the user sets regex pattern "^[0-9]{10}$"
-    Then the workspace status should be "Ready"
+    Then the workspace entity status should be "Ready"
     When the user navigates to the Teach tab
    	And the user fills the Teach utterance field with "What are some of the conversational tools offered by Gupshup?"
     And the user clicks on Teach add button

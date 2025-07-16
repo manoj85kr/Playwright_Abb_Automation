@@ -5,6 +5,7 @@ import com.automation.locators.Teach_Screen_Locators;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import org.apache.logging.log4j.LogManager;
@@ -81,7 +82,9 @@ public class QNAGenerationPage extends BasePage {
 	public boolean clickGenerateButton() {
 		try {
 			logger.info("Clicking Generate button");
-			return clickIfVisible(QNA_Generator_Locators.generateButton);
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Generate")).click();
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+			return true;
 		} catch (Exception e) {
 			logger.error("Failed to click Generate button", e);
 			return false;
@@ -119,6 +122,7 @@ public class QNAGenerationPage extends BasePage {
 	public boolean isQNAGenerateProgressLoaderVisible() {
 		try {
 			logger.info("Checking for QNA Generate Progress Loader");
+			page.waitForTimeout(3000);
 			return waitForElementInvisible(QNA_Generator_Locators.QNAGenerateProgressLoader);
 //			return isDisplayed(QNA_Generator_Locators.QNAGenerateProgressLoader);
 		} catch (Exception e) {

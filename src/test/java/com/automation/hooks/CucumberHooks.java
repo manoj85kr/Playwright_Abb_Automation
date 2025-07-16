@@ -16,6 +16,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Cucumber hooks for browser setup and teardown.
@@ -25,6 +27,10 @@ public class CucumberHooks {
     private static final Logger logger = LogManager.getLogger(CucumberHooks.class);
     private final PageProvider pageProvider;
     private Page page;
+    
+    // Retry mechanism for Cucumber scenarios
+    private static final int maxRetryCount = 2;
+    private static final ConcurrentHashMap<String, AtomicInteger> scenarioRetryCounters = new ConcurrentHashMap<>();
 
     /**
      * Constructor for PicoContainer dependency injection.
@@ -43,6 +49,15 @@ public class CucumberHooks {
     @BeforeMethod
 	@Before(order = 0)
     public void beforeScenario(Scenario scenario) {
+        String scenarioKey = getScenarioKey(scenario);
+        AtomicInteger retryCounter = scenarioRetryCounters.computeIfAbsent(scenarioKey, k -> new AtomicInteger(0));
+        int currentRetryCount = retryCounter.get();
+        
+        if (currentRetryCount > 0) {
+            logger.info("Retrying scenario: {} (Attempt {}/{})", 
+                       scenario.getName(), currentRetryCount + 1, maxRetryCount + 1);
+        }
+        
         logger.info("Starting scenario: " + scenario.getName());
         // Create output directories if they don't exist
         try {
@@ -64,14 +79,45 @@ public class CucumberHooks {
      */
     @AfterMethod
 	public void afterScenario(Scenario scenario) {
+        String scenarioKey = getScenarioKey(scenario);
+        AtomicInteger retryCounter = scenarioRetryCounters.get(scenarioKey);
+        
         logger.info("Finishing scenario: " + scenario.getName() + ", Status: " + scenario.getStatus());
 
         // Take a screenshot if the scenario failed
         if (scenario.isFailed()) {
             takeScreenshot(scenario, "failure");
+            
+            // Handle retry logic for failed scenarios
+            if (retryCounter != null) {
+                int currentRetryCount = retryCounter.get();
+                
+                if (currentRetryCount < maxRetryCount) {
+                    retryCounter.incrementAndGet();
+                    logger.info("Scenario failed, will retry: {} (Attempt {}/{})", 
+                               scenario.getName(), currentRetryCount + 1, maxRetryCount + 1);
+                    
+                    // Don't close browser for retry - let it be reused
+                    logger.info("Keeping browser open for retry of scenario: " + scenario.getName());
+                    return; // Exit early to keep browser open
+                } else {
+                    logger.warn("Scenario: {} has reached maximum retry attempts ({})", 
+                               scenario.getName(), maxRetryCount);
+                    // Clean up retry counter for this scenario
+                    scenarioRetryCounters.remove(scenarioKey);
+                }
+            } else {
+                logger.warn("Scenario failed but no retry counter found: {}", scenario.getName());
+            }
+        } else {
+            // Scenario passed, clean up retry counter
+            if (retryCounter != null) {
+                scenarioRetryCounters.remove(scenarioKey);
+                logger.info("Scenario passed: {}", scenario.getName());
+            }
         }
 
-        // Close browser after each scenario
+        // Close browser after each scenario (only if not retrying)
         try {
             BrowserManager.closeBrowser();
             logger.info("Browser closed after scenario: " + scenario.getName());
@@ -81,7 +127,7 @@ public class CucumberHooks {
 
         logger.info("Scenario completed: " + scenario.getName());
     }
-
+    
     /**
      * Hook that runs after the last scenario to close all resources.
      */
@@ -149,5 +195,20 @@ public class CucumberHooks {
         } catch (Exception e) {
             logger.error("Error closing browser", e);
         }
+    }
+    
+    /**
+     * Get a unique key for the scenario
+     */
+    private String getScenarioKey(Scenario scenario) {
+        return scenario.getId() + "_" + scenario.getName();
+    }
+    
+    /**
+     * Reset retry counters (useful for cleanup)
+     */
+    public static void resetRetryCounters() {
+        scenarioRetryCounters.clear();
+        logger.info("Cucumber retry counters reset");
     }
 }

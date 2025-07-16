@@ -1,0 +1,232 @@
+# Created at 2025-07-17T01:31:37.253
+Exiting self fork JVM. Received SHUTDOWN command from Maven shutdown hook.
+Thread dump before exiting the process (78514@Manoj-KR.local):
+"main" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@21.0.7/java.util.Properties.enumerateStringProperties(Properties.java:1292)
+        at java.base@21.0.7/java.util.Properties.stringPropertyNames(Properties.java:1211)
+        at app//org.apache.logging.log4j.util.SystemPropertiesPropertySource.getPropertyNames(SystemPropertiesPropertySource.java:91)
+        at app//org.apache.logging.log4j.util.PropertiesUtil$Environment$$Lambda/0x00000070012de000.apply(Unknown Source)
+        at java.base@21.0.7/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+        at java.base@21.0.7/java.util.concurrent.ConcurrentSkipListMap$KeySpliterator.forEachRemaining(ConcurrentSkipListMap.java:3183)
+        at java.base@21.0.7/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+        at java.base@21.0.7/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+        at java.base@21.0.7/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+        at java.base@21.0.7/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+        at java.base@21.0.7/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+        at java.base@21.0.7/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+        at app//org.apache.logging.log4j.util.PropertiesUtil$Environment.reload(PropertiesUtil.java:491)
+        at app//org.apache.logging.log4j.util.PropertiesUtil$Environment.<init>(PropertiesUtil.java:473)
+        at app//org.apache.logging.log4j.util.PropertiesUtil$Environment.<init>(PropertiesUtil.java:448)
+        at app//org.apache.logging.log4j.util.PropertiesUtil.<init>(PropertiesUtil.java:92)
+        at app//org.apache.logging.log4j.util.PropertiesUtil.<init>(PropertiesUtil.java:84)
+        at app//org.apache.logging.log4j.util.PropertiesUtil.<init>(PropertiesUtil.java:80)
+        at app//org.apache.logging.log4j.simple.SimpleLoggerContext.<init>(SimpleLoggerContext.java:79)
+        at app//org.apache.logging.log4j.simple.SimpleLoggerContext.<clinit>(SimpleLoggerContext.java:37)
+        at app//org.apache.logging.log4j.simple.SimpleLoggerContextFactory.getContext(SimpleLoggerContextFactory.java:36)
+        at app//org.apache.logging.log4j.LogManager.getContext(LogManager.java:199)
+        at app//org.apache.logging.log4j.LogManager.getLogger(LogManager.java:599)
+        at app//com.automation.config.PlaywrightFactory.<init>(PlaywrightFactory.java:20)
+        at app//com.automation.config.PageProvider.<init>(PageProvider.java:23)
+        at java.base@21.0.7/java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(DirectMethodHandle$Holder)
+        at java.base@21.0.7/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@21.0.7/jdk.internal.reflect.DirectConstructorHandleAccessor.invokeImpl(DirectConstructorHandleAccessor.java:86)
+        at java.base@21.0.7/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+        at java.base@21.0.7/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+        at java.base@21.0.7/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+        at app//org.picocontainer.injectors.AbstractInjector.newInstance(AbstractInjector.java:145)
+        at app//org.picocontainer.injectors.ConstructorInjector$1.run(ConstructorInjector.java:342)
+        at app//org.picocontainer.injectors.AbstractInjector$ThreadLocalCyclicDependencyGuard.observe(AbstractInjector.java:270)
+        at app//org.picocontainer.injectors.ConstructorInjector.getComponentInstance(ConstructorInjector.java:364)
+        at app//org.picocontainer.injectors.AbstractInjectionFactory$LifecycleAdapter.getComponentInstance(AbstractInjectionFactory.java:56)
+        at app//org.picocontainer.behaviors.AbstractBehavior.getComponentInstance(AbstractBehavior.java:64)
+        at app//org.picocontainer.behaviors.Stored.getComponentInstance(Stored.java:91)
+        at app//org.picocontainer.DefaultPicoContainer.getInstance(DefaultPicoContainer.java:699)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:647)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:632)
+        at app//org.picocontainer.parameters.BasicComponentParameter$1.resolveInstance(BasicComponentParameter.java:118)
+        at app//org.picocontainer.parameters.ComponentParameter$1.resolveInstance(ComponentParameter.java:136)
+        at app//org.picocontainer.injectors.SingleMemberInjector.getParameter(SingleMemberInjector.java:78)
+        at app//org.picocontainer.injectors.ConstructorInjector$CtorAndAdapters.getParameterArguments(ConstructorInjector.java:309)
+        at app//org.picocontainer.injectors.ConstructorInjector$1.run(ConstructorInjector.java:335)
+        at app//org.picocontainer.injectors.AbstractInjector$ThreadLocalCyclicDependencyGuard.observe(AbstractInjector.java:270)
+        at app//org.picocontainer.injectors.ConstructorInjector.getComponentInstance(ConstructorInjector.java:364)
+        at app//org.picocontainer.injectors.AbstractInjectionFactory$LifecycleAdapter.getComponentInstance(AbstractInjectionFactory.java:56)
+        at app//org.picocontainer.behaviors.AbstractBehavior.getComponentInstance(AbstractBehavior.java:64)
+        at app//org.picocontainer.behaviors.Stored.getComponentInstance(Stored.java:91)
+        at app//org.picocontainer.DefaultPicoContainer.getInstance(DefaultPicoContainer.java:699)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:647)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:632)
+        at app//org.picocontainer.parameters.BasicComponentParameter$1.resolveInstance(BasicComponentParameter.java:118)
+        at app//org.picocontainer.parameters.ComponentParameter$1.resolveInstance(ComponentParameter.java:136)
+        at app//org.picocontainer.injectors.SingleMemberInjector.getParameter(SingleMemberInjector.java:78)
+        at app//org.picocontainer.injectors.ConstructorInjector$CtorAndAdapters.getParameterArguments(ConstructorInjector.java:309)
+        at app//org.picocontainer.injectors.ConstructorInjector$1.run(ConstructorInjector.java:335)
+        at app//org.picocontainer.injectors.AbstractInjector$ThreadLocalCyclicDependencyGuard.observe(AbstractInjector.java:270)
+        at app//org.picocontainer.injectors.ConstructorInjector.getComponentInstance(ConstructorInjector.java:364)
+        at app//org.picocontainer.injectors.AbstractInjectionFactory$LifecycleAdapter.getComponentInstance(AbstractInjectionFactory.java:56)
+        at app//org.picocontainer.behaviors.AbstractBehavior.getComponentInstance(AbstractBehavior.java:64)
+        at app//org.picocontainer.behaviors.Stored.getComponentInstance(Stored.java:91)
+        at app//org.picocontainer.DefaultPicoContainer.getInstance(DefaultPicoContainer.java:699)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:647)
+        at app//org.picocontainer.DefaultPicoContainer.getComponent(DefaultPicoContainer.java:678)
+        at app//io.cucumber.picocontainer.PicoFactory.getInstance(PicoFactory.java:64)
+        at app//io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+        at app//io.cucumber.java.JavaHookDefinition.execute(JavaHookDefinition.java:64)
+        at app//io.cucumber.core.runner.CoreHookDefinition.execute(CoreHookDefinition.java:46)
+        at app//io.cucumber.core.runner.HookDefinitionMatch.runStep(HookDefinitionMatch.java:21)
+        at app//io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+        at app//io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+        at app//io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+        at app//io.cucumber.core.runner.TestCase.run(TestCase.java:78)
+        at app//io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+        at app//io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+        at app//io.cucumber.testng.TestNGCucumberRunner$$Lambda/0x0000007001296aa8.accept(Unknown Source)
+        at app//io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+        at app//io.cucumber.core.runtime.CucumberExecutionContext$$Lambda/0x0000007001296cd0.run(Unknown Source)
+        at app//io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+        at app//io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+        at app//io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+        at app//io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+        at java.base@21.0.7/java.lang.invoke.LambdaForm$DMH/0x00000070011f8000.invokeVirtual(LambdaForm$DMH)
+        at java.base@21.0.7/java.lang.invoke.LambdaForm$MH/0x0000007001291000.invoke(LambdaForm$MH)
+        at java.base@21.0.7/java.lang.invoke.LambdaForm$MH/0x0000007001291400.invokeExact_MT(LambdaForm$MH)
+        at java.base@21.0.7/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:155)
+        at java.base@21.0.7/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@21.0.7/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+        at app//org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+        at app//org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:227)
+        at app//org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+        at app//org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:957)
+        at app//org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:200)
+        at app//org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+        at app//org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+        at app//org.testng.TestRunner$$Lambda/0x0000007001184db8.accept(Unknown Source)
+
+"Reference Handler" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@21.0.7/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+        at java.base@21.0.7/java.lang.ref.Reference.processPendingReferences(Reference.java:246)
+        at java.base@21.0.7/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:208)
+
+"Finalizer" 
+   java.lang.Thread.State: WAITING
+        at java.base@21.0.7/java.lang.Object.wait0(Native Method)
+        at java.base@21.0.7/java.lang.Object.wait(Object.java:366)
+        at java.base@21.0.7/java.lang.Object.wait(Object.java:339)
+        at java.base@21.0.7/java.lang.ref.NativeReferenceQueue.await(NativeReferenceQueue.java:48)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:158)
+        at java.base@21.0.7/java.lang.ref.NativeReferenceQueue.remove(NativeReferenceQueue.java:89)
+        at java.base@21.0.7/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:173)
+
+"Signal Dispatcher" 
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" 
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@21.0.7/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@21.0.7/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@21.0.7/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1852)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.await(ReferenceQueue.java:71)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:143)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:218)
+        at java.base@21.0.7/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+        at java.base@21.0.7/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+"surefire-forkedjvm-stream-flusher" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@21.0.7/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@21.0.7/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@21.0.7/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+        at java.base@21.0.7/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+        at java.base@21.0.7/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+"surefire-forkedjvm-command-thread" 
+   java.lang.Thread.State: RUNNABLE
+        at java.management@21.0.7/sun.management.ThreadImpl.getThreadInfo1(Native Method)
+        at java.management@21.0.7/sun.management.ThreadImpl.getThreadInfo(ThreadImpl.java:187)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.generateThreadDump(ForkedBooter.java:579)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.access$600(ForkedBooter.java:79)
+        at app//org.apache.maven.surefire.booter.ForkedBooter$4.update(ForkedBooter.java:315)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.callListeners(CommandReader.java:357)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.exitByConfiguration(CommandReader.java:367)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:330)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+"process reaper" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@21.0.7/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@21.0.7/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+        at java.base@21.0.7/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+        at java.base@21.0.7/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+        at java.base@21.0.7/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+        at java.base@21.0.7/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@21.0.7/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+        at java.base@21.0.7/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+"AppKit Thread" 
+   java.lang.Thread.State: RUNNABLE
+
+"Java2D Queue Flusher" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@21.0.7/java.lang.Object.wait0(Native Method)
+        at java.base@21.0.7/java.lang.Object.wait(Object.java:366)
+        at java.desktop@21.0.7/sun.java2d.metal.MTLRenderQueue$QueueFlusher.run(MTLRenderQueue.java:210)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+"Java2D Disposer" 
+   java.lang.Thread.State: WAITING
+        at java.base@21.0.7/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@21.0.7/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+        at java.base@21.0.7/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+        at java.base@21.0.7/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3780)
+        at java.base@21.0.7/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3725)
+        at java.base@21.0.7/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1712)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.await(ReferenceQueue.java:67)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:158)
+        at java.base@21.0.7/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:234)
+        at java.desktop@21.0.7/sun.java2d.Disposer.run(Disposer.java:145)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+"SIGTERM handler" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@21.0.7/java.io.UnixFileSystem.delete0(Native Method)
+        at java.base@21.0.7/java.io.UnixFileSystem.delete(UnixFileSystem.java:269)
+        at java.base@21.0.7/java.io.File.delete(File.java:1075)
+        at java.base@21.0.7/java.io.DeleteOnExitHook.runHooks(DeleteOnExitHook.java:81)
+        at java.base@21.0.7/java.io.DeleteOnExitHook$1.run(DeleteOnExitHook.java:50)
+        at java.base@21.0.7/java.lang.Shutdown.runHooks(Shutdown.java:130)
+        at java.base@21.0.7/java.lang.Shutdown.exit(Shutdown.java:167)
+        at java.base@21.0.7/java.lang.Terminator$1.handle(Terminator.java:51)
+        at java.base@21.0.7/jdk.internal.misc.Signal$1.run(Signal.java:218)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+"AWT-Shutdown" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@21.0.7/java.lang.Object.wait0(Native Method)
+        at java.base@21.0.7/java.lang.Object.wait(Object.java:366)
+        at java.desktop@21.0.7/sun.awt.AWTAutoShutdown.run(AWTAutoShutdown.java:310)
+        at java.base@21.0.7/java.lang.Thread.runWith(Thread.java:1596)
+        at java.base@21.0.7/java.lang.Thread.run(Thread.java:1583)
+
+
+

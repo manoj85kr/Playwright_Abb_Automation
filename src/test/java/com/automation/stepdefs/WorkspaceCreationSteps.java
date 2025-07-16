@@ -67,7 +67,7 @@ public class WorkspaceCreationSteps {
 		boolean result = workspacePage.userCreatesWorkspace();
 		Assert.assertTrue(result, "Failed to create workspace");
 	}
-	
+
 	@When("the user creates a workspace as {string}")
 	public void the_user_creates_a_workspace_custom(String Name) throws Exception {
 		boolean result = workspacePage.userCreatesWorkspace(Name);
@@ -89,6 +89,18 @@ public class WorkspaceCreationSteps {
 	@Then("the workspace status should be {string}")
 	public void the_workspace_status_should_be(String expectedStatus) throws Exception {
 		boolean result = workspacePage.isWorkspaceStatusReady();
+		Assert.assertTrue(result, "Workspace status did not become Ready");
+	}
+
+	@Then("the workspace Intent status should be {string}")
+	public void the_workspace_intent_status_should_be(String expectedStatus) throws Exception {
+		boolean result = workspacePage.isWorkspaceIntentStatusReady();
+		Assert.assertTrue(result, "Workspace status did not become Ready");
+	}
+	
+	@Then("the workspace entity status should be {string}")
+	public void the_workspace_entity_status_should_be(String expectedStatus) throws Exception {
+		boolean result = workspacePage.isWorkspaceEntityStatusReady();
 		Assert.assertTrue(result, "Workspace status did not become Ready");
 	}
 
@@ -153,7 +165,8 @@ public class WorkspaceCreationSteps {
 
 	@Then("the user should be able to see the AI Admin page")
 	public void the_user_should_be_able_to_see_the_AI_Admin_page() throws Exception {
-		// Verify that we're on the AI Admin page by checking for the Create Workspace button
+		// Verify that we're on the AI Admin page by checking for the Create Workspace
+		// button
 		boolean result = workspacePage.isDisplayed(Commerce_Workspace_Locators.createWorkspaceButton);
 		Assert.assertTrue(result, "AI Admin page is not visible - Create Workspace button not found");
 	}

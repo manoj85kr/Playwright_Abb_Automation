@@ -17,8 +17,8 @@ Feature: Verify user able to view the workspace Audit captures the workspace sta
     And the user saves and trains the intent
     Then the intent should be created successfully
     And the user skips to the next step
-    Then the workspace status should be "Ready"
-    And then navigate to the "AI Admin" menu in the side menu by clicking on it
+    Then the workspace Intent status should be "Ready"
+    And the user navigates to the AI Admin menu in the side menu by clicking on it
     And the user naviagtes to the workspace audit icon by clicking on it
     And the user observes the workspace audit tab
     And the user observes workspace name in the workspace audit tab

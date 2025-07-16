@@ -8,9 +8,9 @@ public class Generic_Workspace_Locators {
 
 	public static final String unified_Project_Drop_Down = "//*[@data-testid='sidebar-org-project-dropdown']";
 
-	public static final String unified_Project_Bot_Studio = "//*[@data-testid='sidebar-menu-item-BOTS']";
+	public static final String unified_Project_Bot_Studio = "text=Bot Studio";
 
-	public static final String unified_Project_AI_Admin = "//*[@data-testid='sidebar-menu-item-BOTS_AI_ADMIN']";
+	public static final String unified_Project_AI_Admin = "//div[normalize-space(text())='AI Admin']";
 
 	public static final String unified_Project_Create_New_WorkSpace_Home_Page = "//h2[normalize-space(text())='Workspace']";
 

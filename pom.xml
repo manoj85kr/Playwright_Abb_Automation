@@ -236,6 +236,9 @@
 				<configuration>
 					<source>${maven.compiler.source}</source>
 					<target>${maven.compiler.target}</target>
+					<compilerArgs>
+						<arg>-Xlint:-options</arg>
+					</compilerArgs>
 				</configuration>
 			</plugin>
 
@@ -245,15 +248,9 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.2</version>
 				<configuration>
-					<includes>
-						<include>**/TestRunner.java</include>
-					</includes>
-					<excludes>
-						<exclude>**/testng/*</exclude>
-						<exclude>**/*Test.java</exclude>
-						<exclude>**/*Tests.java</exclude>
-						<exclude>**/WorkspaceCreationTest.java</exclude>
-					</excludes>
+					<suiteXmlFiles>
+						<suiteXmlFile>testng.xml</suiteXmlFile>
+					</suiteXmlFiles>
 				</configuration>
 			</plugin>
 

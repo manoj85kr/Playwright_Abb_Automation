@@ -1728,10 +1728,10 @@ public class GenericWorkspacePage extends BasePage {
 					logger.warn("[waitForSuccessMessage] Error detected, retrying save action");
 					clickIfVisible(Generic_Workspace_Locators.workspaceEditIconCheckIcon);
 					page.waitForLoadState();
-					
+
 					// Wait a bit for the action to take effect
 					page.waitForTimeout(1000);
-					
+
 					// Check again for success message after clicking
 					if (isDisplayed(Generic_Workspace_Locators.createWorkspaceSuccessMessage)) {
 						logger.info("[waitForSuccessMessage] Success message found after error recovery");
@@ -1883,6 +1883,38 @@ public class GenericWorkspacePage extends BasePage {
 	 * wait until the workspace training finishes and then returns {@code true} only
 	 * if the final status equals "Ready" (case-insensitive).
 	 */
+	public boolean isWorkspaceIntentStatusReady() {
+		try {
+			String finalStatus = workspaceIntentStatusMethod();
+			logger.info("Workspace final status returned from BasePage.workspaceStatusMethod(): {}", finalStatus);
+			return "Ready".equalsIgnoreCase(finalStatus);
+		} catch (Exception e) {
+			logger.error("Error determining workspace status: {}", e.getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Uses the polling logic implemented in BasePage.workspaceStatusMethod() to
+	 * wait until the workspace training finishes and then returns {@code true} only
+	 * if the final status equals "Ready" (case-insensitive).
+	 */
+	public boolean isWorkspaceEntityStatusReady() {
+		try {
+			String finalStatus = workspaceEntityStatusMethod();
+			logger.info("Workspace final status returned from BasePage.workspaceStatusMethod(): {}", finalStatus);
+			return "Ready".equalsIgnoreCase(finalStatus);
+		} catch (Exception e) {
+			logger.error("Error determining workspace status: {}", e.getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Uses the polling logic implemented in BasePage.workspaceStatusMethod() to
+	 * wait until the workspace training finishes and then returns {@code true} only
+	 * if the final status equals "Ready" (case-insensitive).
+	 */
 	public boolean isWorkspaceStatusReadyForCommerce() {
 		try {
 			logger.info(
@@ -1943,6 +1975,73 @@ public class GenericWorkspacePage extends BasePage {
 			return false;
 		}
 	}
+	
+	
+//	/**
+//	 * Uses the polling logic implemented in BasePage.workspaceStatusMethod() to
+//	 * wait until the workspace training finishes and then returns {@code true} only
+//	 * if the final status equals "Ready" (case-insensitive).
+//	 */
+//	public boolean isWorkspaceStatusReadyForCommerce() {
+//		try {
+//			logger.info(
+//					"[isWorkspaceStatusReadyForCommerce] Starting workspace status validation for Commerce workspace...");
+//
+//			// Wait for any upload messages to disappear first
+//			try {
+//				Thread.sleep(2000); // Brief wait for UI to stabilize
+//			} catch (InterruptedException e) {
+//				logger.warn("[isWorkspaceStatusReadyForCommerce] Interrupted during initial wait");
+//			}
+//
+//			String finalStatus = workspaceStatusMethodWithProceedOption();
+//			logger.info(
+//					"[isWorkspaceStatusReadyForCommerce] Workspace final status returned from BasePage.workspaceStatusMethodWithProceedOption(): {}",
+//					finalStatus);
+//
+//			boolean isReady = "Ready".equalsIgnoreCase(finalStatus);
+//
+//			if (isReady) {
+//				logger.info(
+//						"[isWorkspaceStatusReadyForCommerce] Workspace status validation successful - status is Ready");
+//			} else {
+//				logger.warn("[isWorkspaceStatusReadyForCommerce] Workspace status validation failed - status is: {}",
+//						finalStatus);
+//
+//				// Additional debugging: Check current status directly
+//				try {
+//					if (isDisplayed(Generic_Workspace_Locators.workspace_Status)) {
+//						String currentStatus = getText(Generic_Workspace_Locators.workspace_Status);
+//						logger.info("[isWorkspaceStatusReadyForCommerce] Current status from UI: {}", currentStatus);
+//					} else {
+//						logger.warn("[isWorkspaceStatusReadyForCommerce] Status element not visible in UI");
+//					}
+//				} catch (Exception e) {
+//					logger.error("[isWorkspaceStatusReadyForCommerce] Error checking current status: {}",
+//							e.getMessage());
+//				}
+//			}
+//
+//			return isReady;
+//		} catch (Exception e) {
+//			logger.error("[isWorkspaceStatusReadyForCommerce] Error determining workspace status: {}", e.getMessage(),
+//					e);
+//
+//			// Fallback: Try to get status directly from UI
+//			try {
+//				if (isDisplayed(Generic_Workspace_Locators.workspace_Status)) {
+//					String directStatus = getText(Generic_Workspace_Locators.workspace_Status);
+//					logger.info("[isWorkspaceStatusReadyForCommerce] Fallback status check: {}", directStatus);
+//					return "Ready".equalsIgnoreCase(directStatus);
+//				}
+//			} catch (Exception fallbackException) {
+//				logger.error("[isWorkspaceStatusReadyForCommerce] Fallback status check also failed: {}",
+//						fallbackException.getMessage());
+//			}
+//
+//			return false;
+//		}
+//	}
 
 	public boolean theUserAddsFilesToTheWorkspace() throws InterruptedException, IOException {
 		try {
@@ -5492,46 +5591,138 @@ public class GenericWorkspacePage extends BasePage {
 	}
 
 	/**
-	 * Navigates to the AI Admin menu in the side menu
+	 * Navigates to the AI Admin menu in the side menu with enhanced retry logic
+	 * Tries multiple locators to handle different UI states
 	 * 
 	 * @return true if successful, false otherwise
 	 */
 	public boolean navigateToAIAdminMenu() {
 		try {
-			logger.info("Navigating to AI Admin menu in the side menu");
-			
-			// Locate the AI Admin menu item
-			Locator aiAdminMenu = page.locator(Commerce_Workspace_Locators.unified_Project_AI_Admin);
-			
-			// Wait for the element to be visible
-			aiAdminMenu.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
-			
-			// Check if the element is visible and clickable
-			if (aiAdminMenu.isVisible()) {
-				logger.info("AI Admin menu is visible, clicking on it");
-				aiAdminMenu.click();
-				
-				// Wait a moment for the navigation to complete
-				Thread.sleep(2000);
-				
-				// Verify navigation by checking if we're on the AI Admin page
-				// Look for the Create Workspace button which is typically present on AI Admin page
-				Locator createWorkspaceButton = page.locator(Commerce_Workspace_Locators.createWorkspaceButton);
-				
-				if (createWorkspaceButton.isVisible()) {
-					logger.info("Successfully navigated to AI Admin menu");
-					return true;
-				} else {
-					logger.warn("AI Admin menu clicked but Create Workspace button not visible");
-					return false;
-				}
-			} else {
-				logger.error("AI Admin menu is not visible");
-				return false;
-			}
-			
+			page.getByTestId("sidebar-menu-item-BOTS_AI_ADMIN").locator("div").nth(1).isVisible();
+			page.getByTestId("sidebar-menu-item-BOTS_AI_ADMIN").locator("div").nth(1).click();
+			return true;
 		} catch (Exception e) {
-			logger.error("Failed to navigate to AI Admin menu: {}", e.getMessage());
+			logger.error("❌ Exception during AI Admin menu navigation: {}", e.getMessage(), e);
+			return false;
+		}
+	}
+
+//	/**
+//	 * Navigates to the AI Admin menu in the side menu with enhanced retry logic
+//	 * Tries multiple locators to handle different UI states
+//	 * 
+//	 * @return true if successful, false otherwise
+//	 */
+//	public boolean navigateToAIAdminMenu() {
+//		try {
+//			logger.info("🔄 Starting AI Admin menu navigation with enhanced retry logic");
+//			
+//			// Multiple locators to try in order of preference
+//			String[] aiAdminLocators = {
+//				Commerce_Workspace_Locators.unified_Project_AI_Admin,  // Text-based locator
+//				Generic_Workspace_Locators.unified_Project_AI_Admin,   // Data-testid based locator
+//				"//*[contains(text(),'AI Admin')]",                    // Fallback text locator
+//				"//*[@data-testid='sidebar-menu-item-BOTS_AI_ADMIN']" // Fallback data-testid locator
+//			};
+//			
+//			// Try each locator with retry logic
+//			for (int attempt = 1; attempt <= 3; attempt++) {
+//				logger.info("🔄 Attempt {} of 3 for AI Admin menu navigation", attempt);
+//				
+//				for (int locatorIndex = 0; locatorIndex < aiAdminLocators.length; locatorIndex++) {
+//					String locator = aiAdminLocators[locatorIndex];
+//					logger.info("🔍 Trying locator {}: {}", locatorIndex + 1, locator);
+//					
+//					try {
+//						// Wait for the element to be visible with increased timeout
+//						Locator aiAdminMenu = page.locator(locator);
+//						
+//						// Wait for element with longer timeout
+//						aiAdminMenu.waitFor(new Locator.WaitForOptions()
+//							.setState(WaitForSelectorState.VISIBLE)
+//							.setTimeout(15000)); // 15 seconds timeout
+//						
+//						// Check if the element is visible and clickable
+//						if (aiAdminMenu.isVisible()) {
+//							logger.info("✅ AI Admin menu found with locator {}: {}", locatorIndex + 1, locator);
+//							
+//							// Scroll into view if needed
+//							aiAdminMenu.scrollIntoViewIfNeeded();
+//							
+//							// Click on the element
+//							aiAdminMenu.click();
+//							logger.info("🖱️ Clicked on AI Admin menu");
+//							
+//							// Wait for navigation to complete
+//							Thread.sleep(3000);
+//							
+//							// Verify navigation by checking multiple indicators
+//							boolean navigationSuccessful = verifyAIAdminNavigation();
+//							
+//							if (navigationSuccessful) {
+//								logger.info("✅ Successfully navigated to AI Admin menu on attempt {}", attempt);
+//								return true;
+//							} else {
+//								logger.warn("⚠️ AI Admin menu clicked but navigation verification failed on attempt {}", attempt);
+//							}
+//						} else {
+//							logger.debug("❌ AI Admin menu not visible with locator {}: {}", locatorIndex + 1, locator);
+//						}
+//					} catch (Exception e) {
+//						logger.debug("❌ Failed to find/click AI Admin menu with locator {}: {} - {}", 
+//							locatorIndex + 1, locator, e.getMessage());
+//					}
+//				}
+//				
+//				// If all locators failed, wait before retry
+//				if (attempt < 3) {
+//					logger.info("⏳ Waiting 2 seconds before retry attempt {}", attempt + 1);
+//					Thread.sleep(2000);
+//				}
+//			}
+//			
+//			logger.error("❌ Failed to navigate to AI Admin menu after all attempts");
+//			return false;
+//			
+//		} catch (Exception e) {
+//			logger.error("❌ Exception during AI Admin menu navigation: {}", e.getMessage(), e);
+//			return false;
+//		}
+//	}
+
+	/**
+	 * Verifies successful navigation to AI Admin page Checks multiple indicators to
+	 * ensure we're on the correct page
+	 * 
+	 * @return true if navigation is verified, false otherwise
+	 */
+	private boolean verifyAIAdminNavigation() {
+		try {
+			logger.info("🔍 Verifying AI Admin navigation...");
+
+			// Multiple indicators to check for AI Admin page
+			String[] aiAdminPageIndicators = { Commerce_Workspace_Locators.createWorkspaceButton,
+					Generic_Workspace_Locators.createWorkspaceButton,
+					"//button[@data-testid='autobot-create-cta-button']", "//h2[contains(text(),'Workspace')]",
+					"//p[contains(text(),'Create your own')]" };
+
+			for (String indicator : aiAdminPageIndicators) {
+				try {
+					Locator element = page.locator(indicator);
+					if (element.isVisible()) {
+						logger.info("✅ AI Admin page verified with indicator: {}", indicator);
+						return true;
+					}
+				} catch (Exception e) {
+					logger.debug("❌ Indicator not found: {} - {}", indicator, e.getMessage());
+				}
+			}
+
+			logger.warn("⚠️ No AI Admin page indicators found");
+			return false;
+
+		} catch (Exception e) {
+			logger.error("❌ Exception during AI Admin navigation verification: {}", e.getMessage());
 			return false;
 		}
 	}

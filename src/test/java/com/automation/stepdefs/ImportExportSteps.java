@@ -10,6 +10,7 @@ import com.automation.utils.TabNavigationHelper;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 import io.cucumber.java.en.And;
@@ -240,32 +241,79 @@ public class ImportExportSteps {
 		}
 	}
 
+//	@And("the user clicks on the Continue button and its in {string} status")
+//	public void the_user_clicks_on_the_Continue_button(String status) throws Exception {
+//		try {
+//			// Wait for upload to complete (shorter timeout)
+//			waitForUploadMessageToDisappear(page);
+//
+//			// Short wait for any UI updates
+//			page.waitForTimeout(1000);
+//
+//			if (page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).isVisible()) {
+//				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
+//			}
+//
+//			waitForUploadCompletion();
+//
+//			page.waitForTimeout(3000);
+//
+//			if (page.locator(Generic_Workspace_Locators.importExportFileUploadSuccessModalContinueButton).isVisible()) {
+//				page.locator(Generic_Workspace_Locators.importExportFileUploadSuccessModalContinueButton).click();
+//			}
+//
+//			page.waitForTimeout(3000);
+//
+//			Locator statusLocator = page.locator(Generic_Workspace_Locators.workspace_Status);
+//
+//			String statusWorkspace = statusLocator.textContent().trim();
+//
+//			if (status.contains(statusWorkspace)) {
+//				System.out.println("status is ready");
+//			}
+//		} catch (Exception e) {
+//			ExtentReportManager.logFail("Continue button handling failed: " + e.getMessage());
+//			// Don't throw exception - let the test continue
+//			ExtentReportManager.logInfo("Continuing with test despite Continue button issue");
+//		}
+//	}
+
 	@And("the user clicks on the Continue button and its in {string} status")
 	public void the_user_clicks_on_the_Continue_button(String status) throws Exception {
 		try {
+			String statusWorkspace = "";
 			// Wait for upload to complete (shorter timeout)
-			waitForUploadMessageToDisappear(page);
+			// waitForUploadMessageToDisappear(page);
 
-			// Short wait for any UI updates
-			page.waitForTimeout(1000);
-
-			if (page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).isVisible()) {
-				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
+			if (page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save & Train")).isVisible()) {
+				page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Save & Train")).click();
 			}
 
 			waitForUploadCompletion();
 
 			page.waitForTimeout(3000);
 
-			if (page.locator(Generic_Workspace_Locators.importExportFileUploadSuccessModalContinueButton).isVisible()) {
-				page.locator(Generic_Workspace_Locators.importExportFileUploadSuccessModalContinueButton).click();
+			if (page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Continue")).isVisible()) {
+				page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Continue")).click();
 			}
 
-			page.waitForTimeout(3000);
-
-			Locator statusLocator = page.locator(Generic_Workspace_Locators.workspace_Status);
-
-			String statusWorkspace = statusLocator.textContent().trim();
+			// Step 3: Wait for status to change with polling
+			Locator statusLocator = page.locator("text=In Progress");
+			Locator readyLocator = page.locator("text=Ready");
+			int retries = 30;
+			while (retries-- > 0) {
+				if (readyLocator.isVisible()) {
+					statusWorkspace = "Ready";
+					System.out.println("[workspaceStatusMethod] Status: Ready");
+					break;
+				} else if (statusLocator.isVisible()) {
+					System.out.println("[workspaceStatusMethod] Status: In Progress (retrying...)");
+					page.waitForTimeout(3000);
+				} else {
+					System.out.println("[workspaceStatusMethod] Status: Not found or Unknown");
+					page.waitForTimeout(3000);
+				}
+			}
 
 			if (status.contains(statusWorkspace)) {
 				System.out.println("status is ready");
@@ -339,7 +387,7 @@ public class ImportExportSteps {
 		try {
 			// Wait for upload progress message to disappear (shorter timeout)
 			waitForElementInvisible("//*[contains(text(),'Your files is being securely uploaded')]");
-			page.waitForTimeout(2000);
+			page.waitForTimeout(3000);
 		} catch (Exception e) {
 			ExtentReportManager.logInfo("Upload completion wait timed out, proceeding anyway");
 		}
@@ -743,7 +791,7 @@ public class ImportExportSteps {
 	public static void waitForUploadMessageToDisappear(Page page) {
 		try {
 			page.waitForSelector(Import_Export_Intent_Entities_Locators.uploadInProgressMessage,
-					new Page.WaitForSelectorOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(30000));
+					new Page.WaitForSelectorOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(9000));
 			ExtentReportManager.logInfo("Upload in progress message is no longer visible");
 		} catch (Exception e) {
 			ExtentReportManager.logInfo("Upload message wait timed out, proceeding anyway: " + e.getMessage());

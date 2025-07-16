@@ -5,6 +5,7 @@ import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.ElementHandle;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.BoundingBox;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -1321,40 +1322,132 @@ public class BasePage {
 		return statusWorkspace;
 	}
 
-	/**
-	 * Monitors and retrieves the workspace status after clicking Save & Train.
-	 * Handles toast messages and waits until the status becomes "Ready".
-	 *
-	 * @return The final workspace status ("Ready" or the last known status")
-	 */
 	public String workspaceStatusMethod() {
-		String statusWorkspace = "";
+		String statusWorkspace = "Unknown";
 		try {
-			if (isVisible(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train)) {
-				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
+			System.out.println("[workspaceStatusMethod] Starting Save & Train workflow...");
 
-				if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message)) {
-					page.locator(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon).click();
+			// Step 1: Click Save & Train
+			page.getByTestId("save-&-train-content-btn").click();
+			System.out.println("[workspaceStatusMethod] Clicked Save & Train");
+
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+
+			// Step 3: Wait for status to change with polling
+			Locator statusLocator = page.locator("text=In Progress");
+			Locator readyLocator = page.locator("text=Ready");
+			int retries = 30;
+			while (retries-- > 0) {
+				if (readyLocator.isVisible()) {
+					statusWorkspace = "Ready";
+					System.out.println("[workspaceStatusMethod] Status: Ready");
+					break;
+				} else if (statusLocator.isVisible()) {
+					System.out.println("[workspaceStatusMethod] Status: In Progress (retrying...)");
+					page.waitForTimeout(3000);
+				} else {
+					System.out.println("[workspaceStatusMethod] Status: Not found or Unknown");
+					page.waitForTimeout(3000);
 				}
 			}
-			Locator statusLocator = page.locator(Generic_Workspace_Locators.workspace_Status);
-			page.waitForTimeout(3000);
-			statusWorkspace = statusLocator.textContent().trim();
-			while (statusWorkspace.equalsIgnoreCase("In Progress")) {
-				statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
-				page.waitForTimeout(3000); // wait 1 second
-			}
-			// Final check after loop
-			statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
-			if (isVisible(Generic_Workspace_Locators.successMessageToastCloseButton)) {
-				page.locator(Generic_Workspace_Locators.successMessageToastCloseButton).click();
-			}
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
 		} catch (Exception e) {
-			System.err.println("Error during workspace status polling: " + e.getMessage());
+			System.err.println("[workspaceStatusMethod] Exception occurred: " + e.getMessage());
 			e.printStackTrace();
+			statusWorkspace = "Error";
 		}
 		return statusWorkspace;
 	}
+
+	public String workspaceIntentStatusMethod() {
+		String statusWorkspace = "Unknown";
+		try {
+			System.out.println("[workspaceStatusMethod] Starting Save & Train workflow...");
+
+			Locator statusLocator = page.locator("text=In Progress");
+			Locator readyLocator = page.locator("text=Ready");
+			int retries = 30;
+			while (retries-- > 0) {
+				if (readyLocator.isVisible()) {
+					statusWorkspace = "Ready";
+					System.out.println("[workspaceStatusMethod] Status: Ready");
+					break;
+				} else if (statusLocator.isVisible()) {
+					System.out.println("[workspaceStatusMethod] Status: In Progress (retrying...)");
+					page.waitForTimeout(3000);
+				} else {
+					System.out.println("[workspaceStatusMethod] Status: Not found or Unknown");
+					page.waitForTimeout(3000);
+				}
+			}
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+		} catch (Exception e) {
+			System.err.println("[workspaceStatusMethod] Exception occurred: " + e.getMessage());
+			e.printStackTrace();
+			statusWorkspace = "Error";
+		}
+		return statusWorkspace;
+	}
+
+	public String workspaceEntityStatusMethod() {
+		String statusWorkspace = "Unknown";
+		try {
+			System.out.println("[workspaceStatusMethod] Starting Save & Train workflow...");
+			page.getByTestId("save-and-train-entity").click();
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+			Locator statusLocator = page.locator("text=In Progress");
+			Locator readyLocator = page.locator("text=Ready");
+			int retries = 30;
+			while (retries-- > 0) {
+				if (readyLocator.isVisible()) {
+					statusWorkspace = "Ready";
+					System.out.println("[workspaceStatusMethod] Status: Ready");
+					break;
+				} else if (statusLocator.isVisible()) {
+					System.out.println("[workspaceStatusMethod] Status: In Progress (retrying...)");
+					page.waitForTimeout(3000);
+				} else {
+					System.out.println("[workspaceStatusMethod] Status: Not found or Unknown");
+					page.waitForTimeout(3000);
+				}
+			}
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+		} catch (Exception e) {
+			System.err.println("[workspaceStatusMethod] Exception occurred: " + e.getMessage());
+			e.printStackTrace();
+			statusWorkspace = "Error";
+		}
+		return statusWorkspace;
+	}
+
+//	public String workspaceStatusMethod() {
+//		String statusWorkspace = "";
+//		try {
+//			if (isVisible(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train)) {
+//				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
+//
+//				if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message)) {
+//					page.locator(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon).click();
+//				}
+//			}
+//			Locator statusLocator = page.locator(Generic_Workspace_Locators.workspace_Status);
+//			page.waitForTimeout(3000);
+//			statusWorkspace = statusLocator.textContent().trim();
+//			while (statusWorkspace.equalsIgnoreCase("In Progress")) {
+//				statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
+//				page.waitForTimeout(3000); // wait 1 second
+//			}
+//			// Final check after loop
+//			statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
+//			if (isVisible(Generic_Workspace_Locators.successMessageToastCloseButton)) {
+//				page.locator(Generic_Workspace_Locators.successMessageToastCloseButton).click();
+//			}
+//		} catch (Exception e) {
+//			System.err.println("Error during workspace status polling: " + e.getMessage());
+//			e.printStackTrace();
+//		}
+//		return statusWorkspace;
+//	}
 
 	/**
 	 * Monitors workspace status for entity import and returns final status. Clicks
@@ -1403,6 +1496,99 @@ public class BasePage {
 		return statusWorkspace;
 	}
 
+//	/**
+//	 * Handles workspace Save & Train with catalog upload confirmation and monitors
+//	 * status. Clicks Skip if status becomes "Ready".
+//	 *
+//	 * @return Final status of the workspace.
+//	 */
+//	public String workspaceStatusMethodWithProceedOption() {
+//		String statusWorkspace = "";
+//
+//		try {
+//			logger.info("Starting workspace status monitoring with Skip button detection...");
+//
+//			// Save & Train and proceed confirmation flow
+//			if (isVisible(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train)) {
+//				logger.info("Clicking Save & Train button...");
+//				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
+//
+//				if (isVisible(Commerce_Workspace_Locators.create_New_WorkSpace_Catalog_upload_Confirmation_popup)) {
+//					logger.info("Catalog upload confirmation popup found, clicking Proceed...");
+//					page.locator(
+//							Commerce_Workspace_Locators.create_New_WorkSpace_Catalog_upload_Confirmation_popup_Proceed_Button)
+//							.click();
+//				}
+//
+//				// Dismiss toast if present
+//				if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message)) {
+//					if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon)) {
+//						logger.info("Dismissing in-progress toast message...");
+//						page.locator(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon).click();
+//						page.waitForTimeout(1000);
+//					}
+//				}
+//			}
+//
+//			page.waitForTimeout(1000);
+//
+//			// Initial status check
+//			if (isVisible(Generic_Workspace_Locators.workspace_Status)) {
+//				statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
+//			}
+//
+//			// Polling while "In Progress" - wait for Skip button to appear
+//			int retries = 30;
+//			boolean skipButtonFound = false;
+//
+//			while ("In Progress".equalsIgnoreCase(statusWorkspace) && retries-- > 0 && !skipButtonFound) {
+//				page.waitForTimeout(1000);
+//
+//				// Check if Skip button is visible (indicates popup is ready)
+//				if (isVisible(Commerce_Workspace_Locators.create_New_WorkSpace_Review_Skip_Button)) {
+//					try {
+//						logger.info("Skip button found - clicking and completing workspace processing...");
+//						page.locator(Commerce_Workspace_Locators.create_New_WorkSpace_Review_Skip_Button).click();
+//
+//						// Brief wait for click to register
+//						page.waitForTimeout(500);
+//
+//						// Blur overlay by clicking body
+//						if (isVisible("//body")) {
+//							page.locator("//body").click(new Locator.ClickOptions().setForce(true));
+//							logger.debug("Clicked body to blur overlay");
+//						}
+//
+//						logger.info("Skip button clicked successfully - workspace processing completed");
+//						skipButtonFound = true;
+//						break;
+//					} catch (Exception e) {
+//						logger.warn("Skip button click failed: " + e.getMessage());
+//						// Continue polling - maybe it was a temporary issue
+//					}
+//				}
+//
+//				// Also check status for any changes
+//				if (isVisible(Generic_Workspace_Locators.workspace_Status)) {
+//					statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
+//					logger.debug("Current workspace status: {}", statusWorkspace);
+//				}
+//			}
+//
+//			// If Skip button was found, update status to "Ready"
+//			if (skipButtonFound) {
+//				statusWorkspace = "Ready";
+//				logger.info("Workspace processing completed - Skip button appeared and clicked");
+//			} else {
+//				logger.warn("Skip button not found within timeout period. Final status: {}", statusWorkspace);
+//			}
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//		}
+//
+//		return statusWorkspace;
+//	}
+
 	/**
 	 * Handles workspace Save & Train with catalog upload confirmation and monitors
 	 * status. Clicks Skip if status becomes "Ready".
@@ -1411,84 +1597,43 @@ public class BasePage {
 	 */
 	public String workspaceStatusMethodWithProceedOption() {
 		String statusWorkspace = "";
-
 		try {
 			logger.info("Starting workspace status monitoring with Skip button detection...");
 
-			// Save & Train and proceed confirmation flow
-			if (isVisible(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train)) {
-				logger.info("Clicking Save & Train button...");
-				page.locator(Generic_Workspace_Locators.create_New_WorkSpace_Save_Train).click();
-
-				if (isVisible(Commerce_Workspace_Locators.create_New_WorkSpace_Catalog_upload_Confirmation_popup)) {
-					logger.info("Catalog upload confirmation popup found, clicking Proceed...");
-					page.locator(
-							Commerce_Workspace_Locators.create_New_WorkSpace_Catalog_upload_Confirmation_popup_Proceed_Button)
-							.click();
-				}
-
-				// Dismiss toast if present
-				if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message)) {
-					if (isVisible(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon)) {
-						logger.info("Dismissing in-progress toast message...");
-						page.locator(Generic_Workspace_Locators.status_Inprogress_Toast_Message_Close_Icon).click();
-						page.waitForTimeout(1000);
-					}
+			if (page.getByTestId("save-&-train-content-btn").isVisible()) {
+				page.getByTestId("save-&-train-content-btn").click();
+				if (page.getByTestId("ai_autobot_create_category_btn").isVisible()) {
+					page.getByTestId("ai_autobot_create_category_btn").click();
+					page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
 				}
 			}
 
-			page.waitForTimeout(1000);
+			// Step 3: Wait for status to change with polling
+			Locator statusLocator = page.locator("text=In Progress");
+			Locator readyLocator = page.locator("text=Ready");
+			int retries = 30;
+			while (retries-- > 0) {
+				if (readyLocator.isVisible()) {
+					statusWorkspace = "Ready";
+					System.out.println("[workspaceStatusMethod] Status: Ready");
+					break;
+				} else if (statusLocator.isVisible()) {
+					System.out.println("[workspaceStatusMethod] Status: In Progress (retrying...)");
+					page.waitForTimeout(3000);
+				} else {
+					System.out.println("[workspaceStatusMethod] Status: Not found or Unknown");
+					page.waitForTimeout(3000);
+				}
+			}
+			page.waitForTimeout(2000);
+			page.getByTestId("ai_autobot_skip_review_btn").click();
 
-			// Initial status check
+			// Also check status for any changes
 			if (isVisible(Generic_Workspace_Locators.workspace_Status)) {
 				statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
+				logger.debug("Current workspace status: {}", statusWorkspace);
 			}
 
-			// Polling while "In Progress" - wait for Skip button to appear
-			int retries = 30;
-			boolean skipButtonFound = false;
-
-			while ("In Progress".equalsIgnoreCase(statusWorkspace) && retries-- > 0 && !skipButtonFound) {
-				page.waitForTimeout(1000);
-
-				// Check if Skip button is visible (indicates popup is ready)
-				if (isVisible(Commerce_Workspace_Locators.create_New_WorkSpace_Review_Skip_Button)) {
-					try {
-						logger.info("Skip button found - clicking and completing workspace processing...");
-						page.locator(Commerce_Workspace_Locators.create_New_WorkSpace_Review_Skip_Button).click();
-
-						// Brief wait for click to register
-						page.waitForTimeout(500);
-
-						// Blur overlay by clicking body
-						if (isVisible("//body")) {
-							page.locator("//body").click(new Locator.ClickOptions().setForce(true));
-							logger.debug("Clicked body to blur overlay");
-						}
-
-						logger.info("Skip button clicked successfully - workspace processing completed");
-						skipButtonFound = true;
-						break;
-					} catch (Exception e) {
-						logger.warn("Skip button click failed: " + e.getMessage());
-						// Continue polling - maybe it was a temporary issue
-					}
-				}
-
-				// Also check status for any changes
-				if (isVisible(Generic_Workspace_Locators.workspace_Status)) {
-					statusWorkspace = page.locator(Generic_Workspace_Locators.workspace_Status).textContent().trim();
-					logger.debug("Current workspace status: {}", statusWorkspace);
-				}
-			}
-
-			// If Skip button was found, update status to "Ready"
-			if (skipButtonFound) {
-				statusWorkspace = "Ready";
-				logger.info("Workspace processing completed - Skip button appeared and clicked");
-			} else {
-				logger.warn("Skip button not found within timeout period. Final status: {}", statusWorkspace);
-			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

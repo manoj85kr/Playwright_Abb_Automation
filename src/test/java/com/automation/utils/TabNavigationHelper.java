@@ -99,17 +99,34 @@ public class TabNavigationHelper extends BasePage {
 	}
 
 	/**
+	 * // * Generic method to navigate to any tab using tabSelection method // * //
+	 * * @param tabName The name of the tab to navigate to (e.g., "Content", // *
+	 * "Intents", "Entities", "Teach") //
+	 */
+//	public void navigateToTab(String tabName) {
+//		try {
+//			String tabLocator = tabSelection(tabName);
+//			page.waitForSelector(tabLocator,
+//					new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+//			page.click(tabLocator);
+//			System.out.println("Successfully navigated to " + tabName + " tab");
+//		} catch (Exception e) {
+//			System.err.println("Failed to navigate to " + tabName + " tab: " + e.getMessage());
+//			throw e;
+//		}
+//	}
+
+	/*
 	 * Generic method to navigate to any tab using tabSelection method
 	 * 
 	 * @param tabName The name of the tab to navigate to (e.g., "Content",
-	 *                "Intents", "Entities", "Teach")
+	 * "Intents", "Entities", "Teach")
 	 */
 	public void navigateToTab(String tabName) {
 		try {
-			String tabLocator = tabSelection(tabName);
-			page.waitForSelector(tabLocator,
-					new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
-			page.click(tabLocator);
+			if (page.getByText(tabName).isVisible()) {
+				page.getByText(tabName).click();
+			}
 			System.out.println("Successfully navigated to " + tabName + " tab");
 		} catch (Exception e) {
 			System.err.println("Failed to navigate to " + tabName + " tab: " + e.getMessage());

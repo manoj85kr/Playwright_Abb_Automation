@@ -1,101 +1,150 @@
-# Use OpenJDK 17 base image for ARM64 (Apple Silicon)
-FROM openjdk:17-slim
+# ARM64 Docker Image for Unified Console AI Admin Automation Framework
+# Multi-stage build for optimized image size and security
 
-# Set environment variables
-ENV MAVEN_VERSION=3.9.10 \
-    MAVEN_HOME=/usr/share/maven \
-    TESTMO_COOKIES=""
-
-# Arguments from CI/CD (optional)
-ARG CI_JOB_TOKEN
-ARG GITLAB_USER_EMAIL
-ARG TESTMO_COOKIES
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    maven \
-    wget \
-    unzip \
-    gnupg2 \
-    curl \
-    ca-certificates \
-    xdg-utils \
-    fonts-liberation \
-    libnss3 \
-    libatk-bridge2.0-0 \
-    libgtk-3-0 \
-    libasound2 \
-    libx11-xcb1 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxrandr2 \
-    libxss1 \
-    libxext6 \
-    libxfixes3 \
-    libxrender1 \
-    libxtst6 \
-    libglib2.0-0 \
-    libcups2 \
-    libdbus-1-3 \
-    libatspi2.0-0 \
-    libdrm2 \
-    libxkbcommon0 \
-    libxshmfence1 \
-    --no-install-recommends && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
-
-# Install Node.js (v18)
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt-get install -y nodejs && \
-    npm cache clean --force
+# Stage 1: Build stage with Maven
+FROM openjdk:17-jdk-slim AS builder
 
 # Set working directory
 WORKDIR /app
 
+# Install system dependencies for Maven and Playwright
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    unzip \
+    git \
+    maven \
+    && rm -rf /var/lib/apt/lists/*
+
 # Copy project files
-COPY pom.xml .
-COPY settings.xml .
+COPY pom.xml ./
+COPY settings.xml ./
 COPY src ./src
+COPY testng.xml ./
 
-# Pre-install Maven dependencies and Playwright browsers
-RUN mvn clean install -DskipTests -s settings.xml && \
-    npx playwright install --with-deps chromium firefox webkit
+# Build arguments for GitLab integration
+ARG CI_JOB_TOKEN
+ARG GITLAB_USER_EMAIL
 
-# Application/automation environment variables
-ENV audience=oauth-automation \
-    console_auth_url_ext=https://console-be-da-ext.smsgupshup.dev \
-    console_auth_url_int=https://console-be-da-int.smsgupshup.dev \
-    console_password=Gupshup@123 \
-    console_url=https://console-be-da.smsgupshup.dev \
-    console_user=eks@gupshup.io \
-    cucumber.filter.tags="@Api and @Console" \
-    DB_HOST=wass1-mysql.cluster-cxkqykw4of35.ap-south-1.rds.amazonaws.com \
-    DB_NAME=wass_console-be-da \
-    DB_PASSWORD=TheR0ck.2024 \
-    DB_USERNAME=devops \
-    environment=console \
-    HOST=https://console-be-da-ext.smsgupshup.dev \
-    PHONE_NUMBER=919355044894 \
-    privateKey=MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ...REDACTED \
-    REDIS_HOST=console-be-da-ec-dev-ec-cluster-ynthlm.serverless.aps1.cache.amazonaws.com \
-    REDIS_PASSWORD=EawnUmOnd2024012 \
-    RMQ_HOST=10.232.159.3 \
-    RMQ_PASSWORD=EawnUmOnd \
-    RMQ_QUEUE_NAME=k8s-ss-automation-q \
-    RMQ_USERNAME=rmq_readwrite \
-    RUN_PRECONDITIONS=true \
-    SERVICE_HOST=console-be-da-ext.smsgupshup.dev \
-    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
-    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=0 \
-    TESTMO_COOKIES=${TESTMO_COOKIES}
+# Environment variables
+ENV TESTMO_COOKIES=""
 
-# Create necessary directories
-RUN mkdir -p /app/test-output/videos /app/test-output/screenshots /app/logs && \
-    chmod -R 755 /app
+# Download Maven dependencies and build the project
+RUN mvn clean install -DskipTests -s settings.xml
 
-# Expose port if needed for your test framework/report
+# Copy dependencies to a separate directory for runtime
+RUN mvn dependency:copy-dependencies -DoutputDirectory=target/dependency -s settings.xml
+
+# Stage 2: Runtime stage with Playwright browsers
+FROM openjdk:17-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies for Playwright browsers
+RUN apt-get update && apt-get install -y \
+    # Required for Chromium
+    libnss3 \
+    libatk-bridge2.0-0 \
+    libdrm2 \
+    libxkbcommon0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libgbm1 \
+    libxss1 \
+    libasound2 \
+    # Required for Firefox
+    libdbus-1-3 \
+    libgtk-3-0 \
+    libgdk-pixbuf2.0-0 \
+    # Required for WebKit
+    libwoff1 \
+    libharfbuzz-icu0 \
+    libgstreamer-gl1.0-0 \
+    libgstreamer-plugins-bad1.0-0 \
+    # Additional dependencies
+    ca-certificates \
+    fonts-liberation \
+    libappindicator3-1 \
+    libasound2 \
+    libatk1.0-0 \
+    libc6 \
+    libcairo2 \
+    libcups2 \
+    libdbus-1-3 \
+    libexpat1 \
+    libfontconfig1 \
+    libgcc1 \
+    libgconf-2-4 \
+    libgdk-pixbuf2.0-0 \
+    libglib2.0-0 \
+    libgtk-3-0 \
+    libnspr4 \
+    libnss3 \
+    libpango-1.0-0 \
+    libpangocairo-1.0-0 \
+    libstdc++6 \
+    libx11-6 \
+    libx11-xcb1 \
+    libxcb1 \
+    libxcomposite1 \
+    libxcursor1 \
+    libxdamage1 \
+    libxext6 \
+    libxfixes3 \
+    libxi6 \
+    libxrandr2 \
+    libxrender1 \
+    libxss1 \
+    libxtst6 \
+    xdg-utils \
+    maven \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN groupadd -r automation && useradd -r -g automation automation
+
+# Copy built artifacts from builder stage
+COPY --from=builder /app/target/classes ./target/classes
+COPY --from=builder /app/target/test-classes ./target/test-classes
+COPY --from=builder /app/target/dependency ./target/dependency
+
+# Copy configuration files
+COPY --from=builder /app/pom.xml ./
+COPY --from=builder /app/settings.xml ./
+COPY --from=builder /app/testng.xml ./
+
+# Copy test resources
+COPY src/test/resources ./src/test/resources
+
+# Install Playwright browsers for ARM64
+RUN mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install" --batch-mode
+
+# Set ownership to automation user
+RUN chown -R automation:automation /app
+
+# Switch to non-root user
+USER automation
+
+# Set environment variables
+ENV JAVA_OPTS="-Xmx2g -Xms1g"
+ENV PLAYWRIGHT_BROWSERS_PATH="/app/.cache/ms-playwright"
+ENV DISPLAY=":99"
+ENV TESTMO_COOKIES=""
+
+# Health check to verify Java and Playwright are working
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD java -version && mvn --version || exit 1
+
+# Expose port for reports (if needed)
 EXPOSE 8080
 
 # Keep the container running
 CMD ["sh", "-c", "tail -f /dev/null"]
+
+# Alternative commands (can be overridden):
+# Run all tests: mvn test -Dtest=TestRunner
+# Run specific tag: mvn test -Dtest=TestRunner -Dcucumber.filter.tags="@regression"
+# Run with TestMo: mvn test -Dtest=TestRunner -Dtestmo.enabled=true
+# Generate reports only: mvn test -Dtest=TestRunner -Dcucumber.filter.tags="@sanity" -Dextent.reports.enabled=true

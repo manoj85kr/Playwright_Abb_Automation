@@ -10,28 +10,48 @@
 *.ipr
 *.iws
 
-# OS files
+# OS generated files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 
-# Build outputs
+# Maven build artifacts
 target/
-build/
-out/
-*.jar
-*.war
-*.ear
+!target/classes/
+!target/test-classes/
+!target/dependency/
 
 # Test outputs
 test-output/
+*.log
+*.html
+*.json
+*.xml
+
+# Reports
+reports/
+extent-reports/
+cucumber-reports/
+
+# Screenshots and videos
 screenshots/
 videos/
-logs/
 *.png
 *.jpg
 *.jpeg
 *.mp4
 *.avi
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
 
 # Node modules (if any)
 node_modules/
@@ -39,40 +59,44 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Temporary files
-*.tmp
-*.temp
-*.log
-*.pid
-*.seed
-*.pid.lock
-
-# Coverage reports
-coverage/
-*.lcov
-
-# Documentation
-*.md
-docs/
-
-# Backup files
-backup_*/
-legacy_backup/
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
 
 # Docker files (except Dockerfile)
 docker-compose*.yml
 .dockerignore
 
-# Environment files
-.env
-.env.local
-.env.*.local
+# Documentation
+README.md
+*.md
+docs/
 
-# Maven wrapper (optional)
-.mvn/wrapper/maven-wrapper.jar
-.mvn/wrapper/maven-wrapper.properties
+# CI/CD files
+.gitlab-ci.yml
+.github/
+.travis.yml
+Jenkinsfile
 
-# IDE specific
-.settings/
-.project
-.classpath 
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# Archive files
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Large files
+*.jar
+*.war
+*.ear
+
+# Allow essential XML files
+!pom.xml
+!settings.xml
+!testng.xml 
