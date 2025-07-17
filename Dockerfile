@@ -1,150 +1,104 @@
-# ARM64 Docker Image for Unified Console AI Admin Automation Framework
-# Multi-stage build for optimized image size and security
+# Use official Maven image with OpenJDK 17 for AMD64 architecture
+FROM maven:3.8.8-eclipse-temurin-17
 
-# Stage 1: Build stage with Maven
-FROM openjdk:17-jdk-slim AS builder
+# Set environment variables for the automation framework
+ENV TESTMO_COOKIES="" \
+    MAVEN_HOME=/usr/share/maven \
+    JAVA_HOME=/opt/java/openjdk \
+    PATH="/opt/java/openjdk/bin:${PATH}"
 
-# Set working directory
-WORKDIR /app
-
-# Install system dependencies for Maven and Playwright
-RUN apt-get update && apt-get install -y \
-    curl \
-    wget \
-    unzip \
-    git \
-    maven \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy project files
-COPY pom.xml ./
-COPY settings.xml ./
-COPY src ./src
-COPY testng.xml ./
-
-# Build arguments for GitLab integration
+# GitLab CI/CD arguments
 ARG CI_JOB_TOKEN
 ARG GITLAB_USER_EMAIL
 
-# Environment variables
-ENV TESTMO_COOKIES=""
+# Install system dependencies for Playwright and Chrome
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    wget \
+    curl \
+    gnupg \
+    unzip \
+    git \
+    ca-certificates \
+    fontconfig \
+    fonts-liberation \
+    libappindicator3-1 \
+    libasound2 \
+    libatk-bridge2.0-0 \
+    libatk1.0-0 \
+    libcups2 \
+    libdbus-1-3 \
+    libgdk-pixbuf2.0-0 \
+    libnspr4 \
+    libnss3 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    xdg-utils \
+    xvfb \
+    && rm -rf /var/lib/apt/lists/*
 
-# Download Maven dependencies and build the project
-RUN mvn clean install -DskipTests -s settings.xml
+# Install Node.js for Playwright browser installation
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y nodejs
 
-# Copy dependencies to a separate directory for runtime
-RUN mvn dependency:copy-dependencies -DoutputDirectory=target/dependency -s settings.xml
-
-# Stage 2: Runtime stage with Playwright browsers
-FROM openjdk:17-slim
+# Install Playwright browsers (this includes all necessary dependencies)
+RUN npx playwright install --with-deps chromium firefox webkit
 
 # Set working directory
 WORKDIR /app
 
-# Install system dependencies for Playwright browsers
-RUN apt-get update && apt-get install -y \
-    # Required for Chromium
-    libnss3 \
-    libatk-bridge2.0-0 \
-    libdrm2 \
-    libxkbcommon0 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxrandr2 \
-    libgbm1 \
-    libxss1 \
-    libasound2 \
-    # Required for Firefox
-    libdbus-1-3 \
-    libgtk-3-0 \
-    libgdk-pixbuf2.0-0 \
-    # Required for WebKit
-    libwoff1 \
-    libharfbuzz-icu0 \
-    libgstreamer-gl1.0-0 \
-    libgstreamer-plugins-bad1.0-0 \
-    # Additional dependencies
-    ca-certificates \
-    fonts-liberation \
-    libappindicator3-1 \
-    libasound2 \
-    libatk1.0-0 \
-    libc6 \
-    libcairo2 \
-    libcups2 \
-    libdbus-1-3 \
-    libexpat1 \
-    libfontconfig1 \
-    libgcc1 \
-    libgconf-2-4 \
-    libgdk-pixbuf2.0-0 \
-    libglib2.0-0 \
-    libgtk-3-0 \
-    libnspr4 \
-    libnss3 \
-    libpango-1.0-0 \
-    libpangocairo-1.0-0 \
-    libstdc++6 \
-    libx11-6 \
-    libx11-xcb1 \
-    libxcb1 \
-    libxcomposite1 \
-    libxcursor1 \
-    libxdamage1 \
-    libxext6 \
-    libxfixes3 \
-    libxi6 \
-    libxrandr2 \
-    libxrender1 \
-    libxss1 \
-    libxtst6 \
-    xdg-utils \
-    maven \
-    && rm -rf /var/lib/apt/lists/*
+# Copy Maven settings with GitLab credentials
+COPY settings.xml /app/settings.xml
 
-# Create non-root user for security
-RUN groupadd -r automation && useradd -r -g automation automation
+# Copy project files
+COPY pom.xml /app/pom.xml
+COPY src/ /app/src/
+COPY testng.xml /app/testng.xml
 
-# Copy built artifacts from builder stage
-COPY --from=builder /app/target/classes ./target/classes
-COPY --from=builder /app/target/test-classes ./target/test-classes
-COPY --from=builder /app/target/dependency ./target/dependency
+# Set environment variables for automation framework
+ENV audience=oauth-automation \
+    console_auth_url_ext=https://console-be-da-ext.smsgupshup.dev \
+    console_auth_url_int=https://console-be-da-int.smsgupshup.dev \
+    console_password=Gupshup@123 \
+    console_url=https://console-be-da.smsgupshup.dev \
+    console_user=eks@gupshup.io \
+    cucumber.filter.tags="@Api and @Console" \
+    DB_HOST=wass1-mysql.cluster-cxkqykw4of35.ap-south-1.rds.amazonaws.com \
+    DB_NAME=wass_console-be-da \
+    DB_PASSWORD=TheR0ck.2024 \
+    DB_USERNAME=devops \
+    environment=console \
+    HOST=https://console-be-da-ext.smsgupshup.dev \
+    PHONE_NUMBER=919355044894 \
+    privateKey=MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHReXRxv20FUXUJr1n+Vjd8pwCqsZS+eE8htq2VtD74w1gdWxzxaQzJxyJi33uTG313hUBu/8ItQt/DnEaQLses1N5lq8VDm16HK82Js5YunIiIUhqcDGhj/I5qYcCGGZLsMCRn0tn7l7ICLlFgqKwCDaAv4kndx+CIftDJ5ykiedNvv+TN3lVX17+kc6qfpcBedQ7hossZ6+R8oCPDJl0QSKtGUpNfrIL1KJLTN6+AtxkCWQwnCjVdxedBo2kXFA+QF9vygL9h18NKXBAo270LtvKn8YyGeb84IRwJfPIFsi310nOpgnBTk5QZcZTEbOtAAGTCiWSzuAAfh8dy3zTAgMBAAECggEAQYNfXSpYul3MCUV7O7WkW8OpOs8+SIVSYX3MZeoA5u7stOul7iHqK88N+MJdcny6If0TVvChlhE/aFQtJv5lBmDabrz1bqzBnUXU7K6xZEZXw5TBpAyipIUYk5CCjFPNPdEsXjPKrK6XhpgnoQyjw8/Pa2CNDOaC+1uEqb1aKFWA+N2D7xnbZ6STjCplgRRSxqjyd7iEp7A6WT8EqHRVAdBwq/D3hjVLKYcwPaAdDQT8LrbutOs3KWVorM9J9ACdpIsrWuNaRYwpTFAlc0eFkZxkrBDCpqjfnUVnmUvBdWA58VM/Py9/xZTYHCHdWou2sA7RN08/BuIqXgspwFaBsQKBgQD48NhfF3LYqnLem1/M4V6jE0U5JDR1b7WpG6XonaEzP9DHUD+7hXOuG3fij6GLEHRKuoYG4cd5Qn75v+PZVY2sg7txrxUv9zg4+wKydDIo2OVS2Ixp9aJB3zfTKf+qWVoN9ySGTxGru4/PtdzDgM4jhww0jjdPPfDJe6AO69CRFQKBgQDM7H7eHh7BTOS3glNf0o+R5V5wc79X3gxfRWb4wp5COcrLI8yEpPV+VTuH52OgIlooNH2Gj/18c88ZxiIf/Ka+2i+SpPFPuQbBmEblTLpb7nJbSo1sQmnuL4pcQ9oqJZkd374XhQMv4qmWMFaRazz3Tn+DR8hUdu3+kDVAp3ZARwKBgAIBbrzVY4d7WBGTDuKHrkuCDDy5nfKUQ9Jo9p05J+NR0EzKyLiqCpSMhBq/LX4BU+6GMi48A29mqb85XIyTs+B/7zKrRnBsfXd4Dj2B0iWiGbbhJ8ByyivdsIVzASxOK/uQ0iqC2JGZoT77KBwrHX4LyH1j5+4rgZUd+dwk6jlBAoGAWrDfhNW3rrylDEH1PBcnyt3D6eiP6gcvWoqQg8890vlYsoZpYNrQetSlwAO7p4cMd3ajhwX6nTVzlmiFebqK4TQWkcPFuA6e2tbVqW1HnJ/upFBePmc2El+f0C2HQ9fX58y5iBcpzet2Oi2yYjEfjiODc0o1cowfz+Vqa+6w+skCgYEA3tiWOgdLoCqWpnBhUR40OXRkZwx4BXv9dzC+mH6qU3PO0t3bT61Pzo7kyF0cfRWr/PKfrBLD2BxYqlfqeOSv0MqXIMaTafM+EwIM4CgD8nqtLTN5B5vf8A2cF0V2Jqyqq9WJ/fem7cMyk4FOZIzhFS/Q/I3YwBrSOsojEA3WVAE= \
+    REDIS_HOST=console-be-da-ec-dev-ec-cluster-ynthlm.serverless.aps1.cache.amazonaws.com \
+    REDIS_PASSWORD=EawnUmOnd2024012 \
+    RMQ_HOST=10.232.159.3 \
+    RMQ_PASSWORD=EawnUmOnd \
+    RMQ_QUEUE_NAME=k8s-ss-automation-q \
+    RMQ_USERNAME=rmq_readwrite \
+    RUN_PRECONDITIONS=true \
+    SERVICE_HOST=console-be-da-ext.smsgupshup.dev
 
-# Copy configuration files
-COPY --from=builder /app/pom.xml ./
-COPY --from=builder /app/settings.xml ./
-COPY --from=builder /app/testng.xml ./
+# Build the project with Maven (skip tests during build)
+RUN mvn clean install -DskipTests -s settings.xml
 
-# Copy test resources
-COPY src/test/resources ./src/test/resources
+# Create automation user for security
+RUN useradd -m -s /bin/bash automation && \
+    chown -R automation:automation /app
 
-# Install Playwright browsers for ARM64
-RUN mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install" --batch-mode
-
-# Set ownership to automation user
-RUN chown -R automation:automation /app
-
-# Switch to non-root user
+# Switch to automation user
 USER automation
 
-# Set environment variables
-ENV JAVA_OPTS="-Xmx2g -Xms1g"
-ENV PLAYWRIGHT_BROWSERS_PATH="/app/.cache/ms-playwright"
-ENV DISPLAY=":99"
-ENV TESTMO_COOKIES=""
+# Set working directory
+WORKDIR /app
 
-# Health check to verify Java and Playwright are working
+# Create directories for test outputs
+RUN mkdir -p /app/test-output /app/screenshots /app/reports
+
+# Health check to verify the container is running
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD java -version && mvn --version || exit 1
+    CMD ps aux | grep java || exit 1
 
-# Expose port for reports (if needed)
-EXPOSE 8080
-
-# Keep the container running
-CMD ["sh", "-c", "tail -f /dev/null"]
-
-# Alternative commands (can be overridden):
-# Run all tests: mvn test -Dtest=TestRunner
-# Run specific tag: mvn test -Dtest=TestRunner -Dcucumber.filter.tags="@regression"
-# Run with TestMo: mvn test -Dtest=TestRunner -Dtestmo.enabled=true
-# Generate reports only: mvn test -Dtest=TestRunner -Dcucumber.filter.tags="@sanity" -Dextent.reports.enabled=true
+# Default command to keep container running
+CMD ["sh", "-c", "tail -f /dev/null"] 
