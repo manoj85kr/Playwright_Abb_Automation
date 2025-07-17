@@ -1326,10 +1326,11 @@ public class BasePage {
 		String statusWorkspace = "Unknown";
 		try {
 			System.out.println("[workspaceStatusMethod] Starting Save & Train workflow...");
-
+			page.waitForTimeout(1000);
 			// Step 1: Click Save & Train
 			page.getByTestId("save-&-train-content-btn").click();
 			System.out.println("[workspaceStatusMethod] Clicked Save & Train");
+			page.waitForTimeout(1000);
 
 			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
 
@@ -2428,6 +2429,28 @@ public class BasePage {
 						.contains("Content tag created successfully");
 	}
 
+//	public boolean ContentTabNavigationEditContent(String contentTagName) {
+//		// String tagName = "AutoTag" + textGenerator();
+//		try {
+//			page.pause();
+//			page.getByTestId("save-&-train-content-btn").click();
+//			page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Select Tag")).click();
+//			page.getByTestId("autobot-create-content-tag-button").click();
+//		    page.getByTestId("autobot-categories-create-btn").click();
+//			page.getByTestId("category-tag-name-input").click();
+//			page.getByTestId("category-tag-name-input").fill(contentTagName);
+//			page.getByTestId("create_category_modal_btn").click();
+//			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+//			page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(contentTagName)).click();
+//			page.getByTestId("autobot-create-content-tag-button").click();
+//			logger.info("[createContentTag] Content tag created and selected successfully: {}", contentTagName);
+//			return true;
+//		} catch (Exception e) {
+//			logger.error("[createContentTag] Exception: " + e.getMessage(), e);
+//			return false;
+//		}
+//	}
+
 	public boolean ContentTabNavigationEditContent(String contentTagName) {
 		// String tagName = "AutoTag" + textGenerator();
 		try {
@@ -2451,21 +2474,21 @@ public class BasePage {
 				return false;
 			}
 
-			page.waitForTimeout(1000);
+			page.waitForTimeout(3000);
 
 			// 4. Open Content Tag dropdown
 			if (!clickIfVisible(Generic_Workspace_Locators.workspaceSelectContentTag)) {
 				logger.error("[createContentTag] Failed to click Content Tag dropdown");
 				return false;
 			}
-			page.waitForTimeout(1000);
+			page.waitForTimeout(3000);
 
 			// 5. Click '+ Create New Content Tag'
 			if (!clickIfVisible(Generic_Workspace_Locators.workspaceCreateNewContentTag)) {
 				logger.error("[createContentTag] Failed to click Create New Content Tag");
 				return false;
 			}
-			page.waitForTimeout(1000);
+			page.waitForTimeout(3000);
 
 			// 6. Wait for dialog to appear
 			int dialogWait = 0;
@@ -2483,7 +2506,7 @@ public class BasePage {
 				logger.error("[createContentTag] Failed to enter tag name");
 				return false;
 			}
-			Thread.sleep(1000);
+			page.waitForTimeout(3000);
 
 			// 6. Click Create
 			if (!clickIfVisible(Generic_Workspace_Locators.workspaceCreateNewContentTagPrompt_Create_Btn)) {
@@ -2495,15 +2518,15 @@ public class BasePage {
 			boolean tagSelected = false;
 			int maxWait = 10;
 			for (int i = 0; i < maxWait; i++) {
-				page.waitForTimeout(1000);
+				page.waitForTimeout(3000);
 				// Reopen dropdown if needed
 				clickIfVisible(Generic_Workspace_Locators.workspaceSelectContentTag);
-				Thread.sleep(1000);
+				page.waitForTimeout(3000);
 				String tagXpath = "//li[contains(text(),'" + contentTagName + "')]";
 				if (isDisplayed(tagXpath)) {
 					logger.info("[createContentTag] Tag found in dropdown, selecting: {}", contentTagName);
 					clickIfVisible(tagXpath);
-					page.waitForTimeout(1000);
+					page.waitForTimeout(3000);
 					tagSelected = true;
 					break;
 				}

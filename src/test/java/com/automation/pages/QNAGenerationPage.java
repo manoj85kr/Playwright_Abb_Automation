@@ -118,15 +118,23 @@ public class QNAGenerationPage extends BasePage {
 			throw e; // Unexpected error
 		}
 	}
-
+	
 	public boolean isQNAGenerateProgressLoaderVisible() {
 		try {
-			logger.info("Checking for QNA Generate Progress Loader");
-			page.waitForTimeout(3000);
-			return waitForElementInvisible(QNA_Generator_Locators.QNAGenerateProgressLoader);
-//			return isDisplayed(QNA_Generator_Locators.QNAGenerateProgressLoader);
+			logger.info("Checking for QNA Generate Progress Loader visibility");
+			
+			// Optional wait for short pause (only if truly needed)
+			page.waitForTimeout(3000); 
+			// Get the locator
+			Locator loader = page.locator(QNA_Generator_Locators.QNAGenerateProgressLoader);
+			
+			// Check if it's visible
+			boolean isVisible = loader.isVisible();
+			
+			logger.info("QNA Generate Progress Loader visible: " + isVisible);
+			return isVisible;
 		} catch (Exception e) {
-			logger.error("Failed to check QNA Generate Progress Loader", e);
+			logger.error("Failed to check QNA Generate Progress Loader visibility", e);
 			return false;
 		}
 	}

@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 		"com.automation.hooks" }, plugin = { "pretty", "html:target/cucumber-reports/cucumber-pretty",
 				"json:target/cucumber-reports/CucumberTestReport.json",
 				"com.automation.listeners.CucumberExtentListener",
-				"rerun:target/failed_scenarios.txt" }, tags = "@sanity1", monochrome = true, publish = true)
+				"rerun:target/failed_scenarios.txt" }, tags = "@sanity", monochrome = true, publish = true)
 @Listeners({
     com.automation.listeners.TestListener.class,
     com.automation.listeners.RetryListener.class

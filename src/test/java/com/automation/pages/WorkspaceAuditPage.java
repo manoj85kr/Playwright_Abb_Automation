@@ -149,6 +149,7 @@ public class WorkspaceAuditPage extends BasePage {
 	 */
 	public boolean observeWorkspaceNameInAuditTab() {
 		try {
+			page.waitForTimeout(3000);
 			// Check if testContext is available
 			if (testContext == null) {
 				logger.error("TestContext is null. Cannot retrieve workspace name from shared data.");
@@ -164,7 +165,7 @@ public class WorkspaceAuditPage extends BasePage {
 
 			String workName = workspaceNameObj.toString();
 			logger.info("Retrieved workspace name from shared data: " + workName);
-
+			page.waitForTimeout(2000);
 			if (page.getByTestId("table-data-testid-table-row-0").getByLabel(workName).isVisible()) {
 				String name = page.getByTestId("table-data-testid-table-row-0").getByLabel(workName).textContent();
 				logger.info("Workspace name found in audit tab: " + name);
@@ -186,6 +187,7 @@ public class WorkspaceAuditPage extends BasePage {
 	 */
 	public boolean clickOnWorkspaceNameInAuditTab() {
 		try {
+			page.waitForTimeout(3000);
 			// Check if testContext is available
 			if (testContext == null) {
 				logger.error("TestContext is null. Cannot retrieve workspace name from shared data.");

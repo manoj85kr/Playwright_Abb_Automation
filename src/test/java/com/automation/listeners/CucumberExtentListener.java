@@ -3,8 +3,10 @@ package com.automation.listeners;
 import com.automation.utils.ExtentReportManager;
 import com.automation.utils.EmailReportSender;
 import com.automation.utils.EmailConfigLoader;
+import com.automation.utils.TestMoConfig;
 import com.aventstack.extentreports.Status;
-import com.testMo.TestMoScenario;
+import com.testMo.TestMo;
+
 import io.cucumber.plugin.ConcurrentEventListener;
 import io.cucumber.plugin.event.EventPublisher;
 import io.cucumber.plugin.event.TestRunFinished;
@@ -75,8 +77,8 @@ public class CucumberExtentListener implements ConcurrentEventListener {
         
         // TestMo Integration - Update test case execution status
         try {
-            TestMoScenario testMoScenario = new TestMoScenario();
-            String testCaseID = testMoScenario.getTestCaseId(event.getTestCase().getName());
+            TestMo testMo = TestMoConfig.getTestMoInstance();
+            String testCaseID = testMo.getTestCaseId(event.getTestCase().getName());
             String tcStatus;
             // Map Cucumber status to TestMo status
             if (event.getResult().getStatus().name().equals("PASSED")) {
@@ -86,7 +88,7 @@ public class CucumberExtentListener implements ConcurrentEventListener {
             } else {
                 tcStatus = "SKIPPED";
             }
-            testMoScenario.updateTestCase(testCaseID, tcStatus);
+            testMo.updateTestCase(testCaseID, tcStatus);
             ExtentReportManager.logInfo("TestMo status updated for: " + event.getTestCase().getName() + " with status: " + tcStatus);
         } catch (Exception e) {
             ExtentReportManager.logFail("Failed to update TestMo status: " + e.getMessage());

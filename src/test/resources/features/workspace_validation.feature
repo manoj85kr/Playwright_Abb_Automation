@@ -9,7 +9,7 @@ Feature: Verify user able to view the workspace validation is working
   Scenario: Verify user able to view the workspace validation is working
     When the user clicks on the Create Workspace button
     And the user creates a workspace
-    When the user navigates to the Intent tab
+     When the user navigates to the Intent tab
     And the user clicks on Create Intent button
     And the user fills the intent form with name "Order Food" and description "User wants to order food from the restaurant"
     And the user generates utterances for the intent
@@ -17,7 +17,7 @@ Feature: Verify user able to view the workspace validation is working
     And the user saves and trains the intent
     Then the intent should be created successfully
     And the user skips to the next step
-    Then the workspace status should be "Ready"
+    Then the workspace Intent status should be "Ready"
     And the user naviagtes to the workspace validation icon by clicking on it
     And the user observes the Warnings and Recommendation tabs
     And the user observes "Intent-Entity Mapping Missing" in the "Warnings" tab

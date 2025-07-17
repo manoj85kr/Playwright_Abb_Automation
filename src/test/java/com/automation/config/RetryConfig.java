@@ -33,6 +33,7 @@ public class RetryConfig {
     // Error patterns that should trigger retry
     public static final String[] RETRYABLE_ERROR_PATTERNS = {
         "Failed to navigate to",
+        "Failed to navigate to content tab or create category",
         "element not found",
         "Element not visible",
         "Timeout waiting for",
@@ -44,7 +45,9 @@ public class RetryConfig {
         "Element not interactable",
         "AI Admin menu",
         "side menu",
-        "navigation failed"
+        "navigation failed",
+        "Content Tag dropdown",
+        "No visible elements found to click"
     };
     
     // Error patterns that should NOT trigger retry (permanent failures)
@@ -166,13 +169,23 @@ public class RetryConfig {
      * Logs retry configuration for debugging
      */
     public static void logRetryConfiguration() {
-        logger.info("🔄 Retry Configuration:");
-        logger.info("   Max Retry Count: {}", MAX_RETRY_COUNT);
-        logger.info("   Retry Delay: {}ms", RETRY_DELAY_MS);
-        logger.info("   Retry Enabled: {}", ENABLE_RETRY);
-        logger.info("   UI Element Timeout: {}ms", UI_ELEMENT_TIMEOUT_MS);
-        logger.info("   Navigation Timeout: {}ms", NAVIGATION_TIMEOUT_MS);
-        logger.info("   Click Retry Count: {}", CLICK_RETRY_COUNT);
-        logger.info("   Visibility Retry Count: {}", VISIBILITY_RETRY_COUNT);
+        logger.info("=== RETRY CONFIGURATION ===");
+        logger.info("Max retry count: {}", MAX_RETRY_COUNT);
+        logger.info("Retry delay (ms): {}", RETRY_DELAY_MS);
+        logger.info("Retry enabled: {}", ENABLE_RETRY);
+        logger.info("Log retry attempts: {}", LOG_RETRY_ATTEMPTS);
+        logger.info("Log failure details: {}", LOG_FAILURE_DETAILS);
+        logger.info("Retry on assertion errors: {}", RETRY_ON_ASSERTION_ERRORS);
+        logger.info("Retry on timeout errors: {}", RETRY_ON_TIMEOUT_ERRORS);
+        logger.info("Retry on UI element not found: {}", RETRY_ON_UI_ELEMENT_NOT_FOUND);
+        logger.info("Retry on network errors: {}", RETRY_ON_NETWORK_ERRORS);
+        logger.info("Retry on navigation errors: {}", RETRY_ON_NAVIGATION_ERRORS);
+        logger.info("UI element timeout (ms): {}", UI_ELEMENT_TIMEOUT_MS);
+        logger.info("Navigation timeout (ms): {}", NAVIGATION_TIMEOUT_MS);
+        logger.info("Click retry count: {}", CLICK_RETRY_COUNT);
+        logger.info("Visibility retry count: {}", VISIBILITY_RETRY_COUNT);
+        logger.info("Retryable error patterns: {}", String.join(", ", RETRYABLE_ERROR_PATTERNS));
+        logger.info("Non-retryable error patterns: {}", String.join(", ", NON_RETRYABLE_ERROR_PATTERNS));
+        logger.info("=============================");
     }
 } 

@@ -1,62 +1,44 @@
 package com.automation.utils;
 
-import com.automation.config.Configuration;
+import com.testMo.TestMo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * TestMo Configuration Utility
- * Handles TestMo cookie configuration and setup
+ * Handles TestMo setup and configuration
  */
 public class TestMoConfig {
     private static final Logger logger = LoggerFactory.getLogger(TestMoConfig.class);
-    private static Configuration config = Configuration.getInstance();
+    private static TestMo testMoInstance;
     
     /**
-     * Initialize TestMo configuration with cookies from properties
+     * Initialize TestMo configuration
      */
     public static void initializeTestMo() {
         try {
-            String cookies = config.getProperty("testmo.cookies");
-            if (cookies != null && !cookies.trim().isEmpty()) {
-                // Set system property for TestMo cookies
-                System.setProperty("testmo.cookies", cookies);
-                
-                // Also set the cookie property that TestMo utility expects
-                System.setProperty("com.testMo.TestMo.cookie", cookies);
-                
-                logger.info("TestMo cookies configured successfully");
-                logger.debug("TestMo cookies set: {}", cookies.substring(0, Math.min(100, cookies.length())) + "...");
-            } else {
-                logger.warn("TestMo cookies not found in configuration");
-            }
+            logger.info("🔄 Initializing TestMo configuration...");
+            
+            // Create TestMo instance
+            testMoInstance = new TestMo();
+            logger.info("✅ TestMo instance created successfully");
+            
+            // Additional configuration can be added here
+            // e.g., setting API keys, environment variables, etc.
+            
         } catch (Exception e) {
-            logger.error("Failed to initialize TestMo configuration: {}", e.getMessage());
+            logger.error("❌ Failed to initialize TestMo: {}", e.getMessage());
         }
     }
     
     /**
-     * Check if TestMo is enabled
+     * Get the TestMo instance
+     * @return TestMo instance
      */
-    public static boolean isTestMoEnabled() {
-        try {
-            String enabled = config.getProperty("testmo.enabled");
-            return "true".equalsIgnoreCase(enabled);
-        } catch (Exception e) {
-            logger.warn("TestMo enabled property not found, defaulting to false");
-            return false;
+    public static TestMo getTestMoInstance() {
+        if (testMoInstance == null) {
+            initializeTestMo();
         }
-    }
-    
-    /**
-     * Get TestMo cookies for direct use
-     */
-    public static String getTestMoCookies() {
-        try {
-            return config.getProperty("testmo.cookies");
-        } catch (Exception e) {
-            logger.error("Failed to get TestMo cookies: {}", e.getMessage());
-            return null;
-        }
+        return testMoInstance;
     }
 } 

@@ -28,14 +28,21 @@ public class RetryAnalyzer implements IRetryAnalyzer {
      */
     @Override
     public boolean retry(ITestResult result) {
+        logger.info("🔄 RetryAnalyzer.retry() called for test: {}", result.getName());
+        
         if (!RetryConfig.isRetryEnabled()) {
             logger.debug("🔄 Retry is disabled globally");
             return false;
         }
         
-        String testName = result.getName();
+        // For Cucumber scenarios, use the actual scenario name instead of method name
+        String testName = getActualTestName(result);
+        logger.info("🔄 Using test name: {} for retry analysis", testName);
+        
         AtomicInteger retryCount = retryCounters.computeIfAbsent(testName, k -> new AtomicInteger(0));
         int currentRetryCount = retryCount.get();
+        
+        logger.info("🔄 Current retry count for {}: {}", testName, currentRetryCount);
         
         if (currentRetryCount >= RetryConfig.getMaxRetryCount()) {
             logger.info("❌ Max retry count ({}) reached for test: {}", RetryConfig.getMaxRetryCount(), testName);
@@ -52,8 +59,13 @@ public class RetryAnalyzer implements IRetryAnalyzer {
         String errorMessage = throwable.getMessage();
         String errorClassName = throwable.getClass().getSimpleName();
         
+        logger.info("🔄 Error message: {}", errorMessage);
+        logger.info("🔄 Error class: {}", errorClassName);
+        
         // Check if this error should trigger a retry
         boolean shouldRetry = RetryConfig.shouldRetryOnError(errorMessage);
+        
+        logger.info("🔄 Should retry: {} for error: {}", shouldRetry, errorMessage);
         
         if (shouldRetry) {
             currentRetryCount = retryCount.incrementAndGet();
@@ -77,6 +89,7 @@ public class RetryAnalyzer implements IRetryAnalyzer {
             
             // Add delay before retry
             try {
+                logger.info("🔄 Waiting {}ms before retry", RetryConfig.getRetryDelayMs());
                 Thread.sleep(RetryConfig.getRetryDelayMs());
             } catch (InterruptedException e) {
                 logger.warn("⚠️ Interrupted while waiting for retry delay");
@@ -119,6 +132,25 @@ public class RetryAnalyzer implements IRetryAnalyzer {
         }
         
         return className + "." + methodName;
+    }
+    
+    /**
+     * Get the actual test name for Cucumber scenarios
+     * For Cucumber, the actual scenario name is in the test result parameters
+     */
+    private String getActualTestName(ITestResult result) {
+        // For Cucumber scenarios, the actual scenario name is passed as a parameter
+        Object[] parameters = result.getParameters();
+        if (parameters != null && parameters.length > 0) {
+            // The first parameter is usually the scenario name for Cucumber
+            String scenarioName = parameters[0].toString();
+            if (scenarioName != null && !scenarioName.isEmpty()) {
+                return scenarioName;
+            }
+        }
+        
+        // Fallback to the test name
+        return result.getName();
     }
     
     /**

@@ -1,13 +1,10 @@
 package com.automation.listeners;
 
 import com.automation.utils.ExtentReportManager;
-import com.automation.utils.TestMoConfig;
-import com.automation.utils.TestMoSetup;
 import com.automation.utils.RetryManager;
 import com.automation.utils.RetryAnalyzer;
 import com.automation.config.RetryConfig;
 import com.aventstack.extentreports.Status;
-import com.testMo.TestMoScenario;
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -47,6 +44,11 @@ public class TestListener implements ITestListener {
         
         ExtentReportManager.logInfo("Test method: " + result.getMethod().getMethodName());
         ExtentReportManager.logInfo("Test class: " + result.getTestClass().getName());
+        
+        // Log retry configuration for debugging
+        if (currentRetryCount > 0) {
+            ExtentReportManager.logInfo("🔄 Retry configuration: Max retries = " + RetryConfig.getMaxRetryCount() + ", Delay = " + RetryConfig.getRetryDelayMs() + "ms");
+        }
     }
     
     @Override
@@ -66,20 +68,6 @@ public class TestListener implements ITestListener {
         }
         
         ExtentReportManager.logInfo("Execution time: " + (result.getEndMillis() - result.getStartMillis()) + "ms");
-        
-        // TestMo Integration - Update test case execution status
-        if (TestMoConfig.isTestMoEnabled()) {
-            try {
-                TestMoScenario testMoScenario = TestMoSetup.createTestMoScenario();
-                String testCaseID = testMoScenario.getTestCaseId(result.getName());
-                String tcStatus = "PASS";
-                testMoScenario.updateTestCase(testCaseID, tcStatus);
-                ExtentReportManager.logInfo("TestMo status updated for: " + result.getName() + " with status: " + tcStatus);
-            } catch (Exception e) {
-                ExtentReportManager.logWarning("TestMo integration failed for " + result.getName() + ": " + e.getMessage());
-                // Continue execution even if TestMo fails
-            }
-        }
         
         ExtentReportManager.endTest();
     }
@@ -114,20 +102,6 @@ public class TestListener implements ITestListener {
         RetryManager.addFailedScenario(scenarioName);
         ExtentReportManager.logWarning("Added to failed scenarios list: " + scenarioName);
         
-        // TestMo Integration - Update test case execution status
-        if (TestMoConfig.isTestMoEnabled()) {
-            try {
-                TestMoScenario testMoScenario = TestMoSetup.createTestMoScenario();
-                String testCaseID = testMoScenario.getTestCaseId(result.getName());
-                String tcStatus = "FAIL";
-                testMoScenario.updateTestCase(testCaseID, tcStatus);
-                ExtentReportManager.logInfo("TestMo status updated for: " + result.getName() + " with status: " + tcStatus);
-            } catch (Exception e) {
-                ExtentReportManager.logWarning("TestMo integration failed for " + result.getName() + ": " + e.getMessage());
-                // Continue execution even if TestMo fails
-            }
-        }
-        
         ExtentReportManager.endTest();
     }
     
@@ -141,20 +115,6 @@ public class TestListener implements ITestListener {
         ExtentReportManager.logSkip("⏭️ Test skipped: " + result.getName());
         if (result.getThrowable() != null) {
             ExtentReportManager.logSkip("Reason: " + result.getThrowable().getMessage());
-        }
-        
-        // TestMo Integration - Update test case execution status
-        if (TestMoConfig.isTestMoEnabled()) {
-            try {
-                TestMoScenario testMoScenario = TestMoSetup.createTestMoScenario();
-                String testCaseID = testMoScenario.getTestCaseId(result.getName());
-                String tcStatus = "SKIPPED";
-                testMoScenario.updateTestCase(testCaseID, tcStatus);
-                ExtentReportManager.logInfo("TestMo status updated for: " + result.getName() + " with status: " + tcStatus);
-            } catch (Exception e) {
-                ExtentReportManager.logWarning("TestMo integration failed for " + result.getName() + ": " + e.getMessage());
-                // Continue execution even if TestMo fails
-            }
         }
         
         ExtentReportManager.endTest();
@@ -174,10 +134,6 @@ public class TestListener implements ITestListener {
     public void onStart(ITestContext context) {
         // Initialize retry configuration first
         RetryAnalyzer.initializeRetryConfig();
-        
-        // Initialize TestMo configuration
-        TestMoConfig.initializeTestMo();
-        TestMoSetup.setupTestMo();
         
         // Clear previous failed scenarios
         RetryManager.clearFailedScenarios();
@@ -244,15 +200,25 @@ public class TestListener implements ITestListener {
     
     /**
      * Get a unique key for the test method (same as RetryAnalyzer)
+     * Enhanced to handle Cucumber scenarios properly
      */
     private String getTestKey(ITestResult result) {
         String className = result.getTestClass().getName();
         String methodName = result.getMethod().getMethodName();
         String testName = result.getName();
         
-        // For Cucumber scenarios, use the scenario name as key
+        // For Cucumber scenarios, use the actual scenario name
         if (testName != null && !testName.equals(methodName)) {
             return className + "." + testName;
+        }
+        
+        // For Cucumber scenarios, the actual scenario name might be in parameters
+        Object[] parameters = result.getParameters();
+        if (parameters != null && parameters.length > 0) {
+            String scenarioName = parameters[0].toString();
+            if (scenarioName != null && !scenarioName.isEmpty()) {
+                return className + "." + scenarioName;
+            }
         }
         
         return className + "." + methodName;
