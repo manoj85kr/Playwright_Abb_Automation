@@ -126,6 +126,32 @@ public class Configuration {
 		return Integer.parseInt(getProperty("slowMoDelay", "100"));
 	}
 
+	// TestMo Configuration methods
+	/**
+	 * Check if TestMo integration is enabled
+	 * @return true if TestMo is enabled, false otherwise
+	 */
+	public boolean isTestMoEnabled() {
+		return Boolean.parseBoolean(getProperty("testmo.enabled", "false"));
+	}
+
+	/**
+	 * Get TestMo cookies from configuration
+	 * @return TestMo cookies string
+	 */
+	public String getTestMoCookies() {
+		return getProperty("testmo.cookies", "");
+	}
+
+	/**
+	 * Check if TestMo cookies are configured
+	 * @return true if cookies are configured, false otherwise
+	 */
+	public boolean hasTestMoCookies() {
+		String cookies = getTestMoCookies();
+		return cookies != null && !cookies.trim().isEmpty();
+	}
+
 	private String getProperty(String key, String defaultValue) {
 		return properties.getProperty(key, defaultValue);
 	}

@@ -77,8 +77,24 @@ public class CucumberExtentListener implements ConcurrentEventListener {
         
         // TestMo Integration - Update test case execution status
         try {
+            // Check if TestMo is enabled and configured
+            if (!TestMoConfig.isTestMoEnabled()) {
+                ExtentReportManager.logInfo("TestMo is disabled, skipping status update for: " + event.getTestCase().getName());
+                return;
+            }
+            
             TestMo testMo = TestMoConfig.getTestMoInstance();
+            if (testMo == null) {
+                ExtentReportManager.logWarning("TestMo instance not available, skipping status update");
+                return;
+            }
+            
             String testCaseID = testMo.getTestCaseId(event.getTestCase().getName());
+            if (testCaseID == null || testCaseID.trim().isEmpty()) {
+                ExtentReportManager.logWarning("No TestMo test case ID found for: " + event.getTestCase().getName());
+                return;
+            }
+            
             String tcStatus;
             // Map Cucumber status to TestMo status
             if (event.getResult().getStatus().name().equals("PASSED")) {
@@ -88,8 +104,10 @@ public class CucumberExtentListener implements ConcurrentEventListener {
             } else {
                 tcStatus = "SKIPPED";
             }
+            
             testMo.updateTestCase(testCaseID, tcStatus);
             ExtentReportManager.logInfo("TestMo status updated for: " + event.getTestCase().getName() + " with status: " + tcStatus);
+            
         } catch (Exception e) {
             ExtentReportManager.logFail("Failed to update TestMo status: " + e.getMessage());
         }
