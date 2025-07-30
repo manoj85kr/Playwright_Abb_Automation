@@ -1,0 +1,90 @@
+# Eclipse metadata
+.metadata/
+.project
+.classpath
+.settings/
+
+# Build artifacts
+target/
+bin/
+*.class
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Test output
+test-output/
+Test_Results/
+screenshots/
+
+# Maven
+.m2/
+
+# Docker
+*.tar
+*.tar.gz
+
+# Node modules (if any)
+node_modules/
+
+# Compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Playwright specific
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Test artifacts
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.avi
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE specific
+.apt_generated/ 

@@ -1,3 +1,0 @@
-Serial no,Utterance,Intent,Entities,Answer,URL,Content Tag
-1,"Calculate the EMI amount for a loan of $15000, with tenure of 4 years and interest rate of 9%.",emi_calculator,loan_amount:$15000|loan_tenure:4 years|loan_interest_rate:9%,,,
-2,"Calculate the EMI amount for a loan of $15000, with tenure of 4 years and interest rate of 9%.",mobile_recharge,loan_tenure:$15000|loan_interest_rate:4 years|loan_amount:9%,,,

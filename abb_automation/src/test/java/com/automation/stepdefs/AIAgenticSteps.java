@@ -1,0 +1,473 @@
+package com.automation.stepdefs;
+
+import org.testng.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.automation.config.Configuration;
+import com.automation.locators.AIAgentic_Locators;
+import com.automation.pages.GenericWorkspacePage;
+import com.automation.pages.LoginPage;
+import com.automation.pages.TestContext;
+import com.automation.pages.genericWorkspaceCreationLogicPage;
+import com.automation.utils.TabNavigationHelper;
+import com.automation.pages.AIAgenticPage;
+import com.automation.pages.AIAgentsPage;
+import com.automation.pages.CreateIntentPagePlaywright;
+
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+
+import io.cucumber.datatable.DataTable;
+import java.util.List;
+import java.util.Map;
+
+import java.io.IOException;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.AriaRole;
+
+/**
+ * Step definitions for AI Agent functionality
+ */
+public class AIAgenticSteps {
+
+	private static final Logger logger = LoggerFactory.getLogger(AIAgenticSteps.class);
+
+	private final LoginPage loginPage;
+	private final GenericWorkspacePage workspacePage;
+	private final CreateIntentPagePlaywright intentPage;
+	private final TestContext testContext;
+	private final TabNavigationHelper tabNavigationHelper;
+	private final genericWorkspaceCreationLogicPage genericWorkspacePageCreationLogicPage;
+	private final AIAgenticPage agenticPage;
+	private Scenario scenario;
+
+	/**
+	 * Constructor for dependency injection. PicoContainer will inject the
+	 * TestContext instance.
+	 * 
+	 * @param testContext The test context containing the Page instance
+	 */
+	public AIAgenticSteps(TestContext testContext) {
+		// Use singleton TestContext to ensure data consistency
+		this.testContext = testContext != null ? testContext : TestContext.getCurrentInstance();
+		logger.info("AIAgenticSteps initialized with TestContext for thread: {}", Thread.currentThread().getId());
+
+		this.loginPage = new LoginPage(this.testContext.getPage());
+		this.workspacePage = new GenericWorkspacePage(this.testContext.getPage(), this.testContext);
+		this.intentPage = new CreateIntentPagePlaywright(this.testContext.getPage());
+		this.tabNavigationHelper = new TabNavigationHelper(this.testContext.getPage());
+		this.genericWorkspacePageCreationLogicPage = new genericWorkspaceCreationLogicPage(this.testContext.getPage(),
+				this.testContext);
+		this.agenticPage = new AIAgenticPage(this.testContext.getPage(), this.testContext);
+	}
+
+	@Before
+	public void beforeScenario(Scenario scenario) {
+		this.scenario = scenario;
+	}
+
+	@And("I click on the {string} button")
+	public void user_Clicks_On_The_Get_Started_Button(String btnName) {
+		boolean result = genericWorkspacePageCreationLogicPage.clickOnGetStartedButton(btnName);
+		Assert.assertTrue(result, "Tab is selected");
+	}
+
+	@And("I observe the {string} button")
+	public void user_Observe_On_The_Button(String btnName) {
+		boolean result = genericWorkspacePageCreationLogicPage.observeOnTheButton(btnName);
+		Assert.assertTrue(result, "Button is enabled");
+	}
+
+	@And("I observe the {string} text is displayed")
+	public void user_Observe_On_The_Text_Is_Displayed(String btnName) {
+		boolean result = genericWorkspacePageCreationLogicPage.observeOnTheText(btnName);
+		Assert.assertTrue(result, "Text is Visible");
+	}
+
+	@Given("I am on the {string} section")
+	public void user_navigates_to_the_AI_Agents_sub_tab(String subTabName) {
+		boolean result = agenticPage.clicksOnTheAiAgentSubTab(subTabName);
+		Assert.assertTrue(result, "" + subTabName + " is selected");
+	}
+
+	@When("I enter {string} in the {string} Field")
+	public void user_enters_text_in_the_agent_Name_Field(String agentName, String field) {
+		boolean result = agenticPage.enterTextInTheAgentNameField(agentName, field);
+		Assert.assertTrue(result, "" + agentName + " is entered");
+	}
+
+//	@When("I enter {string} in the {string} field")
+//	public void user_enters_text_in_any_field(String text, String fieldName) {
+//		boolean result = agenticPage.enterTextInAnyField(text, fieldName);
+//		Assert.assertTrue(result, "" + text + " is entered in " + fieldName);
+//	}
+
+	@Then("it should show error message as {string}")
+	public void user_able_to_view_error_message(String errorvalidation) {
+		String result = agenticPage.showErrorMessageAs(errorvalidation);
+		System.err.println("Expected Error message as :" + errorvalidation);
+		System.err.println("Actual Error message as :" + result);
+
+		// Comprehensive character normalization for comparison
+		String normalizedExpected = normalizeText(errorvalidation);
+		String normalizedActual = result != null ? normalizeText(result) : null;
+
+		// Compare normalized strings
+		Assert.assertEquals(normalizedActual, normalizedExpected, "Error message validation failed");
+	}
+
+	/**
+	 * Normalizes text by replacing various Unicode characters with standard ASCII
+	 * equivalents Handles apostrophes, quotes, and other common encoding variations
+	 */
+	private String normalizeText(String text) {
+		if (text == null)
+			return null;
+
+		return text
+				// Normalize apostrophes - handle all possible variations
+				.replace("'", "'") // curly apostrophe to straight
+				.replace("'", "'") // smart apostrophe to straight
+				.replace("'", "'") // other apostrophe variants
+				.replace("\u2018", "'") // smart quote to apostrophe
+				.replace("\u2019", "'") // smart quote to apostrophe
+				// Normalize quotes
+				.replace("\u201C", "\"") // curly quotes to straight
+				.replace("\u201D", "\"") // curly quotes to straight
+				.replace("\u2018", "\"") // smart quotes to straight
+				.replace("\u2019", "\"") // smart quotes to straight
+				// Normalize dashes
+				.replace("\u2013", "-") // en dash to hyphen
+				.replace("\u2014", "-") // em dash to hyphen
+				// Remove extra whitespace
+				.trim();
+	}
+
+	@Then("it should accept the character with Agent name Field")
+	public void user_able_to_accept_the_character_with_agent_name_field() {
+		boolean result = agenticPage.areAgentNameErrorsNotVisible();
+		Assert.assertTrue(result, "Error message is displayed");
+	}
+
+	@Then("it should accept the character with Greeting Message Field")
+	public void user_able_to_accept_the_character_with_greeting_message_field() {
+		boolean result = agenticPage.areGreetingMessageErrorsNotVisible();
+		Assert.assertTrue(result, "Error message is displayed");
+	}
+
+	@And("I am on the {string} sub tab")
+	public void user_Navigates_To_The_AI_Sub_tab(String tab) {
+		boolean result = agenticPage.clickAISubTabByName(tab);
+		Assert.assertTrue(result, "Tab is selected");
+	}
+
+	@When("I locate the {string} options")
+	public void user_able_to_view_dropdown(String dropdown) {
+		boolean result = agenticPage.userAbleToViewTheDropDown(dropdown);
+		Assert.assertTrue(result, "Dropdown is visible");
+	}
+
+	@Then("dropdown should display {string} as {string}")
+	public void user_able_to_view_the_dropdown_values(String values, String val) {
+		boolean result = agenticPage.userAbleToViewTheDropDownvalues(values, val);
+		Assert.assertTrue(result, "Dropdown is visible");
+	}
+
+	@Then("dropdown should display as {string}")
+	public void user_able_to_view_the_use_emoticons(String values) {
+		boolean result = agenticPage.userAbleToViewTheDropDownvalues(values);
+		Assert.assertTrue(result, "Dropdown is visible");
+	}
+
+	@Then("dropdown should display {string} as {string} subtext")
+	public void user_able_to_view_the_behavior_dropdown_values_subtext(String values, String val) {
+		boolean result = agenticPage.userAbleToViewTheDropDownSubValues(values, val);
+		Assert.assertTrue(result, "Dropdown is visible");
+	}
+
+	@And("I click on the back button")
+	public void user_click_on_back_button_from_preview_page() {
+		boolean result = agenticPage.clicksOnTheBackButtonPreviewPage();
+		Assert.assertTrue(result, "Preview button is selected");
+	}
+
+	@When("verify {string} tab is enabled")
+	public void user_verify_tab_is_enabled(String tabName) {
+		boolean result = agenticPage.skillTabIsEnabled(tabName);
+		Assert.assertTrue(result, "tab is enabled");
+	}
+
+	@When("verify {string} tab is disabled")
+	public void user_verify_tab_is_disabled(String tabName) {
+		boolean result = agenticPage.skillTabIsDisabled(tabName);
+		Assert.assertTrue(result, "tab is enabled");
+	}
+
+	@And("verify user view the {string} as header text in the page")
+	public void user_view_the_header_text_in_the_page(String headerText) {
+		boolean result = agenticPage.headerText(headerText);
+		Assert.assertTrue(result, "tab is enabled");
+	}
+
+	@And("verify user view the {string} as text in the Personality page")
+	public void user_view_the_text_in_the_page(String headerText) {
+		boolean result = agenticPage.textIsVisible(headerText);
+		Assert.assertTrue(result, "text is displayed");
+	}
+
+	@And("success prompt should display with the agent name {string}")
+	public void skill_success_prompt_is_displayed_with_agent_name(String agentName) {
+		boolean result = agenticPage.textIsVisible(agentName);
+		Assert.assertTrue(result, "text is displayed");
+	}
+
+	@And("success prompt should display the subtext as {string}")
+	public void skill_success_prompt_is_displayed_with_agent_name_subtext(String agentName) {
+		boolean result = agenticPage.textIsVisible(agentName);
+		Assert.assertTrue(result, "text is displayed");
+	}
+
+	@When("the user search for the workspace for AIAgentic")
+	public void user_search_for_agentic_workspace() {
+		boolean result = agenticPage.searchAgenticWorkspace();
+		Assert.assertTrue(result, "Workspace is found!!!!");
+	}
+
+	/**
+	 * Step definition to find and reuse an existing workspace This method searches
+	 * for an existing workspace without creating a new one
+	 */
+	@When("the user finds and reuses existing workspace for AIAgentic")
+	public void user_finds_and_reuses_existing_workspace() {
+		logger.info("Attempting to find and reuse existing workspace for AIAgentic");
+
+		try {
+			// First, try to get the workspace name from shared data
+			String workSpace = testContext.getSharedData("AIAgenticWorkspaceName", String.class);
+
+			if (workSpace == null || workSpace.trim().isEmpty()) {
+				logger.warn(
+						"No existing workspace found in shared data, attempting to search for any AI_Agentic workspace");
+
+				// If no workspace in shared data, try to search for any existing workspace
+				// Navigate to workspace search
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.click();
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.fill("");
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.fill("AI_Agentic");
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.press("Enter");
+
+				// Wait for search results
+				testContext.getPage().waitForTimeout(2000);
+
+				// Try to find any workspace that contains "AI_Agentic"
+				Locator workspaceResults = testContext.getPage().locator("text=/.*AI_Agentic.*/i");
+				if (workspaceResults.count() > 0) {
+					logger.info("Found existing workspace with AI_Agentic in name");
+					workspaceResults.first().click();
+					return;
+				} else {
+					logger.error("No existing workspace found with AI_Agentic in name");
+					Assert.fail("No existing workspace found to reuse");
+				}
+			} else {
+				logger.info("Found existing workspace name in shared data: {}", workSpace);
+
+				// Search for the specific workspace
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.click();
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.fill("");
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.fill(workSpace);
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.press("Enter");
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.click();
+				testContext.getPage()
+						.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Search workspaces here"))
+						.fill(workSpace);
+				testContext.getPage().getByText(workSpace).click();
+
+				logger.info("Successfully found and clicked on existing workspace: {}", workSpace);
+			}
+
+		} catch (Exception e) {
+			logger.error("Exception in user_finds_and_reuses_existing_workspace: " + e.getMessage(), e);
+			Assert.fail("Failed to find and reuse existing workspace: " + e.getMessage());
+		}
+	}
+
+	@When("I click the edit icon")
+	public void click_on_edit_icon_in_personality_tab() {
+		boolean result = agenticPage.clicksOnTheEditIconPersonalityTab();
+		Assert.assertTrue(result, "Workspace is found!!!!");
+	}
+
+	@And("Sucess message on saving the personality is displayed")
+	public void user_observes_the_success_message_on_saving_personality() {
+		boolean result = agenticPage.userAbleToSuccessMessageOnSavingThePersonalityTab();
+		Assert.assertTrue(result, "Success Message is displayed");
+	}
+
+	@And("I click on the {string} dropdown")
+	public void base_template_dropdown_is_clicked(String base) {
+		boolean result = agenticPage.dropdownBaseTemplateIsClicked(base);
+		Assert.assertTrue(result, "base tempalte is clicked");
+	}
+
+	@And("I click on the {string} text")
+	public void clickOnTheText(String text) {
+		boolean result = agenticPage.textIsClicked(text);
+		Assert.assertTrue(result, "base tempalte is clicked");
+	}
+
+	@And("duplicate skill name error message is displayed")
+	public void duplicateSkillNameErrorMessageIsDisplayed() {
+		boolean result = agenticPage.duplicateSkillNameErrorMessageIsDisplayed();
+		Assert.assertTrue(result, "base tempalte is clicked");
+	}
+
+	@And("{string} Instruction field is clicked")
+	public void instructionFieldToBeClicked(String Name) {
+		boolean result = agenticPage.instructionFieldIsClicked(Name);
+		Assert.assertTrue(result, "Assistant Name Is Displayed");
+	}
+
+	@And("Instruction field is displayed with {string} is displayed")
+	public void instructionFieldIsDisplayed(String Name) {
+		boolean result = agenticPage.instructionFieldWithTextIsDisplayed(Name);
+		Assert.assertTrue(result, "Assistant Name Is Displayed");
+	}
+
+	@And("Instructions fields close button")
+	public void instructionFieldCloseButtonOnClick() {
+		boolean result = agenticPage.instructionFieldsCloseButton();
+		Assert.assertTrue(result, "fields are closed");
+	}
+
+	@And("verify {string} text is disabled")
+	public void textIsInEnabledStatus(String Name) {
+		boolean result = agenticPage.textIsDisabled(Name);
+		Assert.assertTrue(result, "fields are closed");
+	}
+
+	@And("clear prompt button is clicked")
+	public void clearPromptButtonIsClicked() {
+		boolean result = agenticPage.clearPromptButtonIsClicked();
+		Assert.assertTrue(result, "Clear Prompt is Clicked");
+	}
+
+	@And("text entered in the Instruction field of {string} with character count as {string}")
+	public void enterTextInTheInstructionField(String Number, String generatedTextNumber) {
+		boolean result = agenticPage.enterTextInTheInstructionField(Number, generatedTextNumber);
+		Assert.assertTrue(result, "Text Entered In The Instruction Field");
+	}
+
+	@And("text entered in the Instruction field of {string} with character as {string}")
+	public void enterTextInTheInstructionFields(String Number, String generatedTextNumber) {
+		boolean result = agenticPage.enterTextInTheInstructionFields(Number, generatedTextNumber);
+		Assert.assertTrue(result, "Text Entered In The Instruction Field");
+	}
+
+	@And("error text message should be displayed as {string}")
+	public void errorTextMessageShouldBeDisplayed(String text) {
+		boolean result = agenticPage.errorTextMessageShouldBeDisplayed(text);
+		Assert.assertTrue(result, "Error Text is Displayed In The Instruction Field");
+
+	}
+
+	@Then("I should see a list of available tools as {string}")
+	public void listOfAvailableToolShouldBeDisplayed(String text) {
+		boolean result = agenticPage.toolListShouldbeDisplayed(text);
+		Assert.assertTrue(result, "List of Tool displayed");
+	}
+
+	@When("I select a {string} tool from the list")
+	public void selectTheToolFromTheList(String tools) {
+
+	}
+
+	@Then("the selected tool should be inserted into the field")
+	public void selectTheToolFromTheListShouldBeInsertedIntoTheField(String tools) {
+
+	}
+
+	@And("the {string} tool should be displayed as a chip below the field")
+	public void toolShouldBeDisplayedAsChipBelowTheField(String toolsName) {
+		boolean result = agenticPage.toolShouldbeDisplayedAsChip(toolsName);
+		Assert.assertTrue(result, "List of Tool displayed as chip");
+	}
+
+	@And("click tag {string} from the {string} tools dropdown")
+	public void tagSelectionFromTheTools(String tag, String Tools) {
+		boolean result = agenticPage.tagSelectionFromTheTools(tag, Tools);
+		Assert.assertTrue(result, "selection of tags from tool is selected");
+	}
+
+	@And("click dropdown from the {string} tools dropdown with tag as {string}")
+	public void tagSelectedFromTheTools(String Tools, String Tag) {
+		boolean result = agenticPage.clickDropdownInTheTool(Tools, Tag);
+		Assert.assertTrue(result, "dropdown tool is selected");
+	}
+
+	@When("I create the following skills:")
+	public void createSkills(DataTable dataTable) {
+		List<Map<String, String>> skills = dataTable.asMaps();
+		for (Map<String, String> row : skills) {
+			String skillName = row.get("skillName");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Add Skill");
+			agenticPage.enterTextInTheAgentNameField(skillName, "Name");
+			agenticPage.dropdownBaseTemplateIsClicked("Base Template (Optional)");
+			agenticPage.textIsClicked("Travel Assistant Agent");
+			genericWorkspacePageCreationLogicPage.observeOnTheButton("Generate Generate Instructions");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Generate Generate Instructions");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Save");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Skip");
+		}
+	}
+
+	@And("hovering on skills button observe the Max skills allowed text is displayed")
+	public void hoveringOnSkillsButton() {
+		boolean result = genericWorkspacePageCreationLogicPage.hoverAddSkillAndVerifyTooltip();
+		Assert.assertTrue(result, "hovering On Button");
+
+	}
+
+	@When("I click on the saved skill to edit it")
+	public void clickOnEditIconIntheSavedSkill() {
+		boolean result = agenticPage.clicksOnTheEditIconInTheSavedSkills();
+		Assert.assertTrue(result, "edit on Skill is done");
+	}
+
+	@Then("verify {string} button is enabled")
+	public void verifyButtonIsEnabled(String btnName) {
+		boolean result = agenticPage.isButtonEnabled(btnName);
+		Assert.assertTrue(result, "Button is enabled");
+	}
+
+	@Then("verify {string} button is disabled")
+	public void verifyButtonIsDisabled(String btnName) {
+		boolean result = agenticPage.isButtonDisabled(btnName);
+		Assert.assertTrue(result, "Button is disabled");
+	}
+
+}

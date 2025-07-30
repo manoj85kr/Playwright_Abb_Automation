@@ -1,9 +1,0 @@
-=== RETRY REPORT ===
-Generated: Thu Jul 17 02:22:44 IST 2025
-
-Failed Scenarios: 0
-
-Retry Statistics:
-- Total failed scenarios: 0
-- Scenarios with retry attempts: 0
-- Total retry attempts: 0
