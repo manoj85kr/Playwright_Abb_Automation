@@ -55,6 +55,71 @@ public class BasePage {
 
 	public BasePage(Page page) {
 		this.page = page;
+		// Ensure defaultNavigationTimeout is set to prevent null pointer exceptions
+		try {
+			Configuration config = Configuration.getInstance();
+			// Set both timeouts immediately
+			page.setDefaultTimeout(config.getTimeout());
+			page.setDefaultNavigationTimeout(config.getNavigationTimeout());
+			logger.info("Set defaultTimeout: {} and defaultNavigationTimeout: {} in BasePage constructor",
+					config.getTimeout(), config.getNavigationTimeout());
+		} catch (Exception e) {
+			logger.warn("Could not set timeouts in BasePage constructor: {}", e.getMessage());
+		}
+	}
+
+	/**
+	 * Safely calls page.pause() with proper timeout validation. This method ensures
+	 * that all required timeouts are set before pausing.
+	 * 
+	 * @param reason Optional reason for the pause (for debugging)
+	 */
+	protected void safePause(String reason) {
+		try {
+			// Verify timeouts are set before pausing
+			if (page != null) {
+				// Double-check that timeouts are set
+				Configuration config = Configuration.getInstance();
+				page.setDefaultTimeout(config.getTimeout());
+				page.setDefaultNavigationTimeout(config.getNavigationTimeout());
+
+				logger.info("Pausing execution for: {}", reason != null ? reason : "debugging");
+				logger.info("Current timeouts - defaultTimeout: {}, defaultNavigationTimeout: {}", config.getTimeout(),
+						config.getNavigationTimeout());
+
+				page.pause();
+			} else {
+				logger.warn("Cannot pause: page object is null");
+			}
+		} catch (Exception e) {
+			logger.error("Error during page.pause(): {}", e.getMessage(), e);
+			// Don't throw the exception, just log it to avoid breaking the test
+		}
+	}
+
+	/**
+	 * Safely calls page.pause() without a reason.
+	 */
+	protected void safePause() {
+		safePause(null);
+	}
+
+	/**
+	 * Ensures that all required timeouts are set on the current page. This method
+	 * can be called before any operation that requires timeouts.
+	 */
+	protected void ensureTimeoutsSet() {
+		try {
+			if (page != null) {
+				Configuration config = Configuration.getInstance();
+				page.setDefaultTimeout(config.getTimeout());
+				page.setDefaultNavigationTimeout(config.getNavigationTimeout());
+				logger.debug("Timeouts verified - defaultTimeout: {}, defaultNavigationTimeout: {}",
+						config.getTimeout(), config.getNavigationTimeout());
+			}
+		} catch (Exception e) {
+			logger.warn("Could not verify timeouts: {}", e.getMessage());
+		}
 	}
 
 	protected void type(String selector, String text) {
@@ -1334,11 +1399,11 @@ public class BasePage {
 		String statusWorkspace = "Unknown";
 		try {
 			logger.info("Starting workspace status check...");
-			
+
 			// Click Save & Train button
 			page.getByTestId(generic_Workspace_Creation_Logic_Locators.saveTrainButton).click();
 			logger.info("Clicked Save & Train button");
-			
+
 			// Try to click Close button if it exists, but don't fail if it doesn't
 			try {
 				Locator closeButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close"));
@@ -1358,7 +1423,7 @@ public class BasePage {
 			// Strategy 1: Try to find status in workspace header
 			Locator statusLocator = null;
 			Locator readyLocator = null;
-			
+
 			try {
 				statusLocator = page.getByTestId("workspace-header").getByText("In Progress");
 				readyLocator = page.getByTestId("workspace-header").getByText("Ready");
@@ -1385,7 +1450,7 @@ public class BasePage {
 					logger.info("Using Strategy 3 for status detection");
 				} catch (Exception e) {
 					logger.debug("Strategy 3 failed: {}", e.getMessage());
-			}
+				}
 			}
 
 			// Strategy 4: Try to find any element containing the status text
@@ -1404,14 +1469,14 @@ public class BasePage {
 				try {
 					// Check for Ready status first
 					if (readyLocator != null && readyLocator.count() > 0 && readyLocator.isVisible()) {
-					statusWorkspace = "Ready";
+						statusWorkspace = "Ready";
 						logger.info("Workspace status: Ready");
-					break;
-					} 
+						break;
+					}
 					// Check for In Progress status
 					else if (statusLocator != null && statusLocator.count() > 0 && statusLocator.isVisible()) {
 						logger.info("Status: In Progress... waiting (retries left: {})", retries);
-					} 
+					}
 					// If neither is found, try a broader search
 					else {
 						// Try to find any status text on the page
@@ -1430,7 +1495,7 @@ public class BasePage {
 								logger.error("Workspace status: Failed/Error");
 								break;
 							}
-				} else {
+						} else {
 							logger.info("Status: Waiting for update... (retries left: {})", retries);
 						}
 					}
@@ -1449,7 +1514,7 @@ public class BasePage {
 				} else {
 					logger.info("Close button not found after status check, continuing...");
 				}
-		} catch (Exception e) {
+			} catch (Exception e) {
 				logger.info("Close button not available after status check: {}", e.getMessage());
 			}
 
@@ -1457,7 +1522,7 @@ public class BasePage {
 			logger.error("[workspaceStatusMethod] Exception occurred: {}", e.getMessage(), e);
 			statusWorkspace = "Error";
 		}
-		
+
 		logger.info("Final workspace status: {}", statusWorkspace);
 		return statusWorkspace;
 	}

@@ -81,6 +81,19 @@ public class Configuration {
 		return Integer.parseInt(getProperty("timeout"));
 	}
 
+	public int getNavigationTimeout() {
+		String navigationTimeoutValue = properties.getProperty("navigationTimeout");
+		int timeout;
+		if (navigationTimeoutValue != null) {
+			timeout = Integer.parseInt(navigationTimeoutValue);
+		} else {
+			timeout = Integer.parseInt(properties.getProperty("timeout"));
+		}
+		System.out.println("Navigation timeout config - navigationTimeout: " + navigationTimeoutValue + 
+			", fallback timeout: " + properties.getProperty("timeout") + ", final value: " + timeout);
+		return timeout;
+	}
+
 	// Browser configuration methods
 	public int getViewportWidth() {
 		return Integer.parseInt(getProperty("viewport.width", "1920"));

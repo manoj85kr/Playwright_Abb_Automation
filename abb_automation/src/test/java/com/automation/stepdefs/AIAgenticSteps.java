@@ -90,6 +90,13 @@ public class AIAgenticSteps {
 		Assert.assertTrue(result, "Text is Visible");
 	}
 
+	@And("I observe the {string} skill text is displayed")
+	public void user_Observe_On_The_Skill_Text_Is_Displayed(String btnName) {
+		String result = genericWorkspacePageCreationLogicPage
+				.observeTheInvalidSkillNameOnlyAlphanumericAndSpacesAreAllowedTextIsDisplayed();
+		Assert.assertEquals(result, "Invalid skill name, only alphanumeric and spaces are allowed");
+	}
+
 	@Given("I am on the {string} section")
 	public void user_navigates_to_the_AI_Agents_sub_tab(String subTabName) {
 		boolean result = agenticPage.clicksOnTheAiAgentSubTab(subTabName);
@@ -97,9 +104,9 @@ public class AIAgenticSteps {
 	}
 
 	@When("I enter {string} in the {string} Field")
-	public void user_enters_text_in_the_agent_Name_Field(String agentName, String field) {
-		boolean result = agenticPage.enterTextInTheAgentNameField(agentName, field);
-		Assert.assertTrue(result, "" + agentName + " is entered");
+	public void user_enters_text_in_the_agent_Name_Field(String NameToBeEntered, String FieldToBeEntered) {
+		boolean result = agenticPage.enterTextInTheAgentNameField(NameToBeEntered, FieldToBeEntered);
+		Assert.assertTrue(result, "" + NameToBeEntered + " is entered");
 	}
 
 //	@When("I enter {string} in the {string} field")
@@ -328,6 +335,12 @@ public class AIAgenticSteps {
 		Assert.assertTrue(result, "Success Message is displayed");
 	}
 
+	@And("Sucess message is displayed")
+	public void user_observes_the_success_message() {
+		boolean result = agenticPage.userAbleToViewSuccessMessageOnSaving();
+		Assert.assertTrue(result, "Success Message is displayed");
+	}
+
 	@And("I click on the {string} dropdown")
 	public void base_template_dropdown_is_clicked(String base) {
 		boolean result = agenticPage.dropdownBaseTemplateIsClicked(base);
@@ -468,6 +481,81 @@ public class AIAgenticSteps {
 	public void verifyButtonIsDisabled(String btnName) {
 		boolean result = agenticPage.isButtonDisabled(btnName);
 		Assert.assertTrue(result, "Button is disabled");
+	}
+
+	@When("I validate the following tool names:")
+	public void validateToolNames(DataTable dataTable) {
+		List<Map<String, String>> toolNames = dataTable.asMaps();
+		for (Map<String, String> row : toolNames) {
+			String toolName = row.get("tool_name");
+			String expectedError = row.get("expected_result");
+			agenticPage.enterTextInTheAgentNameField(toolName, "Name");
+
+			String result = agenticPage.showErrorMessageAs(expectedError);
+			System.err.println("Expected Error message as :" + expectedError);
+			System.err.println("Actual Error message as :" + expectedError);
+
+			// Comprehensive character normalization for comparison
+			String normalizedExpected = normalizeText(expectedError);
+			String normalizedActual = result != null ? normalizeText(result) : null;
+
+			// Compare normalized strings
+			Assert.assertEquals(normalizedActual, normalizedExpected, "Error message validation failed");
+		}
+	}
+
+	@When("I click on the {string} radio button")
+	public void user_Clicks_On_The_Radio_Button(String btnName) {
+		boolean result = genericWorkspacePageCreationLogicPage.clickOnRadioButton(btnName);
+		Assert.assertTrue(result, "Radio button is selected");
+	}
+
+	@And("Loader should be invisible")
+	public void user_Should_See_Loader_Is_Invisible() {
+		boolean result = genericWorkspacePageCreationLogicPage.loaderShouldBeInVisible();
+		Assert.assertTrue(result, "Tab is selected");
+	}
+
+	@And("click on the by testid as {string}")
+	public void click_On_The_By_Testid(String id) {
+		boolean result = genericWorkspacePageCreationLogicPage.clickOnByTestID(id);
+		Assert.assertTrue(result, "Tab is selected");
+	}
+
+	@And("I observe the {string} text is displayed in the Prompt")
+	public void observe_The_Text_Is_Displayed_In_The_Prompt(String text) {
+		boolean result = genericWorkspacePageCreationLogicPage.observeTheTextIsVisible(text);
+		Assert.assertTrue(result, "Text is displayed!!!!");
+	}
+
+	@When("I enter the curl in the Sample Request text field")
+	public void enterTheCurlInTheSampleRequestTextField() {
+		boolean result = agenticPage.enterTheCurlInTheSampleRequest();
+		Assert.assertTrue(result, "Entered the sample request in the field");
+	}
+
+	@When("I enter the curl in the Sample Respone text field")
+	public void enterTheCurlInTheSampleResponseTextField() {
+		boolean result = agenticPage.enterTheCurlInTheSampleResponse();
+		Assert.assertTrue(result, "Entered the sample request in the field");
+	}
+
+	@And("I observe the {string} text is displayed in the prompt")
+	public void observeTheTextIsDisplayedInThePrompt(String Text) {
+		boolean result = agenticPage.observeTheTextIsVisibleInPrompt(Text);
+		Assert.assertTrue(result, "Text is Displayed");
+	}
+
+	@When("I observe the {string} exact button")
+	public void observeTheStringExactButton(String Text) {
+		boolean result = agenticPage.exactValueOfButtonIsVisible(Text);
+		Assert.assertTrue(result, "Text is Displayed");
+	}
+
+	@And("I click on the {string} exact button")
+	public void clickTheStringExactButton(String Text) {
+		boolean result = agenticPage.exactValueOfButtonIsClickable(Text);
+		Assert.assertTrue(result, "Text is Displayed");
 	}
 
 }

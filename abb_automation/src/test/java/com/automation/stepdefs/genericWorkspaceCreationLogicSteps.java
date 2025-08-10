@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.automation.config.Configuration;
+import com.automation.locators.Generic_Workspace_Locators;
 import com.automation.pages.CreateIntentPagePlaywright;
 import com.automation.pages.GenericWorkspacePage;
 import com.automation.pages.LoginPage;
@@ -39,8 +40,9 @@ public class genericWorkspaceCreationLogicSteps {
 	public genericWorkspaceCreationLogicSteps(TestContext testContext) {
 		// Use singleton TestContext to ensure data consistency
 		this.testContext = testContext != null ? testContext : TestContext.getCurrentInstance();
-		logger.info("genericWorkspaceCreationLogicSteps initialized with TestContext for thread: {}", Thread.currentThread().getId());
-		
+		logger.info("genericWorkspaceCreationLogicSteps initialized with TestContext for thread: {}",
+				Thread.currentThread().getId());
+
 		this.loginPage = new LoginPage(this.testContext.getPage());
 		this.workspacePage = new GenericWorkspacePage(this.testContext.getPage(), this.testContext);
 		this.intentPage = new CreateIntentPagePlaywright(this.testContext.getPage());
@@ -72,7 +74,7 @@ public class genericWorkspaceCreationLogicSteps {
 		boolean result = genericWorkspacePageCreationLogicPage.userCreatesGenericTemplate();
 		Assert.assertTrue(result, "Failed to create workspace");
 	}
-	
+
 	@When("the user creates a generic workspace name as {string}")
 	public void the_user_creates_a_workspace(String name) throws Exception {
 		boolean result = genericWorkspacePageCreationLogicPage.userCreatesGenericTemplate(name);
@@ -102,11 +104,16 @@ public class genericWorkspaceCreationLogicSteps {
 		boolean result = genericWorkspacePageCreationLogicPage.clickTabByName(tab);
 		Assert.assertTrue(result, "Tab is selected");
 	}
-	
+
 	@Then("confirmation popup should be displayed")
 	public void user_views_the_confirmation_popup_is_displayed() {
 		boolean result = genericWorkspacePageCreationLogicPage.confirmationPopupIsDisplayed();
 		Assert.assertTrue(result, "Tab is selected");
 	}
 
+	@And("Navigate to AI Admin Screen")
+	public void navigate_To_AI_Admin_Screen() {
+		boolean result = genericWorkspacePageCreationLogicPage.navigateToAdmin();
+		Assert.assertTrue(result, "Tab is selected");
+	}
 }

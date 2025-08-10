@@ -11,6 +11,7 @@ import com.automation.utils.Console_8_0_Config;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
 public class genericWorkspaceCreationLogicPage extends BasePage {
 	private static final Logger logger = LogManager.getLogger(genericWorkspaceCreationLogicPage.class);
@@ -296,25 +297,68 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 		}
 	}
 
-	
-	public boolean hoverAddSkillAndVerifyTooltip() {
-	    try {
-	        Locator addSkillBtn = page.locator("button:has-text('Add Skill')");
-	        
-	        // Force hover to bypass overlay issue
-	        addSkillBtn.hover(new Locator.HoverOptions().setForce(true));
-
-	        // Wait for tooltip to appear
-	        Locator tooltip = page.locator("span[aria-label='Max 25 skills allowed']");
-	        tooltip.waitFor(new Locator.WaitForOptions().setTimeout(5000));
-
-	        return tooltip.isVisible();
-	    } catch (Exception e) {
-	        System.err.println("Tooltip check failed: " + e.getMessage());
-	        return false;
-	    }
+	public boolean clickOnRadioButton(String button) {
+		try {
+			page.waitForTimeout(1000);
+			page.getByRole(AriaRole.RADIO, new Page.GetByRoleOptions().setName(button)).check();
+			page.waitForTimeout(1000);
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception while clicking button: {} - {}", button, e.getMessage(), e);
+			return false;
+		}
 	}
-	
+
+	public boolean loaderShouldBeInVisible() {
+		try {
+			page.waitForTimeout(1000); // Optional buffer wait before checking
+
+			// Target the 3rd image (4th in 0-based index)
+			Locator imageLocator = page.getByRole(AriaRole.IMG).nth(3);
+
+			// Wait until it is detached (removed from the DOM)
+			imageLocator.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.DETACHED));
+
+			page.waitForTimeout(1000); // Optional buffer wait after
+
+			// If waitFor succeeds, we assume it's hidden
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception while checking loader visibility: {}", e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean clickOnByTestID(String id) {
+		try {
+			page.waitForTimeout(1000); // optional wait before checking
+			page.getByTestId(id).click();
+			page.waitForTimeout(1000); // optional wait after checking
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception while checking loader visibility: {}", e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean hoverAddSkillAndVerifyTooltip() {
+		try {
+			Locator addSkillBtn = page.locator("button:has-text('Add Skill')");
+
+			// Force hover to bypass overlay issue
+			addSkillBtn.hover(new Locator.HoverOptions().setForce(true));
+
+			// Wait for tooltip to appear
+			Locator tooltip = page.locator("span[aria-label='Max 25 skills allowed']");
+			tooltip.waitFor(new Locator.WaitForOptions().setTimeout(5000));
+
+			return tooltip.isVisible();
+		} catch (Exception e) {
+			System.err.println("Tooltip check failed: " + e.getMessage());
+			return false;
+		}
+	}
+
 	public boolean hoverOnButton() {
 		try {
 			page.waitForTimeout(1000);
@@ -353,6 +397,29 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 		}
 	}
 
+	public String observeTheInvalidSkillNameOnlyAlphanumericAndSpacesAreAllowedTextIsDisplayed() {
+		try {
+			// Wait for the toast error element to appear
+			Locator toast = page.getByTestId("autobot-notification-toast-error-description");
+			toast.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+			String text = toast.innerText().trim();
+			return text;
+		} catch (Exception e) {
+			logger.error("Exception while checking button: {} - {}", null, e.getMessage(), e);
+			return null;
+		}
+	}
+
+	public boolean observeTheTextIsVisible(String Text) {
+		// Locate elements inside the modal
+		Locator inputSchema = page.getByTestId("tooleditor-modal-testid").getByText(Text,
+				new Locator.GetByTextOptions().setExact(true));
+		// Check visibility of both
+		boolean isInputVisible = inputSchema.isVisible();
+		// Return true only if both are visible
+		return isInputVisible;
+	}
+
 	public boolean confirmationPopupIsDisplayed() {
 		try {
 			page.waitForTimeout(1000);
@@ -363,4 +430,20 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			return false;
 		}
 	}
+
+	public boolean navigateToAdmin() {
+		try {
+			// Navigate to AI Admin
+			navigateToBotStudioAiAdmin();
+
+			// Click AI Admin tab/button
+			page.locator(Generic_Workspace_Locators.unified_Project_AI_Admin).click();
+			return true;
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
 }

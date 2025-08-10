@@ -87,7 +87,7 @@ Feature: Skills Management
     Then it should show error message as "Please enter a valid description"
     When I observe the "Generate Generate Instructions" button
 		And I click on the "Generate Generate Instructions" button
-		And I observe the "Invalid skill name, only alphanumeric and spaces are allowed" text is displayed
+		And I observe the "Invalid skill name, only alphanumeric and spaces are allowed" skill text is displayed
 		Then the user should be able to logout the application
 		
  @duplicate_skill_validation @tc_ai_agent_75 @tc_ai_agent_76
@@ -297,55 +297,100 @@ Feature: Skills Management
   	
   @tools_functions @tc_ai_agent_145 @tc_ai_agent_146 @tc_ai_agent_147 @tc_ai_agent_148 @tc_ai_agent_149 @tc_ai_agent_150 @tc_ai_agent_151 @tc_ai_agent_152 @tc_ai_agent_153 @tc_ai_agent_154 @tc_ai_agent_155 @tc_ai_agent_156 @tc_ai_agent_157 @tc_ai_agent_158 @tc_ai_agent_159
   Scenario: Test tools/functions functionality @tools_functions @tc_ai_agent_145 @tc_ai_agent_146 @tc_ai_agent_147 @tc_ai_agent_148 @tc_ai_agent_149 @tc_ai_agent_150 @tc_ai_agent_151 @tc_ai_agent_152 @tc_ai_agent_153 @tc_ai_agent_154 @tc_ai_agent_155 @tc_ai_agent_156 @tc_ai_agent_157 @tc_ai_agent_158 @tc_ai_agent_159
-  	Given I click on the "Add Skill" button 
-    	When I enter "Assistant" in the "Name" Field
-    	Then it should accept the character with Agent name Field
-    	And I click on the "Base Template (Optional)" dropdown
-			And I click on the "Travel Assistant Agent" text
-    	When I observe the "Generate Generate Instructions" button
-			And I click on the "Generate Generate Instructions" button
-			And "Skill Objective" Instruction field is clicked
-			And Instruction field is displayed with "travel assistant" is displayed	
-			And text entered in the Instruction field of "0" with character as "@"
-			Then I should see a list of available tools as "get_faq_answer System"
-			Then I should see a list of available tools as "get_context_data System"
-			Then I should see a list of available tools as "search_api"
-			Then I should see a list of available tools as "get_context_data_content_tag"
-			Then I should see a list of available tools as "get_faq_answer_content_tag"
-			And I click on the "get_context_data System" text
-			And I click on the "Save" button
-			And "Skill Objective" Instruction field is clicked
-			And Instruction field is displayed with "travel assistant" is displayed
-			And text entered in the Instruction field of "0" with character as "@"
-			And I click on the "search_api System" text
-			And I click on the "Save" button
-			And "Skill Objective" Instruction field is clicked
-			And Instruction field is displayed with "travel assistant" is displayed
-			And text entered in the Instruction field of "0" with character as "@"
-			And I click on the "get_faq_answer" text
-			And I click on the "Save" button
-			And "Skill Objective" Instruction field is clicked
-			And Instruction field is displayed with "travel assistant" is displayed
-			And text entered in the Instruction field of "0" with character as "@"
-			And click dropdown from the "get_faq_answer_content_tag" tools dropdown with tag as "Gupshup"
-			And I click on the "Save" button
-			And "Skill Objective" Instruction field is clicked
-			And Instruction field is displayed with "travel assistant" is displayed
-			And text entered in the Instruction field of "0" with character as "@"
-			And click dropdown from the "get_context_data_content_tag" tools dropdown with tag as "Gupshup"
-			And I click on the "Save" button
-    	And the "search_api" tool should be displayed as a chip below the field
-    	And the "get_faq_answer" tool should be displayed as a chip below the field
-    	And the "get_context_data" tool should be displayed as a chip below the field
-    	And the "get_context_data" tool should be displayed as a chip below the field
-    	And the "get_faq_answer_content_tag(Gupshup)" tool should be displayed as a chip below the field
-    	And the "get_context_data_content_tag(Gupshup)" tool should be displayed as a chip below the field
-			Then the user should be able to logout the application
-    	#Then I should be able to add up to 10 tools
-    	#When I attempt to add an 11th tool
-    	#Then I should see an error message about maximum tool limit
-    	#When I click the "X" on a tool chip
-    	#Then the tool should be removed from the selection
+  	Given Navigate to AI Admin Screen
+  	When the user clicks on the create workspace button
+    And the user navigates to content tab and creates category "Gupshup"
+    And the user adds a link to the workspace with "Only provided page" depth
+   	Then the workspace status should be "Ready"
+    And the user navigates to content tab and creates category "Files" by clicking on edit content button
+    And the user adds a Files to the workspace
+    Then the workspace status should be "Ready"
+    And the user navigates to content tab and creates category "TextInput" by clicking on edit content button
+    And the user adds a TextInput to the workspace
+    Then the workspace status should be "Ready"
+  	And the user navigates to the Settings tab
+  	And the user uploads a valid intent and entities file "Loaded_Intent_Entities.zip"
+  	And the user clicks on the Continue button and its in "Ready" status
+    And I am on the "AI Agent" tab
+    And I click on the "Get Started" button
+    Given I am on the "Agent Personality" sub tab
+    When I enter "Clara" in the "Agent Name" Field
+    When I locate the "Behavior" options
+    Then dropdown should display "behaviour" as "Respectful and Persuasive"
+		Then dropdown should display "behaviour" as "Ideal for Sales use case" subtext
+		When I locate the "Language Style" options
+		Then dropdown should display "languageStyle" as "Straightforward"
+		Then dropdown should display "languageStyle" as "Ideal for E-commerce, quick customer support, or productivity tools. Tone: Clear, concise, and to the point." subtext
+		When I locate the "Use Emoticons" options
+		Then dropdown should display as "Frequently"
+		When I locate the "Additional Remark" options
+		When I enter "Hello, this is a test. こんにちは" in the "Additional Remark" Field
+		When I enter "🤖 Welcome Message for a Bot 👋 Hello! I’m your virtual assistant, here to help you 24/7. Whether you need information, support, or just someone to chat with, I’m just a message away.How can I assist you today?" in the "Greeting Message" Field
+    Then it should accept the character with Greeting Message Field
+		When I observe the "Preview" button
+		And I click on the "Preview" button
+		And verify user view the "Clara" as text in the Personality page
+		And verify user view the "Respectful and Persuasive" as text in the Personality page
+		And verify user view the "Straightforward" as text in the Personality page
+		And verify user view the "Emoticon: Frequently" as text in the Personality page
+		And verify user view the "Hello, this is a test. こんにちは" as text in the Personality page
+		And verify user view the "🤖 Welcome Message for a Bot 👋 Hello! I’m your virtual assistant, here to help you 24/7. Whether you need information, support, or just someone to chat with, I’m just a message away.How can I assist you today?" as text in the Personality page
+		When I observe the "Save" button
+		And I click on the "Save" button
+		And success prompt should display with the agent name "Clara"
+		When I observe the "Skip" button
+		And I click on the "Skip" button
+		And verify user view the "Overview" as text in the Personality page
+    And I am on the "Skills" sub tab
+  	And I click on the "Add Skill" button 
+    When I enter "Assistant" in the "Name" Field
+    Then it should accept the character with Agent name Field
+    And I click on the "Base Template (Optional)" dropdown
+		And I click on the "Travel Assistant Agent" text
+    When I observe the "Generate Generate Instructions" button
+		And I click on the "Generate Generate Instructions" button
+		And "Skill Objective" Instruction field is clicked
+		And Instruction field is displayed with "travel assistant" is displayed	
+		And text entered in the Instruction field of "0" with character as "@"
+		Then I should see a list of available tools as "get_faq_answer System"
+		Then I should see a list of available tools as "get_context_data System"
+		Then I should see a list of available tools as "search_api"
+		Then I should see a list of available tools as "get_context_data_content_tag"
+		Then I should see a list of available tools as "get_faq_answer_content_tag"
+		And I click on the "get_context_data System" text
+		And I click on the "Save" button
+		And "Skill Objective" Instruction field is clicked
+		And Instruction field is displayed with "travel assistant" is displayed
+		And text entered in the Instruction field of "0" with character as "@"
+		And I click on the "search_api System" text
+		And I click on the "Save" button
+		And "Skill Objective" Instruction field is clicked
+		And Instruction field is displayed with "travel assistant" is displayed
+		And text entered in the Instruction field of "0" with character as "@"
+		And I click on the "get_faq_answer" text
+		And I click on the "Save" button
+		And "Skill Objective" Instruction field is clicked
+		And Instruction field is displayed with "travel assistant" is displayed
+		And text entered in the Instruction field of "0" with character as "@"
+		And click dropdown from the "get_faq_answer_content_tag" tools dropdown with tag as "Gupshup"
+		And I click on the "Save" button
+		And "Skill Objective" Instruction field is clicked
+		And Instruction field is displayed with "travel assistant" is displayed
+		And text entered in the Instruction field of "0" with character as "@"
+		And click dropdown from the "get_context_data_content_tag" tools dropdown with tag as "Gupshup"
+		And I click on the "Save" button
+    And the "search_api" tool should be displayed as a chip below the field
+    And the "get_faq_answer" tool should be displayed as a chip below the field
+    And the "get_context_data" tool should be displayed as a chip below the field
+    And the "get_context_data" tool should be displayed as a chip below the field
+    And the "get_faq_answer_content_tag(Gupshup)" tool should be displayed as a chip below the field
+    And the "get_context_data_content_tag(Gupshup)" tool should be displayed as a chip below the field
+		Then the user should be able to logout the application
+    #Then I should be able to add up to 10 tools
+    #When I attempt to add an 11th tool
+    #Then I should see an error message about maximum tool limit
+    #When I click the "X" on a tool chip
+    #Then the tool should be removed from the selection
   	
  	@journey_completion_criteria @tc_ai_agent_160 @tc_ai_agent_161 @tc_ai_agent_162 @tc_ai_agent_163 @tc_ai_agent_164 @tc_ai_agent_165 @tc_ai_agent_166
   Scenario: Validate journey completion criteria field @journey_completion_criteria @tc_ai_agent_160 @tc_ai_agent_161 @tc_ai_agent_162 @tc_ai_agent_163 @tc_ai_agent_164 @tc_ai_agent_165 @tc_ai_agent_166
@@ -538,6 +583,9 @@ Feature: Skills Management
 		And I click on the "Save" button
 		And duplicate skill name error message is displayed
 		Then the user should be able to logout the application
+    
+    
+    #not Scripted
     #When I add tools to a skill
     #Then I should be able to add only unique tools
     #And I should be able to add up to 10 unique tools

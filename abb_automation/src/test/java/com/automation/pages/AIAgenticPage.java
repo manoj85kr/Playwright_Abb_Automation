@@ -58,6 +58,12 @@ public class AIAgenticPage extends BasePage {
 	 */
 	public boolean clickAISubTabByName(String tabName) {
 		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		try {
 			page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(tabName)).click();
 			return true;
 		} catch (Exception e) {
@@ -66,16 +72,17 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
-	public boolean enterTextInTheAgentNameField(String NameOfAgent, String Name) {
+	public boolean enterTextInTheAgentNameField(String NameToBeEntered, String FieldToBeEntered) {
 		try {
 			page.waitForTimeout(1000);
-			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(Name)).click();
-			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(Name)).fill("");
+			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(FieldToBeEntered)).click();
+			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(FieldToBeEntered)).fill("");
 			page.waitForTimeout(1000);
-			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(Name)).fill(NameOfAgent);
+			page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName(FieldToBeEntered))
+					.fill(NameToBeEntered);
 			return true;
 		} catch (Exception e) {
-			logger.error("Exception in clicksOnTheCreateWorkspaceButton: " + e.getMessage(), e);
+			logger.error("Exception in enterTextInTheAgentNameField: " + e.getMessage(), e);
 			return false;
 		}
 	}
@@ -297,7 +304,7 @@ public class AIAgenticPage extends BasePage {
 	/**
 	 * Enhanced method to show error messages with improved element detection Uses
 	 * multiple selector strategies and better error handling
-	 * 
+	 *
 	 * @param errorText The error text to search for
 	 * @return The error message text if found, null otherwise
 	 */
@@ -327,7 +334,6 @@ public class AIAgenticPage extends BasePage {
 			// Strategy 2: Try partial text match for space-only case
 			if (errorText.contains("Special characters not allowed")) {
 				try {
-					// Look for any error message containing "blank" or "space"
 					Locator errorLocator = page.locator("text=/.*blank.*|.*space.*/i");
 					if (errorLocator.count() > 0) {
 						String errorMessage = errorLocator.first().innerText();
@@ -367,14 +373,12 @@ public class AIAgenticPage extends BasePage {
 				logger.debug("CSS selector search failed for: {}", errorText);
 			}
 
-			// Strategy 5: For greeting message errors, be very specific
+			// Strategy 5: Greeting message specific
 			if (errorText.contains("Greeting message")) {
 				try {
-					// Look specifically for greeting message errors with exact field context
 					Locator greetingField = page.getByRole(AriaRole.TEXTBOX,
 							new Page.GetByRoleOptions().setName("Greeting Message"));
 					if (greetingField.count() > 0) {
-						// Look for error messages that are specifically related to greeting message
 						Locator greetingErrors = page.locator("text=/.*Greeting message.*/i");
 						if (greetingErrors.count() > 0) {
 							for (int i = 0; i < greetingErrors.count(); i++) {
@@ -390,8 +394,6 @@ public class AIAgenticPage extends BasePage {
 					logger.debug("Greeting message error search failed: {}", e.getMessage());
 				}
 
-				// Strategy 5a: Try to find any error message containing "Greeting message"
-				// specifically
 				try {
 					Locator allErrors = page.locator("text=/.*exceed.*|.*characters.*/i");
 					if (allErrors.count() > 0) {
@@ -408,10 +410,9 @@ public class AIAgenticPage extends BasePage {
 				}
 			}
 
-			// Strategy 6: For additional remark errors, be very specific
+			// Strategy 6: Additional remarks specific
 			if (errorText.contains("Additional remarks")) {
 				try {
-					// Look specifically for additional remark errors
 					Locator remarkErrors = page.locator("text=/.*Additional remarks.*/i");
 					if (remarkErrors.count() > 0) {
 						for (int i = 0; i < remarkErrors.count(); i++) {
@@ -427,10 +428,28 @@ public class AIAgenticPage extends BasePage {
 				}
 			}
 
-			// Strategy 7: For character limit errors, try more specific selectors
+			// Strategy 6a: Description field specific
+			if (errorText.contains("Description")) {
+				try {
+					Locator descErrors = page.locator("text=/.*Description.*/i");
+					if (descErrors.count() > 0) {
+						for (int i = 0; i < descErrors.count(); i++) {
+							String text = descErrors.nth(i).innerText();
+							if (text.contains("Description") && (text.contains("enter") || text.contains("required")
+									|| text.contains("empty"))) {
+								logger.info("Found description error: {}", text);
+								return text;
+							}
+						}
+					}
+				} catch (Exception e) {
+					logger.debug("Description error search failed: {}", e.getMessage());
+				}
+			}
+
+			// Strategy 7: Character limit errors
 			if (errorText.contains("1024 characters") || errorText.contains("250 characters")) {
 				try {
-					// Try to find any text containing the character limit
 					Locator errorLocator = page.locator("text=/.*1024.*|.*250.*/i");
 					if (errorLocator.count() > 0) {
 						for (int i = 0; i < errorLocator.count(); i++) {
@@ -445,12 +464,10 @@ public class AIAgenticPage extends BasePage {
 					logger.debug("Character limit error search failed: {}", e.getMessage());
 				}
 
-				// Strategy 7a: Try to find any error message near the greeting message field
 				try {
 					Locator greetingField = page.getByRole(AriaRole.TEXTBOX,
 							new Page.GetByRoleOptions().setName("Greeting Message"));
 					if (greetingField.count() > 0) {
-						// Look for error messages near the field
 						Locator nearbyErrors = page.locator("text=/.*exceed.*|.*characters.*|.*1024.*|.*250.*/i");
 						if (nearbyErrors.count() > 0) {
 							for (int i = 0; i < nearbyErrors.count(); i++) {
@@ -467,14 +484,12 @@ public class AIAgenticPage extends BasePage {
 				}
 			}
 
-			// Strategy 8: Final fallback - look for any error message containing the
-			// expected text
+			// Strategy 8: Final fallback
 			try {
 				Locator allErrorMessages = page.locator("text=/.*exceed.*|.*characters.*|.*empty.*|.*required.*/i");
 				if (allErrorMessages.count() > 0) {
 					for (int i = 0; i < allErrorMessages.count(); i++) {
 						String text = allErrorMessages.nth(i).innerText();
-						// Check if this error message matches the expected error text
 						if (text.contains("exceed") && text.contains("characters")) {
 							logger.info("Found fallback error message: {}", text);
 							return text;
@@ -494,29 +509,248 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+//	/**
+//	 * Enhanced method to show error messages with improved element detection Uses
+//	 * multiple selector strategies and better error handling
+//	 * 
+//	 * @param errorText The error text to search for
+//	 * @return The error message text if found, null otherwise
+//	 */
+//	public String showErrorMessageAs(String errorText) {
+//		try {
+//			logger.info("Searching for error message: {}", errorText);
+//
+//			// Wait for page to be stable - increased timeout for character limit errors
+//			if (errorText.contains("1024 characters") || errorText.contains("250 characters")) {
+//				page.waitForTimeout(3000); // Longer wait for character limit errors
+//			} else {
+//				page.waitForTimeout(2000);
+//			}
+//
+//			// Strategy 1: Try exact text match with shorter timeout
+//			try {
+//				Locator errorLocator = page.getByText(errorText);
+//				if (errorLocator.count() > 0 && errorLocator.isVisible()) {
+//					String errorMessage = errorLocator.innerText();
+//					logger.info("Found error message using exact text: {}", errorMessage);
+//					return errorMessage;
+//				}
+//			} catch (Exception e) {
+//				logger.debug("Exact text search failed for: {}", errorText);
+//			}
+//
+//			// Strategy 2: Try partial text match for space-only case
+//			if (errorText.contains("Special characters not allowed")) {
+//				try {
+//					// Look for any error message containing "blank" or "space"
+//					Locator errorLocator = page.locator("text=/.*blank.*|.*space.*/i");
+//					if (errorLocator.count() > 0) {
+//						String errorMessage = errorLocator.first().innerText();
+//						logger.info("Found error message using partial match: {}", errorMessage);
+//						return errorMessage;
+//					}
+//				} catch (Exception e) {
+//					logger.debug("Partial text search failed for space case: {}", errorText);
+//				}
+//			}
+//
+//			// Strategy 3: Try by role and name
+//			try {
+//				Locator errorLocator = page.getByRole(AriaRole.ALERT, new Page.GetByRoleOptions().setName(errorText));
+//				if (errorLocator.count() > 0 && errorLocator.isVisible()) {
+//					String errorMessage = errorLocator.innerText();
+//					logger.info("Found error message using role selector: {}", errorMessage);
+//					return errorMessage;
+//				}
+//			} catch (Exception e) {
+//				logger.debug("Role selector failed for: {}", errorText);
+//			}
+//
+//			// Strategy 4: Try by CSS class pattern for error messages
+//			try {
+//				Locator errorLocator = page.locator(".error-message, .alert-error, .text-error, [class*='error']");
+//				if (errorLocator.count() > 0) {
+//					for (int i = 0; i < errorLocator.count(); i++) {
+//						String text = errorLocator.nth(i).innerText();
+//						if (text.contains("blank") || text.contains("space") || text.contains("Special characters")) {
+//							logger.info("Found error message using CSS selector: {}", text);
+//							return text;
+//						}
+//					}
+//				}
+//			} catch (Exception e) {
+//				logger.debug("CSS selector search failed for: {}", errorText);
+//			}
+//
+//			// Strategy 5: For greeting message errors, be very specific
+//			if (errorText.contains("Greeting message")) {
+//				try {
+//					// Look specifically for greeting message errors with exact field context
+//					Locator greetingField = page.getByRole(AriaRole.TEXTBOX,
+//							new Page.GetByRoleOptions().setName("Greeting Message"));
+//					if (greetingField.count() > 0) {
+//						// Look for error messages that are specifically related to greeting message
+//						Locator greetingErrors = page.locator("text=/.*Greeting message.*/i");
+//						if (greetingErrors.count() > 0) {
+//							for (int i = 0; i < greetingErrors.count(); i++) {
+//								String text = greetingErrors.nth(i).innerText();
+//								if (text.contains("Greeting message") && text.contains("exceed")) {
+//									logger.info("Found greeting message error: {}", text);
+//									return text;
+//								}
+//							}
+//						}
+//					}
+//				} catch (Exception e) {
+//					logger.debug("Greeting message error search failed: {}", e.getMessage());
+//				}
+//
+//				// Strategy 5a: Try to find any error message containing "Greeting message"
+//				// specifically
+//				try {
+//					Locator allErrors = page.locator("text=/.*exceed.*|.*characters.*/i");
+//					if (allErrors.count() > 0) {
+//						for (int i = 0; i < allErrors.count(); i++) {
+//							String text = allErrors.nth(i).innerText();
+//							if (text.contains("Greeting message") && text.contains("exceed")) {
+//								logger.info("Found greeting message error in all errors: {}", text);
+//								return text;
+//							}
+//						}
+//					}
+//				} catch (Exception e) {
+//					logger.debug("All errors search for greeting message failed: {}", e.getMessage());
+//				}
+//			}
+//
+//			// Strategy 6: For additional remark errors, be very specific
+//			if (errorText.contains("Additional remarks")) {
+//				try {
+//					// Look specifically for additional remark errors
+//					Locator remarkErrors = page.locator("text=/.*Additional remarks.*/i");
+//					if (remarkErrors.count() > 0) {
+//						for (int i = 0; i < remarkErrors.count(); i++) {
+//							String text = remarkErrors.nth(i).innerText();
+//							if (text.contains("Additional remarks") && text.contains("exceed")) {
+//								logger.info("Found additional remark error: {}", text);
+//								return text;
+//							}
+//						}
+//					}
+//				} catch (Exception e) {
+//					logger.debug("Additional remark error search failed: {}", e.getMessage());
+//				}
+//			}
+//
+//			// Strategy 7: For character limit errors, try more specific selectors
+//			if (errorText.contains("1024 characters") || errorText.contains("250 characters")) {
+//				try {
+//					// Try to find any text containing the character limit
+//					Locator errorLocator = page.locator("text=/.*1024.*|.*250.*/i");
+//					if (errorLocator.count() > 0) {
+//						for (int i = 0; i < errorLocator.count(); i++) {
+//							String text = errorLocator.nth(i).innerText();
+//							if (text.contains("exceed") || text.contains("characters")) {
+//								logger.info("Found character limit error message: {}", text);
+//								return text;
+//							}
+//						}
+//					}
+//				} catch (Exception e) {
+//					logger.debug("Character limit error search failed: {}", e.getMessage());
+//				}
+//
+//				// Strategy 7a: Try to find any error message near the greeting message field
+//				try {
+//					Locator greetingField = page.getByRole(AriaRole.TEXTBOX,
+//							new Page.GetByRoleOptions().setName("Greeting Message"));
+//					if (greetingField.count() > 0) {
+//						// Look for error messages near the field
+//						Locator nearbyErrors = page.locator("text=/.*exceed.*|.*characters.*|.*1024.*|.*250.*/i");
+//						if (nearbyErrors.count() > 0) {
+//							for (int i = 0; i < nearbyErrors.count(); i++) {
+//								String text = nearbyErrors.nth(i).innerText();
+//								if (text.contains("exceed") || text.contains("characters")) {
+//									logger.info("Found nearby error message: {}", text);
+//									return text;
+//								}
+//							}
+//						}
+//					}
+//				} catch (Exception e) {
+//					logger.debug("Nearby error search failed: {}", e.getMessage());
+//				}
+//			}
+//
+//			// Strategy 8: Final fallback - look for any error message containing the
+//			// expected text
+//			try {
+//				Locator allErrorMessages = page.locator("text=/.*exceed.*|.*characters.*|.*empty.*|.*required.*/i");
+//				if (allErrorMessages.count() > 0) {
+//					for (int i = 0; i < allErrorMessages.count(); i++) {
+//						String text = allErrorMessages.nth(i).innerText();
+//						// Check if this error message matches the expected error text
+//						if (text.contains("exceed") && text.contains("characters")) {
+//							logger.info("Found fallback error message: {}", text);
+//							return text;
+//						}
+//					}
+//				}
+//			} catch (Exception e) {
+//				logger.debug("Fallback error search failed: {}", e.getMessage());
+//			}
+//
+//			logger.warn("Error message not found: {}", errorText);
+//			return null;
+//
+//		} catch (Exception e) {
+//			logger.error("Exception in showErrorMessageAs for '{}': {}", errorText, e.getMessage(), e);
+//			return null;
+//		}
+//	}
+
 	public boolean areAgentNameErrorsNotVisible() {
+		// Use safe pause method to avoid defaultNavigationTimeout null pointer
+		// exception
+		// safePause("Checking for agent name errors");
 		String[] errorMessages = { "Agent Name must be at least 3 characters long", "Agent Name is required",
 				"Agent Name must not exceed 50 characters",
-				"Special characters not allowed. Space is allowed but Name can’t be blank.",
+				"Special characters not allowed. Space is allowed but Name can't be blank.",
 				"Skill name must be at least 3 characters long", "Skill name cannot exceed 50 characters",
 				"Special characters are not allowed", "Skill name cannot be blank",
 				"Minimum 10 characters are required", "Please enter a valid description",
-				"Maximum 500 characters limit exceeded", "Minimum 25 characters are required" };
-
-		try {
-			for (String error : errorMessages) {
-				Locator errorLocator = page.getByText(error);
-				if (errorLocator.count() > 0 && errorLocator.first().isVisible()) {
-					System.err.println("Error message is visible: " + error);
-					return false; // Fail if any error is visible
-				}
-			}
-			return true; // All error messages are not visible
-		} catch (Exception e) {
-			System.err.println("Exception while checking error messages: " + e.getMessage());
-			e.printStackTrace();
+				"Maximum 500 characters limit exceeded", "Minimum 25 characters are required",
+				"Minimum 3 characters required", "Max 50 characters limit exceeded.",
+				"Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed.",
+				"Minimum 10 characters required", "Max 500 characters limit exceeded.", "Please enter a Description" };
+		// Defensive check: page must be initialized
+		if (page == null) {
+			System.err.println("Page object is null — cannot check for error messages.");
 			return false;
 		}
+		boolean noErrorsVisible = true;
+		for (String error : errorMessages) {
+			try {
+				// Use partial match (contains text) for more flexibility
+				Locator errorLocator = page.locator("text=" + error);
+
+				int count = errorLocator.count();
+				if (count > 0) {
+					// Check if any matched element is visible
+					for (int i = 0; i < count; i++) {
+						if (errorLocator.nth(i).isVisible()) {
+							System.err.println("Error message is visible: " + error);
+							noErrorsVisible = false; // but keep checking others
+						}
+					}
+				}
+			} catch (Exception e) {
+				System.err.println("Error while checking for message: " + error);
+				e.printStackTrace();
+				noErrorsVisible = false;
+			}
+		}
+		return noErrorsVisible;
 	}
 
 	public boolean areGreetingMessageErrorsNotVisible() {
@@ -819,6 +1053,18 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean userAbleToViewSuccessMessageOnSaving() {
+		try {
+			page.getByTestId("autobot-notification-toast-success-title").isVisible();
+			page.getByTestId("autobot-notification-toast-success-description").isVisible();
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in success message is displayed: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
 	public boolean dropdownBaseTemplateIsClicked(String base) {
 		try {
 			page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(base)).click();
@@ -1057,21 +1303,25 @@ public class AIAgenticPage extends BasePage {
 	 * Checks whether a button with the given text is enabled using only the
 	 * 'disabled' attribute.
 	 *
-	 * @param page       Playwright Page instance
 	 * @param buttonText Visible text of the button (e.g., "Save", "Cancel")
 	 * @return true if the button is enabled, false if disabled or not found
 	 */
 	public boolean isButtonEnabled(String buttonText) {
 		try {
-			// Locate the button by its visible text
-			Locator button = page.locator("button", new Page.LocatorOptions().setHasText(buttonText));
-
-			// Wait until the button is attached to the DOM
-			button.waitFor(new Locator.WaitForOptions().setTimeout(5000));
-
-			// Return the negation of isDisabled
-			return !button.isDisabled();
-
+			// Locate the button using visible text
+			Locator button = page.getByRole(AriaRole.BUTTON,
+					new Page.GetByRoleOptions().setName(buttonText));
+			button.waitFor(new Locator.WaitForOptions().setTimeout(2000) // 10 seconds
+					.setState(WaitForSelectorState.VISIBLE));
+			// Retry checking enabled state in case it becomes enabled a bit later
+			for (int i = 0; i < 10; i++) {
+				if (!button.isDisabled()) {
+					return true;
+				}
+				Thread.sleep(1000); // Wait 500ms before retrying
+			}
+			System.err.println("Button '" + buttonText + "' is visible but still disabled after waiting.");
+			return false;
 		} catch (Exception e) {
 			System.err.println("Error checking button state for '" + buttonText + "': " + e.getMessage());
 			return false;
@@ -1089,7 +1339,7 @@ public class AIAgenticPage extends BasePage {
 	public boolean isButtonDisabled(String buttonText) {
 		try {
 			// Locate the button by its visible text
-			Locator button = page.locator("button", new Page.LocatorOptions().setHasText(buttonText));
+			Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(buttonText));
 
 			// Wait until the button is attached to the DOM
 			button.waitFor(new Locator.WaitForOptions().setTimeout(5000));
@@ -1103,4 +1353,150 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+//	public boolean enterTheCurlInTheSampleRequest() {
+//	    try {
+//	        // Store the locator in a variable for reuse
+//	        Locator curlEditor = page.locator(
+//	            "div:nth-child(4) > .MuiPaper-root > .MuiCollapse-root > .MuiCollapse-wrapper > "
+//	          + ".MuiCollapse-wrapperInner > .MuiAccordion-region > .MuiAccordionDetails-root > "
+//	          + ".Accordion_module_content_6335a524 > .MuiGrid-root.MuiGrid-container.css-5s49tn > "
+//	          + "div:nth-child(2) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > "
+//	          + "section > .styles_editorContainer__aLDgn > .monaco-editor > .overflow-guard > "
+//	          + ".monaco-scrollable-element > .lines-content > .view-lines"
+//	        );
+//	        // Click inside the editor
+//	        curlEditor.click();
+//	        // Fill with cURL command
+//	        curlEditor.fill(
+//	            "curl --location 'https://api.restful-api.dev/objects' \\\n"
+//	          + "--header 'accept: application/json' \\\n"
+//	          + "--header 'Content-Type: application/json' \\\n"
+//	          + "--data '{\n"
+//	          + "  \"year\": 2019,\n"
+//	          + "  \"price\": 1849.99,\n"
+//	          + "  \"cpu_model\": \"Intel Core i9\",\n"
+//	          + "  \"hard_disk_size\": \"1 TB\"\n"
+//	          + "}'"
+//	        );
+//	        return true; // Success
+//	    } catch (Exception e) {
+//	        System.err.println("❌ Unable to enter the cURL command: " + e.getMessage());
+//	        return false;
+//	    }
+//	}
+
+	public boolean observeTheTextIsVisibleInPrompt(String text) {
+		Locator inputSchema = page.getByText(text, new Page.GetByTextOptions().setExact(true));
+		return inputSchema.isVisible();
+	}
+
+	public void typeInMonacoEditor(String monacoEditorSelector, String text) {
+		Locator editor = page.locator(monacoEditorSelector);
+		editor.click();
+		Locator inputArea = editor.locator("textarea.inputarea");
+		inputArea.waitFor();
+		if (System.getProperty("os.name").toLowerCase().contains("mac")) {
+			inputArea.press("Meta+A");
+		} else {
+			inputArea.press("Control+A");
+		}
+		inputArea.press("Delete");
+		inputArea.type(text, new Locator.TypeOptions().setDelay(20));
+	}
+
+	public boolean enterTheCurlInTheSampleRequest() {
+		String curlCommand = """
+				curl --location 'https://api.restful-api.dev/objects' \
+				--header 'accept: application/json' \
+				--header 'Content-Type: application/json' \
+				--data '{
+				  "year": 2019,
+				  "price": 1849.99,
+				  "cpu_model": "Intel Core i9",
+				  "hard_disk_size": "1 TB"
+				}'
+				""";
+
+		typeInMonacoEditor(
+				"div:nth-child(4) > .MuiPaper-root > .MuiCollapse-root > .MuiCollapse-wrapper > .MuiCollapse-wrapperInner > .MuiAccordion-region > .MuiAccordionDetails-root > .Accordion_module_content_6335a524 > .MuiGrid-root.MuiGrid-container.css-5s49tn > div:nth-child(2) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor",
+				curlCommand);
+		return true;
+	}
+
+	public boolean enterTheCurlInTheSampleResponse() {
+		String sampleJsonResponse = """
+				{
+				    "id": "ff8081819782e69e01988ecc2fce2963",
+				    "name": "Apple MacBook Pro 16",
+				    "createdAt": "2025-08-09T12:26:43.023+00:00",
+				    "data": {
+				        "year": 2019,
+				        "price": 1849.99,
+				        "CPU model": "Intel Core i9",
+				        "Hard disk size": "1 TB"
+				    }
+				}
+				""";
+		typeInMonacoEditor(
+				"div:nth-child(3) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor",
+				sampleJsonResponse);
+		return true;
+	}
+
+	public boolean exactValueOfButtonIsVisible(String text) {
+		try {
+			return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(text).setExact(true))
+					.isVisible();
+		} catch (Exception e) {
+			System.err.println("Button is not visible': " + e.getMessage());
+			return false;
+		}
+	}
+
+	public boolean exactValueOfButtonIsClickable(String text) {
+		try {
+			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(text).setExact(true)).click();
+			return true;
+		} catch (Exception e) {
+			System.err.println("Button is not visible': " + e.getMessage());
+			return false;
+		}
+	}
+
+	/**
+	 * Test method to demonstrate that page.pause() works properly with safe timeout
+	 * handling. This method can be used to verify that the pause functionality is
+	 * working.
+	 * 
+	 * @param reason The reason for the pause
+	 * @return true if pause was successful, false otherwise
+	 */
+	public boolean testSafePauseFunctionality(String reason) {
+		try {
+			logger.info("Testing safe pause functionality for: {}", reason);
+
+			// Ensure timeouts are set before attempting to pause
+			ensureTimeoutsSet();
+
+			// Use the safe pause method
+			safePause(reason);
+
+			logger.info("Safe pause executed successfully");
+			return true;
+		} catch (Exception e) {
+			logger.error("Error testing safe pause functionality: {}", e.getMessage(), e);
+			return false;
+		}
+	}
+
+	/**
+	 * Test method to demonstrate that page.pause() works properly with safe timeout
+	 * handling. This method can be used to verify that the pause functionality is
+	 * working.
+	 * 
+	 * @return true if pause was successful, false otherwise
+	 */
+	public boolean testSafePauseFunctionality() {
+		return testSafePauseFunctionality("Testing pause functionality");
+	}
 }

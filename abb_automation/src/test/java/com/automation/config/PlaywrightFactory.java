@@ -111,7 +111,9 @@ public class PlaywrightFactory {
                     String videoPath = config.getVideoPath();
                     
                     logger.info("Creating ephemeral browser context with viewport: {}x{}", viewportWidth, viewportHeight);
-                    playwright = Playwright.create();
+                    
+                    // Use existing playwright instance instead of creating new one
+                    playwright = getPlaywright();
                     
                     // Use configured browser type and headless setting
                     String configuredBrowser = config.getBrowser();
@@ -161,39 +163,64 @@ public class PlaywrightFactory {
         return context;
     }
 
-    /**
-     * Creates a page instance with thread safety for persistent context.
-     * 
-     * @param context The browser context
-     * @return The page instance
-     */
-    public Page getPersistentPage(BrowserContext context) {
-        if (page == null) {
-            synchronized (lock) {
-                if (page == null) {
-                    logger.info("Creating new page in persistent context");
-                    try {
-                        page = context.pages().isEmpty() ? context.newPage() : context.pages().get(0);
-                        page.setDefaultTimeout(config.getTimeout());
-                        page.addStyleTag(new Page.AddStyleTagOptions().setContent(
-                            "::-webkit-scrollbar { display: block !important; width: 12px !important; }"
-                        ));
-                        page.evaluate("""
-                            const drawer = document.querySelector('div.MuiDrawer-root');
-                            if (drawer) {
-                                drawer.style.overflow = 'auto';
-                            }
-                        """);
-                        logger.info("Page created with configurable timeout and forced scrollbars");
-                    } catch (Exception e) {
-                        logger.error("Failed to create page in persistent context", e);
-                        throw e;
-                    }
-                }
-            }
-        }
-        return page;
-    }
+	/**
+	 * Ensures that all required timeouts are set on a page object.
+	 * This method can be called on any page to guarantee timeouts are configured.
+	 * 
+	 * @param page The page object to configure
+	 * @return The configured page object
+	 */
+	public Page ensureTimeoutsSet(Page page) {
+		if (page != null) {
+			try {
+				page.setDefaultTimeout(config.getTimeout());
+				page.setDefaultNavigationTimeout(config.getNavigationTimeout());
+				logger.info("Ensured timeouts set on page - defaultTimeout: {}, defaultNavigationTimeout: {}", 
+					config.getTimeout(), config.getNavigationTimeout());
+			} catch (Exception e) {
+				logger.error("Failed to set timeouts on page: {}", e.getMessage(), e);
+			}
+		}
+		return page;
+	}
+
+	/**
+	 * Creates a page instance with thread safety for persistent context.
+	 * 
+	 * @param context The browser context
+	 * @return The page instance
+	 */
+	public Page getPersistentPage(BrowserContext context) {
+		if (page == null) {
+			synchronized (lock) {
+				if (page == null) {
+					logger.info("Creating new page in persistent context");
+					try {
+						page = context.pages().isEmpty() ? context.newPage() : context.pages().get(0);
+						// Use the enhanced timeout setting method
+						page = ensureTimeoutsSet(page);
+						
+						// Add styling and functionality
+						page.addStyleTag(new Page.AddStyleTagOptions().setContent(
+							"::-webkit-scrollbar { display: block !important; width: 12px !important; }"
+						));
+						page.evaluate("""
+							const drawer = document.querySelector('div.MuiDrawer-root');
+							if (drawer) {
+								drawer.style.overflow = 'auto';
+							}
+						""");
+						
+						logger.info("Page created with configurable timeout and forced scrollbars");
+					} catch (Exception e) {
+						logger.error("Failed to create page in persistent context", e);
+						throw e;
+					}
+				}
+			}
+		}
+		return page;
+	}
 
     /**
      * Creates a complete Playwright setup with persistent context, browser, and page.
@@ -206,7 +233,9 @@ public class PlaywrightFactory {
         logger.info("Initializing page for test");
         context = getEphemeralContext(browserType, headless);
         page = context.newPage();
-        page.setDefaultTimeout(config.getTimeout());
+        // Use the enhanced timeout setting method
+        page = ensureTimeoutsSet(page);
+        logger.info("Page initialized with enhanced timeout configuration");
         return page;
     }
     
