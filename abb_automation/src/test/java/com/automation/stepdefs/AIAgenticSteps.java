@@ -203,6 +203,13 @@ public class AIAgenticSteps {
 		boolean result = agenticPage.clicksOnTheBackButtonPreviewPage();
 		Assert.assertTrue(result, "Preview button is selected");
 	}
+	
+	@And("I click on the Tools back button")
+	public void user_click_on_Tools_back_button_from_preview_page() {
+		boolean result = agenticPage.clicksOnToolsBackButton();
+		Assert.assertTrue(result, "Preview button is selected");
+	}
+	
 
 	@When("verify {string} tab is enabled")
 	public void user_verify_tab_is_enabled(String tabName) {
@@ -528,6 +535,18 @@ public class AIAgenticSteps {
 		Assert.assertTrue(result, "Text is displayed!!!!");
 	}
 
+	@When("I enter the json in the Input Schema text field")
+	public void enterTheJsonInTheInputSchemaTextField() {
+		boolean result = agenticPage.enterTheJsonInTheInputSchema();
+		Assert.assertTrue(result, "Entered the Input Schema in the field");
+	}
+
+	@When("I enter the json in the Output Schema text field")
+	public void enterTheJsonInTheOutputSchemaTextField() {
+		boolean result = agenticPage.enterTheJsonInTheOutputSchema();
+		Assert.assertTrue(result, "Entered the Output Schema in the field");
+	}
+
 	@When("I enter the curl in the Sample Request text field")
 	public void enterTheCurlInTheSampleRequestTextField() {
 		boolean result = agenticPage.enterTheCurlInTheSampleRequest();
@@ -538,6 +557,18 @@ public class AIAgenticSteps {
 	public void enterTheCurlInTheSampleResponseTextField() {
 		boolean result = agenticPage.enterTheCurlInTheSampleResponse();
 		Assert.assertTrue(result, "Entered the sample request in the field");
+	}
+
+	@When("I enter the tool code in the tool code generator text field")
+	public void enterTheToolCodeInTheToolCodeGeneratorTextField() {
+		boolean result = agenticPage.enterTheToolCodeGenerator();
+		Assert.assertTrue(result, "Entered the Tool Code in the field");
+	}
+
+	@When("I enter the sample request in the test button field")
+	public void enterTheSampleRequestInTheTestButtonField() {
+		boolean result = agenticPage.enterTheSampleRequestInTestButton();
+		Assert.assertTrue(result, "Entered the Test button request in the field");
 	}
 
 	@And("I observe the {string} text is displayed in the prompt")
@@ -556,6 +587,13 @@ public class AIAgenticSteps {
 	public void clickTheStringExactButton(String Text) {
 		boolean result = agenticPage.exactValueOfButtonIsClickable(Text);
 		Assert.assertTrue(result, "Text is Displayed");
+	}
+	
+	@And("I observe the {string} duplicate tool text is displayed")
+	public void user_Observe_On_The_Duplicate_Tool_Text_Is_Displayed(String btnName) {
+		String result = genericWorkspacePageCreationLogicPage
+				.observeTheInvalidSkillNameOnlyAlphanumericAndSpacesAreAllowedTextIsDisplayed();
+		Assert.assertEquals(result, btnName);
 	}
 
 }

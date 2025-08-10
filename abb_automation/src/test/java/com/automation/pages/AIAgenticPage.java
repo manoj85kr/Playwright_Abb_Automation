@@ -2,6 +2,8 @@ package com.automation.pages;
 
 import java.nio.file.Paths;
 import java.security.SecureRandom;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 import org.apache.logging.log4j.LogManager;
@@ -913,6 +915,16 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean clicksOnToolsBackButton() {
+		try {
+			page.getByTestId("autobot-icontitle-back-icon-testId").click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in clicksOnTheCreateWorkspaceButton: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
 	public boolean skillTabIsEnabled(String skillTab) {
 		try {
 			Locator tab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(skillTab));
@@ -1309,8 +1321,7 @@ public class AIAgenticPage extends BasePage {
 	public boolean isButtonEnabled(String buttonText) {
 		try {
 			// Locate the button using visible text
-			Locator button = page.getByRole(AriaRole.BUTTON,
-					new Page.GetByRoleOptions().setName(buttonText));
+			Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(buttonText));
 			button.waitFor(new Locator.WaitForOptions().setTimeout(2000) // 10 seconds
 					.setState(WaitForSelectorState.VISIBLE));
 			// Retry checking enabled state in case it becomes enabled a bit later
@@ -1353,38 +1364,6 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
-//	public boolean enterTheCurlInTheSampleRequest() {
-//	    try {
-//	        // Store the locator in a variable for reuse
-//	        Locator curlEditor = page.locator(
-//	            "div:nth-child(4) > .MuiPaper-root > .MuiCollapse-root > .MuiCollapse-wrapper > "
-//	          + ".MuiCollapse-wrapperInner > .MuiAccordion-region > .MuiAccordionDetails-root > "
-//	          + ".Accordion_module_content_6335a524 > .MuiGrid-root.MuiGrid-container.css-5s49tn > "
-//	          + "div:nth-child(2) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > "
-//	          + "section > .styles_editorContainer__aLDgn > .monaco-editor > .overflow-guard > "
-//	          + ".monaco-scrollable-element > .lines-content > .view-lines"
-//	        );
-//	        // Click inside the editor
-//	        curlEditor.click();
-//	        // Fill with cURL command
-//	        curlEditor.fill(
-//	            "curl --location 'https://api.restful-api.dev/objects' \\\n"
-//	          + "--header 'accept: application/json' \\\n"
-//	          + "--header 'Content-Type: application/json' \\\n"
-//	          + "--data '{\n"
-//	          + "  \"year\": 2019,\n"
-//	          + "  \"price\": 1849.99,\n"
-//	          + "  \"cpu_model\": \"Intel Core i9\",\n"
-//	          + "  \"hard_disk_size\": \"1 TB\"\n"
-//	          + "}'"
-//	        );
-//	        return true; // Success
-//	    } catch (Exception e) {
-//	        System.err.println("❌ Unable to enter the cURL command: " + e.getMessage());
-//	        return false;
-//	    }
-//	}
-
 	public boolean observeTheTextIsVisibleInPrompt(String text) {
 		Locator inputSchema = page.getByText(text, new Page.GetByTextOptions().setExact(true));
 		return inputSchema.isVisible();
@@ -1402,6 +1381,291 @@ public class AIAgenticPage extends BasePage {
 		}
 		inputArea.press("Delete");
 		inputArea.type(text, new Locator.TypeOptions().setDelay(20));
+	}
+
+	private void enterJsonInMonaco(String editorSelector, String json) {
+		// 1) Click Monaco editor container to focus
+		page.locator(editorSelector).click();
+
+		// 2) Try JS wipe for all Monaco models
+		try {
+			page.evaluate(
+					"() => { " + " if (window.monaco && monaco.editor && Array.isArray(monaco.editor.getModels())) {"
+							+ "   monaco.editor.getModels().forEach(m => m.setValue(''));" + "   return true;" + " }"
+							+ " return false;" + "}");
+		} catch (Exception ignore) {
+			// Ignore if Monaco not available
+		}
+
+		// 3) Focus hidden textarea and clear via keyboard
+		String taSelector = editorSelector + " textarea";
+		try {
+			page.waitForSelector(taSelector);
+			Locator hiddenTextarea = page.locator(taSelector);
+			hiddenTextarea.click();
+
+			String os = System.getProperty("os.name", "generic").toLowerCase();
+			String selectAll = os.contains("mac") ? "Meta+A" : "Control+A";
+
+			hiddenTextarea.press(selectAll);
+			hiddenTextarea.press("Backspace");
+		} catch (Exception ignored) {
+			// Ignore if textarea not found
+		}
+
+		// 4) Type new JSON
+		page.keyboard().type(json);
+
+		// 5) Debug - show lengths of all Monaco models
+		Object modelLens = page.evaluate(
+				"() => { " + " if (window.monaco && monaco.editor && Array.isArray(monaco.editor.getModels())) {"
+						+ "   return monaco.editor.getModels().map(m => Math.min(m.getValue().length, 10000));" + " }"
+						+ " return [];" + "}");
+		System.out.println("[DEBUG] monaco model lengths (trimmed): " + modelLens);
+	}
+
+	public boolean enterTheJsonInTheInputSchema() {
+		String curlCommand = """
+				{
+				  "type": "function",
+				  "function": {
+				    "name": "MacBook_Inventory_Fetcher",
+				    "description": "Fetches MacBook inventory information based on specified attributes",
+				    "parameters": {
+				      "type": "object",
+				      "properties": {
+				        "year": {
+				          "type": "integer",
+				          "description": "The year of the MacBook model"
+				        },
+				        "price": {
+				          "type": "number",
+				          "description": "The price of the MacBook"
+				        },
+				        "cpu_model": {
+				          "type": "string",
+				          "description": "The CPU model of the MacBook"
+				        },
+				        "hard_disk_size": {
+				          "type": "string",
+				          "description": "The hard disk size of the MacBook"
+				        }
+				      },
+				      "required": [
+				        "year",
+				        "price",
+				        "cpu_model",
+				        "hard_disk_size"
+				      ]
+				    }
+				  }
+				}
+				""".stripIndent();
+
+		String editorSelector = "div:nth-child(1) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > "
+				+ "div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor >> nth=0";
+
+		Map<String, Object> params = new HashMap<>();
+		params.put("selector", "div:nth-child(1) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > "
+				+ "div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor");
+		params.put("value", curlCommand);
+
+		page.evaluate(
+				"params => { " + "const editorEl = document.querySelector(params.selector);" + "if (!editorEl) return;"
+						+ "const editorInstance = monaco.editor.getEditors().find(e => e.getDomNode() === editorEl);"
+						+ "if (editorInstance) editorInstance.getModel().setValue(params.value);" + "}",
+				params);
+
+		// enterJsonInMonaco(editorSelector, curlCommand);
+		return true;
+	}
+
+	public boolean enterTheJsonInTheOutputSchema() {
+		String curlCommand = """
+				{
+				  "type": "object",
+				  "properties": {
+				    "macbook_details": {
+				      "type": "object",
+				      "description": "Details of the MacBook matching the specified attributes",
+				      "properties": {
+				        "id": {
+				          "type": "string",
+				          "description": "Unique identifier for the MacBook"
+				        },
+				        "name": {
+				          "type": "string",
+				          "description": "The name of the MacBook model"
+				        },
+				        "data": {
+				          "type": "object",
+				          "description": "Attributes of the MacBook",
+				          "properties": {
+				            "year": {
+				              "type": "integer",
+				              "description": "The year of the MacBook model"
+				            },
+				            "price": {
+				              "type": "number",
+				              "description": "The price of the MacBook"
+				            },
+				            "CPU model": {
+				              "type": "string",
+				              "description": "The CPU model of the MacBook"
+				            },
+				            "Hard disk size": {
+				              "type": "string",
+				              "description": "The hard disk size of the MacBook"
+				            }
+				          },
+				          "required": ["year", "price", "CPU model", "Hard disk size"]
+				        }
+				      },
+				      "required": ["id", "name", "data"]
+				    }
+				  },
+				  "required": ["macbook_details"]
+				}
+				""".stripIndent();
+
+		String editorSelector = "div:nth-child(2) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > "
+				+ "div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor >> nth=0";
+
+		enterJsonInMonaco(editorSelector, curlCommand);
+		return true;
+	}
+
+	public boolean enterTheToolCodeGenerator() {
+		String curlCommand = """
+				import json
+				import requests
+
+				def api_wrapper(input_json):
+				    \\\"\\\"\\\"
+				    Processes the input JSON to fetch MacBook inventory details from an external API.
+
+				    The input JSON should have the following structure:
+				    {
+				        "name": "Apple MacBook Pro 16",
+				        "data": {
+				            "year": 2019,
+				            "price": 1849.99,
+				            "CPU model": "Intel Core i9",
+				            "Hard disk size": "1 TB"
+				        }
+				    }
+
+				    The function makes a POST request to 'https://api.restful-api.dev/objects' with the supplied input data.
+				    It then extracts the unique id, name, and data from the response and returns them using the output schema:
+				    {
+				        "macbook_details": {
+				            "id": "...",
+				            "name": "...",
+				            "data": {
+				                "year": ...,
+				                "price": ...,
+				                "CPU model": "...",
+				                "Hard disk size": "..."
+				            }
+				        }
+				    }
+
+				    In case of errors, an appropriate error message is returned.
+				    \\\"\\\"\\\"
+				    url = 'https://api.restful-api.dev/objects'
+				    headers = {
+				        'Accept': 'application/json',
+				        'Content-Type': 'application/json'
+				    }
+
+				    try:
+				        # Validate the basic structure of input_json
+				        if not isinstance(input_json, dict):
+				            raise ValueError('Input must be a dictionary.')
+
+				        if 'name' not in input_json or 'data' not in input_json:
+				            raise ValueError('Missing required keys in input_json: name and data are required.')
+
+				        # Ensure that the nested 'data' contains all required keys
+				        required_data_keys = ['year', 'price', 'CPU model', 'Hard disk size']
+				        for key in required_data_keys:
+				            if key not in input_json['data']:
+				                raise ValueError(f'Missing required key in data: {key}')
+
+				        # Prepare payload for the API call using the provided input_json
+				        payload = {
+				            "name": input_json['name'],
+				            "data": input_json['data']
+				        }
+
+				        # Make the POST request to the external API endpoint
+				        response = requests.post(url, headers=headers, json=payload, timeout=10)
+
+				        # Check if the response indicates success
+				        if response.status_code != 200 and response.status_code != 201:
+				            return {"error": f"Failed to fetch data: HTTP {response.status_code}. Response: {response.text}"}
+
+				        # Parse the response JSON
+				        response_data = response.json()
+
+				        # Extract details from the response
+				        macbook_details = {
+				            "id": response_data.get('id', ''),
+				            "name": response_data.get('name', ''),
+				            "data": {
+				                "year": response_data.get('data', {}).get('year', None),
+				                "price": response_data.get('data', {}).get('price', None),
+				                "CPU model": response_data.get('data', {}).get('CPU model', ''),
+				                "Hard disk size": response_data.get('data', {}).get('Hard disk size', '')
+				            }
+				        }
+
+				        # Optional: warn if values are missing
+				        if not macbook_details['id'] or not macbook_details['name'] or None in macbook_details['data'].values() or '' in macbook_details['data'].values():
+				            pass
+
+				        # Structure result according to the output schema
+				        result = {"macbook_details": macbook_details}
+				        return result
+
+				    except Exception as e:
+				        # For any exception, return an error message in JSON format
+				        return {"error": str(e)}
+
+				# For testing purposes
+				if __name__ == '__main__':
+				    test_input = {
+				        "name": "Apple MacBook Pro 16",
+				        "data": {
+				            "year": 2019,
+				            "price": 1849.99,
+				            "CPU model": "Intel Core i9",
+				            "Hard disk size": "1 TB"
+				        }
+				    }
+
+				    result = api_wrapper(test_input)
+				    print(json.dumps(result, indent=2))
+				"""
+				.stripIndent();
+
+		String editorSelector = ".MuiGrid-root.MuiGrid-item.MuiGrid-grid-xs-12 > "
+				+ ".MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > section > "
+				+ ".styles_editorContainer__aLDgn > .monaco-editor >> nth=0";
+
+		// Focus the Monaco editor
+		page.locator(editorSelector).click();
+
+		// Focus the hidden textarea and clear content
+		Locator hiddenTextarea = page.locator(editorSelector + " textarea");
+		hiddenTextarea.click();
+		hiddenTextarea.press("Control+A"); // or "Meta+A" for macOS
+		hiddenTextarea.press("Backspace");
+
+		// Type the Python code into Monaco
+		page.keyboard().type(curlCommand);
+
+		return true;
 	}
 
 	public boolean enterTheCurlInTheSampleRequest() {
@@ -1424,22 +1688,20 @@ public class AIAgenticPage extends BasePage {
 	}
 
 	public boolean enterTheCurlInTheSampleResponse() {
-		String sampleJsonResponse = """
-				{
-				    "id": "ff8081819782e69e01988ecc2fce2963",
-				    "name": "Apple MacBook Pro 16",
-				    "createdAt": "2025-08-09T12:26:43.023+00:00",
-				    "data": {
-				        "year": 2019,
-				        "price": 1849.99,
-				        "CPU model": "Intel Core i9",
-				        "Hard disk size": "1 TB"
-				    }
-				}
-				""";
+		String sampleJsonResponse = "{\"id\":\"ff8081819782e69e01988ecc2fce2963\",\"name\":\"Apple MacBook Pro 16\",\"createdAt\":\"2025-08-09T12:26:43.023+00:00\",\"data\":{\"year\":2019,\"price\":1849.99,\"CPU model\":\"Intel Core i9\",\"Hard disk size\":\"1 TB\"}}";
+
 		typeInMonacoEditor(
 				"div:nth-child(3) > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor",
 				sampleJsonResponse);
+		return true;
+	}
+
+	public boolean enterTheSampleRequestInTestButton() {
+		String jsonString = "{\"name\":\"Apple MacBook Pro 16\",\"data\":{\"year\":2019,\"price\":1849.99,\"CPU model\":\"Intel Core i9\",\"Hard disk size\":\"1 TB\"}}";
+
+		typeInMonacoEditor(
+				".MuiGrid-root.MuiGrid-container.css-f6dbuz > div > .MuiGrid-root.MuiGrid-container.css-1cjns5q > div:nth-child(2) > section > .styles_editorContainer__aLDgn > .monaco-editor >> nth=0",
+				jsonString);
 		return true;
 	}
 

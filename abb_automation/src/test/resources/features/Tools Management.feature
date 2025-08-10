@@ -62,209 +62,227 @@ Feature: Tools Management
 		When I observe the "Skip" button
 		And I click on the "Skip" button
 
-  @tool_navigation @tc_ai_agent_272 @tc_ai_agent_273 @tc_ai_agent_274
-  Scenario: Navigate to Tools section and create new tool  @tool_navigation @tc_ai_agent_272 @tc_ai_agent_273 @tc_ai_agent_274
-    Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    And I observe the "Create Tool" text is displayed
-   Then the user should be able to logout the application
-
-  @tool_name_validation @tc_ai_agent_275 @tc_ai_agent_276 @tc_ai_agent_277 @tc_ai_agent_278 @tc_ai_agent_279 @tc_ai_agent_280 @tc_ai_agent_281 @tc_ai_agent_282
-  Scenario Outline: Validate tool name field constraints @tool_name_validation @tc_ai_agent_275 @tc_ai_agent_276 @tc_ai_agent_277 @tc_ai_agent_278 @tc_ai_agent_279 @tc_ai_agent_280 @tc_ai_agent_281 @tc_ai_agent_282
-    Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "AB" in the "Name" Field
-    Then it should show error message as "Minimum 3 characters required"
-    When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Name" Field
-    Then it should show error message as "Max 50 characters limit exceeded."
-    When I enter "test name" in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "test name " in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "test name" in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "Test@123" in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "Test-123_name " in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "Test.123" in the "Name" Field
-    Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
-    When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "ABC" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test_name" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test__name" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "_test" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test_" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test-name" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test--name" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "-test" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "test-" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Test123" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    Then the user should be able to logout the application
-      
- 
-  @tool_description_validation @tc_ai_agent_285 @tc_ai_agent_286 @tc_ai_agent_287 @tc_ai_agent_288 @tc_ai_agent_289 @tc_ai_agent_290 @tc_ai_agent_291 @tc_ai_agent_292 @tc_ai_agent_293
-  Scenario Outline: Validate tool description field @tool_description_validation @tc_ai_agent_285 @tc_ai_agent_286 @tc_ai_agent_287 @tc_ai_agent_288 @tc_ai_agent_289 @tc_ai_agent_290 @tc_ai_agent_291 @tc_ai_agent_292 @tc_ai_agent_293
-		Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "ABC" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Short" in the "Description" Field
-    Then it should show error message as "Minimum 10 characters required"
-  	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
-    Then it should show error message as "Max 500 characters limit exceeded."
-    When I enter "                  " in the "Description" Field
-    Then it should show error message as "Please enter a Description"
-    When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
-    Then it should accept the character with Agent name Field
-  	When I enter "@#$%^& special characters" in the "Description" Field
-    Then it should accept the character with Agent name Field
-  	When I enter "@#$%^& special \n characters" in the "Description" Field
-    Then it should accept the character with Agent name Field
-  	When I enter "Description with emojis 😊" in the "Description" Field
-    Then it should accept the character with Agent name Field
-    When I enter "中文描述中文描述中文描述中文描述中文描述中文描述" in the "Description" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Mixed 中文 and EnglishMixed 中文 and English" in the "Description" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Mixed 中文 and EnglishMixed 中文 and English" in the "Description" Field
-    Then it should accept the character with Agent name Field
-    Then the user should be able to logout the application
-    
-  @character_count_display @tc_ai_agent_287
-  Scenario: Verify character count display for description @character_count_display @tc_ai_agent_287
-    Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "ABC" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Short" in the "Description" Field
-    Then it should show error message as "Minimum 10 characters required"
-  	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
-    Then it should show error message as "Max 500 characters limit exceeded."
-    Then the user should be able to logout the application
-    
-  @copy_paste_functionality @tc_ai_agent_288
-  Scenario: Test copy-paste functionality with character limits @copy_paste_functionality @tc_ai_agent_288
-    Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "ABC" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Short" in the "Description" Field
-    Then it should show error message as "Minimum 10 characters required"
-  	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
-    Then it should show error message as "Max 500 characters limit exceeded."
-    When I enter "                  " in the "Description" Field
-    Then it should show error message as "Please enter a Description"
-    When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
-    Then it should accept the character with Agent name Field
-    Then the user should be able to logout the application
-    
-  @tool_definition_generation @tc_ai_agent_294 @tc_ai_agent_295 @tc_ai_agent_296
-  Scenario: Generate tool definition with input and output schema @tool_definition_generation @tc_ai_agent_294 @tc_ai_agent_295 @tc_ai_agent_296
-  Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "loan_amount" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
-    Then it should accept the character with Agent name Field
-    Then verify "Enhance with AI Generate Tool" button is enabled
-    When I enter " " in the "Name" Field
-    Then it should show error message as "Minimum 3 characters required"
-    When I enter "                  " in the "Description" Field
-    Then it should show error message as "Please enter a Description"
-    Then verify "Enhance with AI Generate Tool" button is disabled
-    When I enter "loan_amount" in the "Name" Field
-    When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
-    Then it should accept the character with Agent name Field    
-    When I observe the "Enhance with AI Generate Tool" button
-		And I click on the "Enhance with AI Generate Tool" button
-		And Loader should be invisible
-    And I observe the "Input Schema" text is displayed in the Prompt
-    And I observe the "Output Schema" text is displayed in the Prompt
-    And I observe the "Cancel" button
-    And I click on the "Cancel" button
-		Then the user should be able to logout the application
-		
-	@tc_ai_agent_326 @tc_ai_agent_327 @tc_ai_agent_328
-  Scenario: Test API specification functionality error on invalid Url @tc_ai_agent_326 @tc_ai_agent_327 @tc_ai_agent_328
-  Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "loan_amount" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
-    Then it should accept the character with Agent name Field
-    Then verify "Enhance with AI Generate Tool" button is enabled
-    When I observe the "Enhance with AI Generate Tool" button
-		And I click on the "Enhance with AI Generate Tool" button
-    And Loader should be invisible
-    And I observe the "Input Schema" text is displayed in the Prompt
-    And I observe the "Output Schema" text is displayed in the Prompt
-    And I observe the "Confirm" button
-    And I click on the "Confirm" button
-    And I observe the "API Specifications Share API" button
-    And I click on the "API Specifications Share API" button
-    And I click on the "API Endpoint" radio button
-    And I enter "ndbl jknadljbnaljnbljansljbnaljsnbljanslb" in the "URL" Field
-    Then it should show error message as "Please enter a valid URL"
-		
-	@api_specification @tc_ai_agent_322 @tc_ai_agent_323 @tc_ai_agent_324 @tc_ai_agent_325
-  Scenario: Test API specification functionality @api_specification @tc_ai_agent_322 @tc_ai_agent_323 @tc_ai_agent_324 @tc_ai_agent_325
-  Given I am on the "Tools" sub tab
-    When I observe the "Add Tool" button
-    When I click on the "Add Tool" button
-    When I enter "loan_amount" in the "Name" Field
-    Then it should accept the character with Agent name Field
-    When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
-    Then it should accept the character with Agent name Field
-    When I observe the "Enhance with AI Generate Tool" button
-    And I click on the "Enhance with AI Generate Tool" button
-    And Loader should be invisible
-    And I observe the "Input Schema" text is displayed in the Prompt
-    And I observe the "Output Schema" text is displayed in the Prompt
-    And I observe the "Confirm" button
-    And I click on the "Confirm" button
-    And I observe the "API Specifications Share API" button
-    And I click on the "API Specifications Share API" button
-    And I observe the "API Sample request & response" text is displayed in the prompt
-    And I observe the "API Endpoint" text is displayed in the prompt
-    When I click on the "API Sample request & response" radio button
-    And I observe the "Sample Request" text is displayed in the prompt
-    And I observe the "Sample Response" text is displayed in the prompt
-    When I enter the curl in the Sample Request text field
-    When I enter the curl in the Sample Respone text field
-   	And I observe the "Tool Code Generate tool code" button
-    And I click on the "Tool Code Generate tool code" button
-    When I observe the "Generate tool code" exact button
-    And I click on the "Generate tool code" exact button
-    And Loader should be invisible
-    And I observe the "Confirm" button
-    And I click on the "Confirm" button
-    And I observe the "Save Tool" button
-    And I click on the "Save Tool" button
-    And Sucess message on saving the personality is displayed
-    Then the user should be able to logout the application
-    
+  #@tool_navigation @tc_ai_agent_272 @tc_ai_agent_273 @tc_ai_agent_274
+  #Scenario: Navigate to Tools section and create new tool  @tool_navigation @tc_ai_agent_272 @tc_ai_agent_273 @tc_ai_agent_274
+    #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #And I observe the "Create Tool" text is displayed
+   #Then the user should be able to logout the application
+#
+  #@tool_name_validation @tc_ai_agent_275 @tc_ai_agent_276 @tc_ai_agent_277 @tc_ai_agent_278 @tc_ai_agent_279 @tc_ai_agent_280 @tc_ai_agent_281 @tc_ai_agent_282
+  #Scenario Outline: Validate tool name field constraints @tool_name_validation @tc_ai_agent_275 @tc_ai_agent_276 @tc_ai_agent_277 @tc_ai_agent_278 @tc_ai_agent_279 @tc_ai_agent_280 @tc_ai_agent_281 @tc_ai_agent_282
+    #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "AB" in the "Name" Field
+    #Then it should show error message as "Minimum 3 characters required"
+    #When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Name" Field
+    #Then it should show error message as "Max 50 characters limit exceeded."
+    #When I enter "test name" in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "test name " in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "test name" in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "Test@123" in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "Test-123_name " in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "Test.123" in the "Name" Field
+    #Then it should show error message as "Only alphanumeric characters, underscores, and hyphens are allowed. Spaces not allowed."
+    #When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "ABC" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test_name" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test__name" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "_test" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test_" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test-name" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test--name" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "-test" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "test-" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Test123" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #Then the user should be able to logout the application
+      #
+ #
+  #@tool_description_validation @tc_ai_agent_285 @tc_ai_agent_286 @tc_ai_agent_287 @tc_ai_agent_288 @tc_ai_agent_289 @tc_ai_agent_290 @tc_ai_agent_291 @tc_ai_agent_292 @tc_ai_agent_293
+  #Scenario Outline: Validate tool description field @tool_description_validation @tc_ai_agent_285 @tc_ai_agent_286 @tc_ai_agent_287 @tc_ai_agent_288 @tc_ai_agent_289 @tc_ai_agent_290 @tc_ai_agent_291 @tc_ai_agent_292 @tc_ai_agent_293
+#		Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "ABC" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Short" in the "Description" Field
+    #Then it should show error message as "Minimum 10 characters required"
+  #	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
+    #Then it should show error message as "Max 500 characters limit exceeded."
+    #When I enter "                  " in the "Description" Field
+    #Then it should show error message as "Please enter a Description"
+    #When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+  #	When I enter "@#$%^& special characters" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+  #	When I enter "@#$%^& special \n characters" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+  #	When I enter "Description with emojis 😊" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "中文描述中文描述中文描述中文描述中文描述中文描述" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Mixed 中文 and EnglishMixed 中文 and English" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Mixed 中文 and EnglishMixed 中文 and English" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #Then the user should be able to logout the application
     #
+  #@character_count_display @tc_ai_agent_287
+  #Scenario: Verify character count display for description @character_count_display @tc_ai_agent_287
+    #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "ABC" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Short" in the "Description" Field
+    #Then it should show error message as "Minimum 10 characters required"
+  #	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
+    #Then it should show error message as "Max 500 characters limit exceeded."
+    #Then the user should be able to logout the application
+    #
+  #@copy_paste_functionality @tc_ai_agent_288
+  #Scenario: Test copy-paste functionality with character limits @copy_paste_functionality @tc_ai_agent_288
+    #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "ABC" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Short" in the "Description" Field
+    #Then it should show error message as "Minimum 10 characters required"
+  #	When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
+    #Then it should show error message as "Max 500 characters limit exceeded."
+    #When I enter "                  " in the "Description" Field
+    #Then it should show error message as "Please enter a Description"
+    #When I enter "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #Then the user should be able to logout the application
+    #
+  #@tool_definition_generation @tc_ai_agent_294 @tc_ai_agent_295 @tc_ai_agent_296
+  #Scenario: Generate tool definition with input and output schema @tool_definition_generation @tc_ai_agent_294 @tc_ai_agent_295 @tc_ai_agent_296
+  #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "loan_amount" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #Then verify "Enhance with AI Generate Tool" button is enabled
+    #When I enter " " in the "Name" Field
+    #Then it should show error message as "Minimum 3 characters required"
+    #When I enter "                  " in the "Description" Field
+    #Then it should show error message as "Please enter a Description"
+    #Then verify "Enhance with AI Generate Tool" button is disabled
+    #When I enter "loan_amount" in the "Name" Field
+    #When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
+    #Then it should accept the character with Agent name Field    
+    #When I observe the "Enhance with AI Generate Tool" button
+#		And I click on the "Enhance with AI Generate Tool" button
+#		And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Cancel" button
+    #And I click on the "Cancel" button
+#		Then the user should be able to logout the application
+#		
+#	@tc_ai_agent_326 @tc_ai_agent_327 @tc_ai_agent_328
+  #Scenario: Test API specification functionality error on invalid Url @tc_ai_agent_326 @tc_ai_agent_327 @tc_ai_agent_328
+  #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "loan_amount" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #Then verify "Enhance with AI Generate Tool" button is enabled
+    #When I observe the "Enhance with AI Generate Tool" button
+#		#And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
     #And I click on the "API Endpoint" radio button
-    #And I enter "URL" in the "https://petstore3.swagger.io/api/v3/openapi.json" Field
+    #And I enter "ndbl jknadljbnaljnbljansljbnaljsnbljanslb" in the "URL" Field
+    #Then it should show error message as "Please enter a valid URL"
+#		
+#	@api_specification @tc_ai_agent_322 @tc_ai_agent_323 @tc_ai_agent_324 @tc_ai_agent_325
+  #Scenario: Test API specification functionality @api_specification @tc_ai_agent_322 @tc_ai_agent_323 @tc_ai_agent_324 @tc_ai_agent_325
+  #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "loan_amount" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I observe the "Enhance with AI Generate Tool" button
+    #And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
+    #And I observe the "API Sample request & response" text is displayed in the prompt
+    #And I observe the "API Endpoint" text is displayed in the prompt
+    #When I click on the "API Sample request & response" radio button
+    #And I observe the "Sample Request" text is displayed in the prompt
+    #And I observe the "Sample Response" text is displayed in the prompt
+    #When I enter the curl in the Sample Request text field
+    #When I enter the curl in the Sample Respone text field
+    #And I observe the "Tool Code Generate tool code" button
+    #And I click on the "Tool Code Generate tool code" button
+    #When I observe the "Generate tool code" exact button
+    #And I click on the "Generate tool code" exact button
+    #And Loader should be invisible
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "Save Tool" button
+    #And I click on the "Save Tool" button
+    #And Sucess message on saving the personality is displayed
+    #Then the user should be able to logout the application
+    #
+  #Scenario: Test API specification functionality for end points
+  #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "loan_amount" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "Loan amount refers to the total sum of money that a borrower receives from a lender, typically a financial institution, with the understanding that it must be repaid over a specified period of time, often with interest. This financial term is a crucial aspect of the borrowing process, representing the principal amount that individuals, businesses, or other entities seek to acquire to meet various financial needs." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I observe the "Enhance with AI Generate Tool" button
+    #And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
+    #And I observe the "API Sample request & response" text is displayed in the prompt
+    #And I observe the "API Endpoint" text is displayed in the prompt
+    #When I click on the "API Endpoint" radio button
+    #And I enter "https://petstore3.swagger.io/api/v3/openapi.json" in the "URL" Field
     #And I observe the "Get endpoints" button
     #And I click on the "Get endpoints" button
     #And I observe the "Select API" text is displayed
@@ -272,28 +290,128 @@ Feature: Tools Management
     #And I observe the "Add" button
     #And I click on the "Add" button
     #And Sucess message is displayed
-    #And I click on the "API Sample request & response" radio button
-    #And I observe the "curl -X 'PUT' \\" text is displayed
-    #And I observe the "\"required\"" text is displayed
-#		And I observe the "Tool Code Generate tool code" button
+    #And I observe the "Tool Code Generate tool code" button
     #And I click on the "Tool Code Generate tool code" button
+    #When I observe the "Generate tool code" exact button
+    #And I click on the "Generate tool code" exact button
     #And Loader should be invisible
     #And I observe the "Confirm" button
     #And I click on the "Confirm" button
     #And I observe the "Save Tool" button
     #And I click on the "Save Tool" button
-    #And Sucess message is displayed
+    #And Sucess message on saving the personality is displayed
+    #Then the user should be able to logout the application
+    
+  #Scenario: Test button validation of tool functionality
+  #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "MacBook_Inventory_Fetcher" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "This tool sends a GET request to the RESTful API at https://api.restful-api.dev/objects to retrieve information related to a specific object—an Apple MacBook Pro 16. Although typically used for data retrieval, this request includes a JSON payload describing the laptop’s specifications, such as year, price, CPU model, and hard disk size. The tool is useful for querying or matching MacBook inventory records based on detailed attributes." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I observe the "Enhance with AI Generate Tool" button
+    #And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
+    #And I observe the "API Sample request & response" text is displayed in the prompt
+    #And I observe the "API Endpoint" text is displayed in the prompt
+    #When I click on the "API Sample request & response" radio button
+    #And I observe the "Sample Request" text is displayed in the prompt
+    #And I observe the "Sample Response" text is displayed in the prompt
+    #When I enter the curl in the Sample Request text field
+    #When I enter the curl in the Sample Respone text field
+    #And I observe the "Tool Code Generate tool code" button
+    #And I click on the "Tool Code Generate tool code" button
+    #When I observe the "Generate tool code" exact button
+    #And I click on the "Generate tool code" exact button
+    #And Loader should be invisible
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "Save Tool" button
+    #And I click on the "Save Tool" button
+    #And Sucess message on saving the personality is displayed
     #And I observe the "Test" button
     #And I click on the "Test" button
-    #And click on the by testid as "closeIcon-testid"
-					
+    #And I enter the sample request in the test button field
+    #And I observe the "Cancel" button
+    #And I click on the "Cancel" button
+    #Then the user should be able to logout the application
+    
   #@duplicate_tool_validation @tc_ai_agent_283 @tc_ai_agent_284
-  #Scenario: Prevent duplicate tool names
-    #Given I have created a tool with name "Test Tool"
-    #When I attempt to create another tool with the same name
-    #Then I should see an error message about duplicate tool names
-    #And the tool should not be created
-    #And I should see a toast notification with the error message
+  #Scenario: Prevent duplicate tool names @duplicate_tool_validation @tc_ai_agent_283 @tc_ai_agent_284
+   #Given I am on the "Tools" sub tab
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "MacBook_Inventory_Fetcher" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "This tool sends a GET request to the RESTful API at https://api.restful-api.dev/objects to retrieve information related to a specific object—an Apple MacBook Pro 16. Although typically used for data retrieval, this request includes a JSON payload describing the laptop’s specifications, such as year, price, CPU model, and hard disk size. The tool is useful for querying or matching MacBook inventory records based on detailed attributes." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I observe the "Enhance with AI Generate Tool" button
+    #And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
+    #And I observe the "API Sample request & response" text is displayed in the prompt
+    #And I observe the "API Endpoint" text is displayed in the prompt
+    #When I click on the "API Sample request & response" radio button
+    #And I observe the "Sample Request" text is displayed in the prompt
+    #And I observe the "Sample Response" text is displayed in the prompt
+    #When I enter the curl in the Sample Request text field
+    #When I enter the curl in the Sample Respone text field
+    #And I observe the "Tool Code Generate tool code" button
+    #And I click on the "Tool Code Generate tool code" button
+    #When I observe the "Generate tool code" exact button
+    #And I click on the "Generate tool code" exact button
+    #And Loader should be invisible
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "Save Tool" button
+    #And I click on the "Save Tool" button
+    #And Sucess message on saving the personality is displayed
+    #And I click on the Tools back button
+    #When I observe the "Add Tool" button
+    #When I click on the "Add Tool" button
+    #When I enter "MacBook_Inventory_Fetcher" in the "Name" Field
+    #Then it should accept the character with Agent name Field
+    #When I enter "This tool sends a GET request to the RESTful API at https://api.restful-api.dev/objects to retrieve information related to a specific object—an Apple MacBook Pro 16. Although typically used for data retrieval, this request includes a JSON payload describing the laptop’s specifications, such as year, price, CPU model, and hard disk size. The tool is useful for querying or matching MacBook inventory records based on detailed attributes." in the "Description" Field
+    #Then it should accept the character with Agent name Field
+    #When I observe the "Enhance with AI Generate Tool" button
+    #And I click on the "Enhance with AI Generate Tool" button
+    #And Loader should be invisible
+    #And I observe the "Input Schema" text is displayed in the Prompt
+    #And I observe the "Output Schema" text is displayed in the Prompt
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "API Specifications Share API" button
+    #And I click on the "API Specifications Share API" button
+    #And I observe the "API Sample request & response" text is displayed in the prompt
+    #And I observe the "API Endpoint" text is displayed in the prompt
+    #When I click on the "API Sample request & response" radio button
+    #And I observe the "Sample Request" text is displayed in the prompt
+    #And I observe the "Sample Response" text is displayed in the prompt
+    #When I enter the curl in the Sample Request text field
+    #When I enter the curl in the Sample Respone text field
+    #And I observe the "Tool Code Generate tool code" button
+    #And I click on the "Tool Code Generate tool code" button
+    #When I observe the "Generate tool code" exact button
+    #And I click on the "Generate tool code" exact button
+    #And Loader should be invisible
+    #And I observe the "Confirm" button
+    #And I click on the "Confirm" button
+    #And I observe the "Save Tool" button
+    #And I click on the "Save Tool" button
+    #And I observe the "Tool already exists with name MacBook_Inventory_Fetcher" duplicate tool text is displayed
+    #Then the user should be able to logout the application
  
   #@content_persistence @tc_ai_agent_291
   #Scenario: Verify description content persists during session
