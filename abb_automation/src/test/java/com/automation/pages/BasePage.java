@@ -68,33 +68,40 @@ public class BasePage {
 		}
 	}
 
-	/**
-	 * Safely calls page.pause() with proper timeout validation. This method ensures
-	 * that all required timeouts are set before pausing.
-	 * 
-	 * @param reason Optional reason for the pause (for debugging)
-	 */
+	
 	protected void safePause(String reason) {
-		try {
-			// Verify timeouts are set before pausing
-			if (page != null) {
-				// Double-check that timeouts are set
-				Configuration config = Configuration.getInstance();
-				page.setDefaultTimeout(config.getTimeout());
-				page.setDefaultNavigationTimeout(config.getNavigationTimeout());
+	    try {
+	        // Verify timeouts are set before pausing
+	        if (page != null) {
+	            Configuration config = Configuration.getInstance();
+	            
+	            // Set default timeout (always set to a valid value)
+	            page.setDefaultTimeout(6000);
+	            
+	            // Get navigation timeout from config and validate it
+	            Double navigationTimeout = (double) config.getNavigationTimeout();
+	            if (navigationTimeout != null && navigationTimeout > 0) {
+	                page.setDefaultNavigationTimeout(navigationTimeout);
+	                logger.info("Set navigation timeout to: {}", navigationTimeout);
+	            } else {
+	                // Fallback to a default value if config returns null
+	                double defaultNavTimeout = 30000; // 30 seconds default
+	                page.setDefaultNavigationTimeout(defaultNavTimeout);
+	                logger.warn("Navigation timeout was null or invalid, using default: {}", defaultNavTimeout);
+	            }
 
-				logger.info("Pausing execution for: {}", reason != null ? reason : "debugging");
-				logger.info("Current timeouts - defaultTimeout: {}, defaultNavigationTimeout: {}", config.getTimeout(),
-						config.getNavigationTimeout());
+	            logger.info("Pausing execution for: {}", reason != null ? reason : "debugging");
+	            logger.info("Current timeouts - defaultTimeout: {}, defaultNavigationTimeout: {}", 
+	                       config.getTimeout(), navigationTimeout != null ? navigationTimeout : "30000 (default)");
 
-				page.pause();
-			} else {
-				logger.warn("Cannot pause: page object is null");
-			}
-		} catch (Exception e) {
-			logger.error("Error during page.pause(): {}", e.getMessage(), e);
-			// Don't throw the exception, just log it to avoid breaking the test
-		}
+	            page.pause();
+	        } else {
+	            logger.warn("Cannot pause: page object is null");
+	        }
+	    } catch (Exception e) {
+	        logger.error("Error during page.pause(): {}", e.getMessage(), e);
+	        // Don't throw the exception, just log it to avoid breaking the test
+	    }
 	}
 
 	/**
@@ -4081,6 +4088,303 @@ public class BasePage {
 			page.waitForTimeout(intervalMs);
 		} catch (Exception e) {
 			logger.warn("Polling wait interrupted: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Alternative debugging method that doesn't rely on page.pause().
+	 * This method provides debugging capabilities using browser devtools and other techniques.
+	 * 
+	 * @param reason Optional reason for the debug pause
+	 * @param options Debug options to customize the debugging experience
+	 */
+	protected void debugPause(String reason, DebugOptions options) {
+		try {
+			if (page != null) {
+				logger.info("=== DEBUG PAUSE: {} ===", reason != null ? reason : "Debugging");
+				
+				// Log current page state
+				logger.info("Current URL: {}", page.url());
+				logger.info("Page title: {}", page.title());
+				
+				// Take a screenshot for debugging
+				if (options != null && options.takeScreenshot) {
+					String screenshotPath = "test-output/debug-screenshots/debug-" + System.currentTimeMillis() + ".png";
+					page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get(screenshotPath)));
+					logger.info("Debug screenshot saved: {}", screenshotPath);
+				}
+				
+				// Open browser devtools if requested
+				if (options != null && options.openDevTools) {
+					logger.info("Opening browser devtools for debugging...");
+					page.evaluate("debugger;");
+					logger.info("Devtools opened - you can now inspect the page");
+				}
+				
+				// Wait for user interaction if requested
+				if (options != null && options.waitForUserInput) {
+					logger.info("Waiting for user input... Press Enter in console to continue");
+					try {
+						System.in.read();
+						logger.info("User input received, continuing execution");
+					} catch (Exception e) {
+						logger.warn("Error reading user input: {}", e.getMessage());
+					}
+				}
+				
+				// Add visual indicators to the page
+				if (options != null && options.addVisualIndicators) {
+					addDebugVisualIndicators(reason);
+				}
+				
+				// Log page metrics
+				if (options != null && options.logMetrics) {
+					logPageMetrics();
+				}
+				
+				logger.info("=== DEBUG PAUSE COMPLETE ===");
+			} else {
+				logger.warn("Cannot debug: page object is null");
+			}
+		} catch (Exception e) {
+			logger.error("Error during debug pause: {}", e.getMessage(), e);
+		}
+	}
+	
+	/**
+	 * Alternative debugging method with default options.
+	 * 
+	 * @param reason Optional reason for the debug pause
+	 */
+	protected void debugPause(String reason) {
+		debugPause(reason, new DebugOptions());
+	}
+	
+	/**
+	 * Alternative debugging method without reason.
+	 */
+	protected void debugPause() {
+		debugPause(null, new DebugOptions());
+	}
+	
+	/**
+	 * Adds visual indicators to the page for debugging purposes.
+	 * 
+	 * @param reason The reason for debugging
+	 */
+	private void addDebugVisualIndicators(String reason) {
+		try {
+			String debugStyle = """
+				.debug-indicator {
+					position: fixed !important;
+					top: 10px !important;
+					right: 10px !important;
+					background: rgba(255, 0, 0, 0.8) !important;
+					color: white !important;
+					padding: 10px !important;
+					border-radius: 5px !important;
+					z-index: 9999 !important;
+					font-family: Arial, sans-serif !important;
+					font-size: 14px !important;
+					box-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+				}
+				.debug-highlight {
+					outline: 3px solid red !important;
+					outline-offset: 2px !important;
+				}
+				""";
+			
+			page.addStyleTag(new Page.AddStyleTagOptions().setContent(debugStyle));
+			
+			String debugHtml = String.format("""
+				<div class="debug-indicator">
+					<strong>DEBUG MODE</strong><br>
+					%s<br>
+					Time: %s
+				</div>
+				""", 
+				reason != null ? reason : "Debugging in progress",
+				java.time.LocalDateTime.now().toString()
+			);
+			
+			page.evaluate("""
+				() => {
+					const existing = document.querySelector('.debug-indicator');
+					if (existing) existing.remove();
+					
+					const div = document.createElement('div');
+					div.innerHTML = arguments[0];
+					document.body.appendChild(div.firstElementChild);
+					
+					// Add click handler to remove indicator
+					div.firstElementChild.addEventListener('click', function() {
+						this.remove();
+					});
+				}
+				""", debugHtml);
+			
+			logger.info("Added visual debug indicator to page");
+		} catch (Exception e) {
+			logger.warn("Could not add visual debug indicators: {}", e.getMessage());
+		}
+	}
+	
+	/**
+	 * Logs various page metrics for debugging.
+	 */
+	private void logPageMetrics() {
+		try {
+			// Get page performance metrics
+			Object metrics = page.evaluate("""
+				() => {
+					const perf = performance.getEntriesByType('navigation')[0];
+					return {
+						loadTime: perf.loadEventEnd - perf.loadEventStart,
+						domContentLoaded: perf.domContentLoadedEventEnd - perf.domContentLoadedEventStart,
+						firstPaint: performance.getEntriesByName('first-paint')[0]?.startTime,
+						firstContentfulPaint: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+						url: window.location.href,
+						title: document.title,
+						viewport: {
+							width: window.innerWidth,
+							height: window.innerHeight
+						}
+					};
+				}
+				""");
+			
+			logger.info("Page Metrics: {}", metrics);
+			
+			// Log element count
+			Object elementCountObj = page.evaluate("document.querySelectorAll('*').length");
+			long elementCount = ((Number) elementCountObj).longValue();
+			logger.info("Total elements on page: {}", elementCount);
+			
+		} catch (Exception e) {
+			logger.warn("Could not log page metrics: {}", e.getMessage());
+		}
+	}
+	
+	/**
+	 * Interactive debugging method that allows step-by-step debugging.
+	 * 
+	 * @param reason Reason for debugging
+	 * @param steps Array of debugging steps to execute
+	 */
+	protected void interactiveDebug(String reason, DebugStep... steps) {
+		logger.info("=== INTERACTIVE DEBUG: {} ===", reason != null ? reason : "Step-by-step debugging");
+		
+		try {
+			for (int i = 0; i < steps.length; i++) {
+				DebugStep step = steps[i];
+				logger.info("Step {}: {}", i + 1, step.description);
+				
+				// Execute the step action
+				if (step.action != null) {
+					step.action.run();
+				}
+				
+				// Wait if specified
+				if (step.waitTime > 0) {
+					logger.info("Waiting {} ms...", step.waitTime);
+					Thread.sleep(step.waitTime);
+				}
+				
+				// Take screenshot if requested
+				if (step.takeScreenshot) {
+					String screenshotPath = String.format("test-output/debug-screenshots/step-%d-%s.png", 
+						i + 1, System.currentTimeMillis());
+					page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get(screenshotPath)));
+					logger.info("Step screenshot saved: {}", screenshotPath);
+				}
+				
+				// Wait for user input if requested
+				if (step.waitForUserInput) {
+					logger.info("Press Enter to continue to next step...");
+					try {
+						System.in.read();
+					} catch (Exception e) {
+						logger.warn("Error reading user input: {}", e.getMessage());
+					}
+				}
+			}
+			
+			logger.info("=== INTERACTIVE DEBUG COMPLETE ===");
+		} catch (Exception e) {
+			logger.error("Error during interactive debug: {}", e.getMessage(), e);
+		}
+	}
+	
+	/**
+	 * Debug options class to customize debugging behavior.
+	 */
+	public static class DebugOptions {
+		private boolean takeScreenshot = true;
+		private boolean openDevTools = false;
+		private boolean waitForUserInput = false;
+		private boolean addVisualIndicators = true;
+		private boolean logMetrics = true;
+		
+		public DebugOptions() {}
+		
+		public DebugOptions takeScreenshot(boolean takeScreenshot) {
+			this.takeScreenshot = takeScreenshot;
+			return this;
+		}
+		
+		public DebugOptions openDevTools(boolean openDevTools) {
+			this.openDevTools = openDevTools;
+			return this;
+		}
+		
+		public DebugOptions waitForUserInput(boolean waitForUserInput) {
+			this.waitForUserInput = waitForUserInput;
+			return this;
+		}
+		
+		public DebugOptions addVisualIndicators(boolean addVisualIndicators) {
+			this.addVisualIndicators = addVisualIndicators;
+			return this;
+		}
+		
+		public DebugOptions logMetrics(boolean logMetrics) {
+			this.logMetrics = logMetrics;
+			return this;
+		}
+	}
+	
+	/**
+	 * Debug step class for interactive debugging.
+	 */
+	public static class DebugStep {
+		private String description;
+		private Runnable action;
+		private long waitTime = 0;
+		private boolean takeScreenshot = false;
+		private boolean waitForUserInput = false;
+		
+		public DebugStep(String description) {
+			this.description = description;
+		}
+		
+		public DebugStep action(Runnable action) {
+			this.action = action;
+			return this;
+		}
+		
+		public DebugStep waitTime(long waitTime) {
+			this.waitTime = waitTime;
+			return this;
+		}
+		
+		public DebugStep takeScreenshot(boolean takeScreenshot) {
+			this.takeScreenshot = takeScreenshot;
+			return this;
+		}
+		
+		public DebugStep waitForUserInput(boolean waitForUserInput) {
+			this.waitForUserInput = waitForUserInput;
+			return this;
 		}
 	}
 }

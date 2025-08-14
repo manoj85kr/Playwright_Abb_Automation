@@ -435,15 +435,22 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 		try {
 			// Navigate to AI Admin
 			navigateToBotStudioAiAdmin();
-
 			// Click AI Admin tab/button
 			page.locator(Generic_Workspace_Locators.unified_Project_AI_Admin).click();
 			return true;
-
 		} catch (Exception e) {
 			e.printStackTrace();
 			return false;
 		}
 	}
 
+	public boolean settingsSubTab(String Name) {
+		try {
+			page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(Name)).click();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
 }

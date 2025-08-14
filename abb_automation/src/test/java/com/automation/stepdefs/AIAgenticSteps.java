@@ -94,7 +94,7 @@ public class AIAgenticSteps {
 	public void user_Observe_On_The_Skill_Text_Is_Displayed(String btnName) {
 		String result = genericWorkspacePageCreationLogicPage
 				.observeTheInvalidSkillNameOnlyAlphanumericAndSpacesAreAllowedTextIsDisplayed();
-		Assert.assertEquals(result, "Invalid skill name, only alphanumeric and spaces are allowed");
+		Assert.assertEquals(result, btnName);
 	}
 
 	@Given("I am on the {string} section")
@@ -203,13 +203,12 @@ public class AIAgenticSteps {
 		boolean result = agenticPage.clicksOnTheBackButtonPreviewPage();
 		Assert.assertTrue(result, "Preview button is selected");
 	}
-	
+
 	@And("I click on the Tools back button")
 	public void user_click_on_Tools_back_button_from_preview_page() {
 		boolean result = agenticPage.clicksOnToolsBackButton();
 		Assert.assertTrue(result, "Preview button is selected");
 	}
-	
 
 	@When("verify {string} tab is enabled")
 	public void user_verify_tab_is_enabled(String tabName) {
@@ -364,6 +363,18 @@ public class AIAgenticSteps {
 	public void duplicateSkillNameErrorMessageIsDisplayed() {
 		boolean result = agenticPage.duplicateSkillNameErrorMessageIsDisplayed();
 		Assert.assertTrue(result, "base tempalte is clicked");
+	}
+	
+	@And("closing the error toast message")
+	public void closingTheErrorToastMessage() {
+		boolean result = agenticPage.errorToastCloseButton();
+		Assert.assertTrue(result, "Error toast is close button");
+	}
+	
+	@And("closing the error Prompt")
+	public void closingTheErrorPrompt() {
+		boolean result = agenticPage.promptCloseButton();
+		Assert.assertTrue(result, "closing the error prompt");
 	}
 
 	@And("{string} Instruction field is clicked")
@@ -588,7 +599,7 @@ public class AIAgenticSteps {
 		boolean result = agenticPage.exactValueOfButtonIsClickable(Text);
 		Assert.assertTrue(result, "Text is Displayed");
 	}
-	
+
 	@And("I observe the {string} duplicate tool text is displayed")
 	public void user_Observe_On_The_Duplicate_Tool_Text_Is_Displayed(String btnName) {
 		String result = genericWorkspacePageCreationLogicPage
@@ -596,4 +607,42 @@ public class AIAgenticSteps {
 		Assert.assertEquals(result, btnName);
 	}
 
+	@When("As a user wants to create multiple tools")
+	public void user_Wants_To_Create_Multiple_Tools(DataTable dataTable) {
+		List<Map<String, String>> tools = dataTable.asMaps(String.class, String.class);
+
+		for (Map<String, String> row : tools) {
+			String toolName = row.get("ToolName");
+			String toolDescription = row.get("ToolDescription");
+
+			agenticPage.clickAISubTabByName("Tools");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Add Tool");
+			agenticPage.enterTextInTheAgentNameField(toolName, "Name");
+			agenticPage.enterTextInTheAgentNameField(toolDescription, "Description");
+
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Enhance with AI Generate Tool");
+			genericWorkspacePageCreationLogicPage.loaderShouldBeInVisible();
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Confirm");
+//			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("API Specifications Share API");
+//			genericWorkspacePageCreationLogicPage.clickOnRadioButton("API Sample request & response");
+//
+//			agenticPage.enterTheCurlInTheSampleRequest();
+//			agenticPage.enterTheCurlInTheSampleResponse();
+
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Tool Code Generate tool code");
+			agenticPage.exactValueOfButtonIsClickable("Generate tool code");
+			genericWorkspacePageCreationLogicPage.loaderShouldBeInVisible();
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Confirm");
+			genericWorkspacePageCreationLogicPage.clickOnGetStartedButton("Save Tool");
+
+			agenticPage.userAbleToSuccessMessageOnSavingThePersonalityTab();
+			agenticPage.clicksOnToolsBackButton();
+		}
+	}
+
+	@And("Click on the edit icon on the skill tile")
+	public void click_On_The_Edit_Icon_On_The_Skill_Tile() {
+		boolean result = agenticPage.clicksOnEditIconSkillListPage();
+		Assert.assertTrue(result, "Edit Icon is Clicked");
+	}
 }

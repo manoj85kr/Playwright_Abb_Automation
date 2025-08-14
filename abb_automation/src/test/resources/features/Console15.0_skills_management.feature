@@ -583,11 +583,3 @@ Feature: Skills Management
 		And I click on the "Save" button
 		And duplicate skill name error message is displayed
 		Then the user should be able to logout the application
-    
-    
-    #not Scripted
-    #When I add tools to a skill
-    #Then I should be able to add only unique tools
-    #And I should be able to add up to 10 unique tools
-    #When I attempt to add an 11th tool
-    #Then I should see a red toast message "Max 10 tools can be added in a skill" 

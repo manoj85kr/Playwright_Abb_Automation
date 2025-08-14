@@ -2,6 +2,8 @@ package com.automation.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.io.IOException;
@@ -106,6 +108,7 @@ public class LoginPage extends BasePage {
 		changingProject(Configuration.getInstance().getProperty("Project"));
 		page.waitForLoadState();
 		logger.info("Login process completed");
+		page.waitForTimeout(5000);
 	}
 
 	public void loginActivate(String email, String password)
@@ -155,7 +158,7 @@ public class LoginPage extends BasePage {
 		}
 
 		// Click login button
-		page.locator(Login.LOGIN_BUTTON).click();
+	    page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login")).click();
 		logger.info("Login button clicked");
 	}
 

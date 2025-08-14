@@ -116,4 +116,11 @@ public class genericWorkspaceCreationLogicSteps {
 		boolean result = genericWorkspacePageCreationLogicPage.navigateToAdmin();
 		Assert.assertTrue(result, "Tab is selected");
 	}
+	
+	@And("Navigate to Settings subtabs of {string}")
+	public void navigate_To_Settings_Sub_tab(String name)
+	{
+		boolean result = genericWorkspacePageCreationLogicPage.settingsSubTab(name);
+		Assert.assertTrue(result, "Settings Sub tab is Clicked");
+	}
 }

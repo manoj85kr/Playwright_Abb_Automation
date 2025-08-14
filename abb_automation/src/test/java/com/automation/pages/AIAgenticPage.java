@@ -925,6 +925,16 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean clicksOnEditIconSkillListPage() {
+		try {
+			page.getByTestId("workspace-tabs").getByRole(AriaRole.IMG).nth(4).click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in clicksOnTheCreateWorkspaceButton: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
 	public boolean skillTabIsEnabled(String skillTab) {
 		try {
 			Locator tab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(skillTab));
@@ -1135,6 +1145,29 @@ public class AIAgenticPage extends BasePage {
 			return true;
 		} catch (Exception e) {
 			logger.error("Exception on duplicate error message text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean errorToastCloseButton() {
+		try {
+			page.getByTestId("autobot-notification-toast-error-title").isVisible();
+			page.getByTestId("autobot-notification-toast-error-description").isVisible();
+			page.getByLabel("Close").click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception on duplicate error message text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean promptCloseButton() {
+		try {
+			page.getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions().setHasText(Pattern.compile("^$")))
+					.click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Prompt close button: " + e.getMessage(), e);
 			return false;
 		}
 	}

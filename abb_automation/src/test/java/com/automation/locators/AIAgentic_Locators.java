@@ -2,13 +2,11 @@ package com.automation.locators;
 
 public class AIAgentic_Locators {
 
-	public static final String ai_Agents_Tab = "//div[text()='AI Agent']";
-
 	public static final String ai_Agents_Workspace_Home_Page_Message = "//*[contains(text(),'Build your first AI Agent')]";
 
 	public static final String ai_Agents_Workspace_Home_Page_Message_Sub_Text = "//*[contains(text(),'Easily build and deploy no-code conversational AI agents using natural language.')]";
 
-	public static final String ai_Agents_Workspace_Get_Started_Button = "//*[contains(text(),'Get Started')]";
+	public static final String ai_Agents_Workspace_Get_Started_Button = "//button[normalize-space()='Get Started']";
 
 	public static final String ai_Agents_Agent_Personality_Tab = "//button[contains(text(),'Agent Personality')]";
 
@@ -36,7 +34,7 @@ public class AIAgentic_Locators {
 
 	public static final String ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Required_Error_Message = "//*[contains(text(),'Agent Name is required')]";
 
-	public static final String ai_Agents_Agent_Personality_Tab_Agent_Field_Special_Character_Error_Message = "//*[contains(text(),'Special characters not allowed. Space is allowed but Name can’t be blank.')]";
+	public static final String ai_Agents_Agent_Personality_Tab_Agent_Field_Special_Character_Error_Message = "//*[contains(text(),'Special characters not allowed. Space is allowed but Name can't be blank.')]";
 
 	public static final String ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Limit_Exceed_Error_Message = "//*[contains(text(),'Agent Name must not exceed 50 characters')]";
 
@@ -89,8 +87,6 @@ public class AIAgentic_Locators {
 	public static final String ai_Agents_Agent_Personality_Tab_Read_Only_Agent_Name = "//p[contains(@class, 'MuiTypography-root') and contains(text(), '%s')]";
 
 	public static final String ai_Agents_Skill_Tab_Preview_Page = "//p[text()='Add Skill']";
-
-	public static final String ai_Agents_Skill_Button_Prompt = "//*[text()='Add Skill']";
 
 	public static final String ai_Agents_Skill_Tab_Preview_Page_Back_Button = "(//*[@data-testid='autobot-icontitle-back-icon-testId'])[1]";
 
@@ -296,8 +292,94 @@ public class AIAgentic_Locators {
 
 	public static final String unSaved_Changes_Confirm = "//button//span[text()='Confirm']";
 
+	public static final String unSaved_Changes_Confirm_Yes = "//button//span[text()='Yes']";
+
 	public static final String toast_Close_Button = "//button[@aria-label='Close' and @title='Close']";
 
-	public static final String skill_Objective_Text_Field = "//h3[text()='Skill Objective']/following-sibling::div[contains(@class, 'styles_instructionContent')]";
+	public static final String skill_Page_Loader = "//*[@data-testid='loader']";
+
+	// ================= Agent Skill Settings Locators =================
+
+	public static final String AGENT_SKILL_SETTINGS_AGENT_TAB = "//button[@role='tab' and text()='Agent']";
+	public static final String AGENT_SKILL_SETTINGS_MODEL_DROPDOWN = "//div[@id='mui-component-select-model']";
+	public static final String AGENT_SKILL_SETTINGS_MODEL_OPTION_AGENT_PREMIUM = "//*[normalize-space()='%s']";
+
+	public static final String AGENT_SKILL_SETTINGS_MAX_TOKENS_SLIDER = "//input[@name='maxTokens']";
+	public static final String AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY = "(//span[contains(@class, 'styles_sliderValueDisplay')])[1]";
+
+	public static final String AGENT_SKILL_SETTINGS_TEMPERATURE_SLIDER = "//input[@name='temperature']";
+	public static final String AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY = "(//span[contains(@class, 'styles_sliderValueDisplay')])[2]";
+
+	public static final String AGENT_SKILL_SETTINGS_TopP_SLIDER = "//input[@name='topP']";
+	public static final String AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY = "(//span[contains(@class, 'styles_sliderValueDisplay')])[3]";
+
+	public static final String AGENT_SKILL_SETTINGS_TIMEOUT_MESSAGE_TEXTAREA = "//textarea[@name='timeoutMessage']";
+
+	public static final String AGENT_SKILL_SETTINGS_SAVE_BUTTON = "//button[contains(@class, 'MuiButton-root') and span[normalize-space()='Save']]";
+	public static final String AGENT_SKILL_SETTINGS_CANCEL_BUTTON = "//button[contains(@class, 'MuiButton-root') and span[normalize-space()='Cancel']]";
+
+	public static final String AGENT_SKILL_SETTINGS_SAVE_SUCCESS_MESSAGE = "//*[normalize-space(text())='Agent settings successfully updated.']";
+
+	// ================= Skill Settings Locators =================
+
+	// Settings Side Hug
+	public static final String ai_Agents_Skill_Settings_Icon = "//*[@name='settings']";
+	public static final String SKILL_SETTINGS_TOGGLE_LABEL = "//p[text()='Inherit Agent Setting']";
+	public static final String SKILL_SETTINGS_SIDE_HUG_CLOSE_BUTTON = "//*[@data-testid='skill-setting-close-icon-testId']";
+
+	// Toggle for 'Inherit Agent Settings'
+	public static final String SKILL_SETTINGS_TOGGLE_INHERIT_AGENT = "//input[@name='inheritFromAgent' and @type='checkbox']";
+	public static final String SKILL_SETTINGS_TOGGLE_LABEL_SUBTEXT = "//p[text()='To apply agent settings on your skill']";
+
+	public static final String SKILL_SETTINGS_LLM_CONFIGURATION = "//p[normalize-space(text())='LLM Configuration']";
+	public static final String SKILL_SETTINGS_LLM_CONFIGURATION_SUBTEXT = "//p[normalize-space(text())='Key LLM parameters for response optimization']";
+
+	// Model Dropdown
+	public static final String SKILL_SETTINGS_MODEL_DROPDOWN = "//div[contains(@class, 'MuiSelect-select') and @role='combobox']";
+	public static final String SKILL_SETTINGS_MODEL_OPTION = "//ul[contains(@class, 'MuiMenu-list')]//li[.//div[contains(@class, 'MuiGrid-item')][1][normalize-space(text())='%s']]";
+	public static final String SKILL_SETTINGS_MODEL_SELECTED = "//div[contains(@class, 'MuiSelect-select')]//div[contains(@class, 'MuiGrid-item')][1]";
+
+	// Max Tokens Slider and Value
+
+	public static final String SKILL_SETTINGS_SLIDER = "//input[@name='%s']";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_SLIDER = "//input[@name='maxToken']";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_VALUE_MINIMUM = "(//span[contains(@class, 'MuiSlider-markLabel') and @style='left: 0%;'])[1]";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_VALUE = "(//span[contains(@class, 'styles_sliderValueDisplay')])[1]";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_LABEL = "//p[text()='Max Tokens']";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_INFO_ICON = "//p[text()='Max Tokens']/following-sibling::span";
+	public static final String SKILL_SETTINGS_MAX_TOKENS_HELPER = "//span[@aria-label[contains(.,'Sets the maximum length of the response')]]";
+
+	// Temperature Slider and Value
+	public static final String SKILL_SETTINGS_TEMPERATURE_SLIDER = "//input[@name='temp']";
+	public static final String SKILL_SETTINGS_TEMPERATURE_VALUE_MINIMUM = "(//span[contains(@class, 'MuiSlider-markLabel') and @style='left: 0%;'])[2]";
+	public static final String SKILL_SETTINGS_TEMPERATURE_VALUE = "(//span[contains(@class, 'styles_sliderValueDisplay')])[2]";
+	public static final String SKILL_SETTINGS_TEMP_LABEL = "//p[text()='Temp']";
+	public static final String SKILL_SETTINGS_TEMP_INFO_ICON = "//p[text()='Top p']/following-sibling::span";
+	public static final String SKILL_SETTINGS_TEMPERATURE_HELPER = "//span[@aria-label[contains(.,'Adjusts randomness in text generation')]]";
+
+	// Top P Slider and Value
+	public static final String SKILL_SETTINGS_TOP_P_SLIDER = "//input[@name='topP']";
+	public static final String SKILL_SETTINGS_TOP_P_VALUE_MINIMUM = "(//span[contains(@class, 'MuiSlider-markLabel') and @style='left: 0%;'])[3]";
+	public static final String SKILL_SETTINGS_TOP_P_VALUE = "(//span[contains(@class, 'styles_sliderValueDisplay')])[3]";
+	public static final String SKILL_SETTINGS_TOP_P_LABEL = "//p[text()='topP']";
+	public static final String SKILL_SETTINGS_TOP_P_INFO_ICON = "//p[text()='topP']/following-sibling::span";
+	public static final String SKILL_SETTINGS_TOP_P_HELPER = "//span[@aria-label[contains(.,'Controls diversity in generation')]]";
+
+	// Timeout Response
+	public static final String SKILL_SETTINGS_TIMEOUT_RESPONSE_TEXTAREA = "(//textarea[contains(@class, 'MuiInputBase-inputMultiline')])[1]";
+
+	// Save Button
+	public static final String SKILL_SETTINGS_SAVE_BUTTON = "//button[normalize-space()='Save']";
+	public static final String SKILL_SETTINGS_SAVE_BUTTON_ENABLED = "//button[normalize-space()='Save' and not(@disabled)]";
+
+	// Success Message
+	public static final String SKILL_SETTINGS_SUCCESS_MESSAGE = "//*[contains(text(), 'settings have been saved')]";
+	public static final String SKILL_SETTINGS_SUCCESS_MESSAGE_TOAST_CLOSE = "//button[@aria-label='Close' and @title='Close']";
+
+	// Custom Settings popup
+	public static final String CUSTOM_SETTINGS_POPUP = "//div[p[text()='Custom Settings are already live']]";
+	public static final String CUSTOM_SETTINGS_POPUP_SUBTEXT = "//p[text()='Do you wish to inherit agent settings for your skill?']";
+	public static final String CUSTOM_SETTINGS_POPUP_YES_BUTTON = "//button[.//span[text()='Yes']]";
+	public static final String CUSTOM_SETTINGS_POPUP_NO_BUTTON = "//button[.//span[text()='No']]";
 
 }
