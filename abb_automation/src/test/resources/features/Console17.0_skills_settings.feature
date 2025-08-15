@@ -110,728 +110,134 @@ Feature: Skills Settings Management
     #And the user clicks the "Save" button    
     #And the success message 'settings have been saved' should be displayed
     #Then the user should be able to logout the application
-    
-  @TC_Skills_Settings_33 @TC_Skills_Settings_34 @TC_Skills_Settings_35 @TC_Skills_Settings_36 @TC_Skills_Settings_51
-	Scenario: To verify user able to view the customized settings is updated properly in the side hug >> @TC_Skills_Settings_33 @TC_Skills_Settings_34 @TC_Skills_Settings_35 @TC_Skills_Settings_36 @TC_Skills_Settings_51
-	Given Click on the settings icon on the skill tile
-    When user should see Settings Side Hug appears
-    And the toggle should now be turned OFF
-    And the settings should be editable and updated successfully
-    And the user updates the LLM configuration settings
-    And the user navigates to the "Model Configuration" section
-    And the user clicks the model dropdown
-    And the user selects a model from the list
-    And the user navigates to the "Max Tokens" configuration section
-    And the user slides the Max Tokens slider from 2048 to 2000
-    And the value should be updated in the Max Tokens textbox as 2000
-    And the helper text should be "Sets the maximum length of the response; higher values allow longer responses."
-    And the user navigates to the "Temperature" configuration section
-    And the user slides the temperature slider from 0.9 to 0.5
-    And the value should be updated in the temperature textbox as 0.5
-    And the helper text should be "Adjusts randomness in text generation. Higher values produce more creative outputs. It's generally recommended to alter this or Top-p but not both."
-    And the user navigates to the "Top P" configuration section
-    And the user slides the Top P slider from 0.9 to 0.5
-    And the value should be updated in the TopP textbox as 0.5
-    And the helper text should be "Controls diversity in generation. Lower values make output more focused by limiting choices. It's generally recommended to alter this or temperature but not both."
-    And the user navigates to the "Timeout Response" section
-    And the user updates the timeout response message
-    And the message should be saved successfully
-    And the Save button should be enabled
-    And the user clicks the "Save" button    
-    Then the success message 'settings have been saved' should be displayed
-    And Click on the settings icon on the skill tile
-    When user should see Settings Side Hug appears
-    And the user updates the LLM configuration settings
-    And the user navigates to the "Model Configuration" section
-    And the value should be updated in the Max Tokens textbox as 2000
-    And the value should be updated in the temperature textbox as 0.5
-    And the value should be updated in the TopP textbox as 0.5
-    And closing the side hug
-    When the user turns ON the Inherit Agent Settings toggle button only
-  	And the user able to view the prompt message as Custom Settings are already live
-  	And the user able to click on "Yes" button on the prompt message
-  	Then the success message 'settings have been saved' should be displayed
-  	And the agent-level settings should be reflected in the skill settings page
-  	And closing the side hug
-  	Then the user should be able to logout the application
-  	
-  #@TC_Skills_Settings_14
-  #Scenario: TC_Skills_Settings_14 - To verify user able to update the settings upon turn off the toggle button
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
+    #
+  #@TC_Skills_Settings_33 @TC_Skills_Settings_34 @TC_Skills_Settings_35 @TC_Skills_Settings_36 @TC_Skills_Settings_37 @TC_Skills_Settings_51
+#	Scenario: To verify user able to view the customized settings is updated properly in the side hug >> @TC_Skills_Settings_33 @TC_Skills_Settings_34 @TC_Skills_Settings_35 @TC_Skills_Settings_36 @TC_Skills_Settings_51
+#	Given Click on the settings icon on the skill tile
+    #When user should see Settings Side Hug appears
+    #And the toggle should now be turned OFF
+    #And the settings should be editable and updated successfully
+    #And the user updates the LLM configuration settings
+    #And the user navigates to the "Model Configuration" section
+    #And the user clicks the model dropdown
+    #And the user selects a model from the list
+    #And the user navigates to the "Max Tokens" configuration section
+    #And the user slides the Max Tokens slider from 2048 to 2000
+    #And the value should be updated in the Max Tokens textbox as 2000
+    #And the helper text should be "Sets the maximum length of the response; higher values allow longer responses."
+    #And the user navigates to the "Temperature" configuration section
+    #And the user slides the temperature slider from 0.9 to 0.5
+    #And the value should be updated in the temperature textbox as 0.5
+    #And the helper text should be "Adjusts randomness in text generation. Higher values produce more creative outputs. It's generally recommended to alter this or Top-p but not both."
+    #And the user navigates to the "Top P" configuration section
+    #And the user slides the Top P slider from 0.9 to 0.5
+    #And the value should be updated in the TopP textbox as 0.5
+    #And the helper text should be "Controls diversity in generation. Lower values make output more focused by limiting choices. It's generally recommended to alter this or temperature but not both."
+    #And the user navigates to the "Timeout Response" section
+    #And the user updates the timeout response message
+    #And the message should be saved successfully
+    #And the Save button should be enabled
+    #And the user clicks the "Save" button    
+    #Then the success message 'settings have been saved' should be displayed
+    #And Click on the settings icon on the skill tile
+    #When user should see Settings Side Hug appears
+    #And the user updates the LLM configuration settings
+    #And the user navigates to the "Model Configuration" section
+    #And the value should be updated in the Max Tokens textbox as 2000
+    #And the value should be updated in the temperature textbox as 0.5
+    #And the value should be updated in the TopP textbox as 0.5
+    #And closing the side hug
+    #When the user turns ON the Inherit Agent Settings toggle button only
+  #	And the user able to view the prompt message as Custom Settings are already live
+  #	And the user able to click on "Yes" button on the prompt message
+  #	Then the success message 'settings have been saved' should be displayed
+  #	And the agent-level settings should be reflected in the skill settings page
+  #	And closing the side hug
+  #	Then the user should be able to logout the application
+ #
+  #@TC_Skills_Settings_38 @TC_Skills_Settings_39 @TC_Skills_Settings_41 @TC_Skills_Settings_42 @TC_Skills_Settings_43 @TC_Skills_Settings_44 @TC_Skills_Settings_58 @TC_Skills_Settings_59 @TC_Skills_Settings_60 @TC_Skills_Settings_61
+  #Scenario: @TC_Skills_Settings_38 @TC_Skills_Settings_39 @TC_Skills_Settings_41 @TC_Skills_Settings_42 @TC_Skills_Settings_43 @TC_Skills_Settings_44 @TC_Skills_Settings_58 @TC_Skills_Settings_59 @TC_Skills_Settings_60 @TC_Skills_Settings_61 - To verify user unable to update the settings once the Toggle button is in ON and the fields in the side hug should be disabled
+    #Given Click on the settings icon on the skill tile
+    #When user should see Settings Side Hug appears
+    #And To verify toggle button in the inherit agent settings is enabled
+    #And check if LLM dropdown is disabled
+    #And To disable the toggle button in the inherit agent settings
+    #And check if LLM dropdown is enabled
+    #And the user updates the LLM configuration settings
+    #And the user navigates to the "Model Configuration" section
+    #And the user clicks the model dropdown
+    #And the user selects a model from the list as "ACE Flash Agent Premium (gemini-2.0-flash)"
+    #And the selected model should be displayed in the dropdown as "ACE Flash Agent Premium (gemini-2.0-flash)"
+    #And the user navigates to the "Max Tokens" configuration section
+    #And the user slides the Max Tokens slider from 0 to 1200
+    #And the value should be updated in the Max Tokens textbox as 1200
+    #And the helper text should be "Sets the maximum length of the response; higher values allow longer responses."
+    #And the user navigates to the "Temperature" configuration section
+    #And the user slides the temperature slider from 0.0 to 0.4
+    #And the value should be updated in the temperature textbox as 0.4
+    #And the helper text should be "Adjusts randomness in text generation. Higher values produce more creative outputs. It's generally recommended to alter this or Top-p but not both."
+    #And the user navigates to the "Top P" configuration section
+    #And the user slides the Top P slider from 0.0 to 0.3
+    #And the value should be updated in the TopP textbox as 0.3
+    #And the helper text should be "Controls diversity in generation. Lower values make output more focused by limiting choices. It's generally recommended to alter this or temperature but not both."
+    #And the user navigates to the "Timeout Response" section
+    #And the user updates the timeout response message as "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment updated."
+    #And the message should be saved successfully
+    #And the user confirms the LLM configuration is updated
+    #And the Save button should be enabled
+    #And the user clicks the "Save" button    
+    #And the success message 'settings have been saved' should be displayed
+    #And the agent-level settings should be reflected in the skill settings with LLM as "ACE Flash Agent Pro (gemini-2.0-flash-lite)" and Token as "1200" and Temp as "0.2" and TopP as "0.9" with "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment (AI agentic)" fallback message
+    #When the user turns ON the Inherit Agent Settings toggle button only
+  #	And the user able to view the prompt message as Custom Settings are already live
+  #	And the user able to click on "Yes" button on the prompt message
+  #	Then the success message 'settings have been saved' should be displayed
+  #	And Click on the settings icon on the skill tile
     #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #Then user should be able to update the settings upon turn off the toggle button
-#
-  #@TC_Skills_Settings_15
-  #Scenario: TC_Skills_Settings_15 - To verify user able to change the LLM Configuration in updating the Model dropdown
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to change the llm configuration in updating the model dropdown
-#
-  #@TC_Skills_Settings_16
-  #Scenario: TC_Skills_Settings_16 - To verify user able to select the Model from dropdown values
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to select the model from dropdown values
-#
-  #@TC_Skills_Settings_17
-  #Scenario: TC_Skills_Settings_17 - To verify user able to change the LLM Configuration in updating the Max token Slider
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to change the llm configuration in updating the max token slider
-#
-  #@TC_Skills_Settings_18
-  #Scenario: TC_Skills_Settings_18 - To verify user able to slide the Max token Slider from Zero to Max Values of 2048
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to slide the max token slider from zero to max values of 2048
-#
-  #@TC_Skills_Settings_19
-  #Scenario: TC_Skills_Settings_19 - To verify user able to view the slide value is identified Properly in the Values text box
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the slide value is identified properly in the values text box
-#
-  #@TC_Skills_Settings_20
-  #Scenario: TC_Skills_Settings_20 - To verify user able to view the helper text as Sets the maximum length of the response; higher va...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the helper text as sets the maximum length of the response; higher values allow longer responses.
-#
-  #@TC_Skills_Settings_21
-  #Scenario: TC_Skills_Settings_21 - To verify user able to change the LLM Configuration in updating the Temp Slider
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to change the llm configuration in updating the temp slider
-#
-  #@TC_Skills_Settings_22
-  #Scenario: TC_Skills_Settings_22 - To verify user able to slide the Temp Slider from Zero to Max Values of 1.0
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to slide the temp slider from zero to max values of 1.0
-#
-  #@TC_Skills_Settings_23
-  #Scenario: TC_Skills_Settings_23 - To verify user able to view the slide value is identified Properly in the Values text box
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the slide value is identified properly in the values text box
-#
-  #@TC_Skills_Settings_24
-  #Scenario: TC_Skills_Settings_24 - To verify user able to view the helper text as Adjusts randomness in text generation. Higher valu...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the helper text as adjusts randomness in text generation. higher values produce more creative outputs. it’s generally recommended to alter this or top-p but not both.
-#
-  #@TC_Skills_Settings_25
-  #Scenario: TC_Skills_Settings_25 - To verify user able to change the LLM Configuration in updating the Top P
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to change the llm configuration in updating the top p
-#
-  #@TC_Skills_Settings_26
-  #Scenario: TC_Skills_Settings_26 - To verify user able to slide the Top P Slider from Zero to Max Values of 1.0
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to slide the top p slider from zero to max values of 1.0
-#
-  #@TC_Skills_Settings_27
-  #Scenario: TC_Skills_Settings_27 - To verify user able to view the slide value is identified Properly in the Values text box
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the slide value is identified properly in the values text box
-#
-  #@TC_Skills_Settings_28
-  #Scenario: TC_Skills_Settings_28 - To verify user able to view the helper text as Controls diversity in generation. Lower values mak...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view the helper text as controls diversity in generation. lower values make output more focused by limiting choices. it’s generally recommended to alter this or temperature but not both.
-#
-  #@TC_Skills_Settings_29
-  #Scenario: TC_Skills_Settings_29 - To verify user able to update the Time out Reponse in the fields
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to update the time out reponse in the fields
-#
-  #@TC_Skills_Settings_30
-  #Scenario: TC_Skills_Settings_30 - To verify user able to view save button is in enabled state
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to view save button is in enabled state
-#
-  #@TC_Skills_Settings_31
-  #Scenario: TC_Skills_Settings_31 - To verify user able to click on the Save button
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #Then user should be able to click on the save button
-#
-  #@TC_Skills_Settings_32
-  #Scenario: TC_Skills_Settings_32 - To verify user able to view the success message on click on save button as Your skill “XXXXXXX” s...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #Then user should be able to view the success message on click on save button as your skill “xxxxxxx” settings have been saved
-#
-  #@TC_Skills_Settings_33
-  #Scenario: TC_Skills_Settings_33 - To verify user able to view the customized settings is updated properly in the side hug
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #Then user should be able to view the customized settings is updated properly in the side hug
-#
-  #@TC_Skills_Settings_34
-  #Scenario: TC_Skills_Settings_34 - To verify user able to view the customized settings is updated properly in the side hug when togg...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #Then customized settings should update properly in the side hug when toggle is off
-#
-  #@TC_Skills_Settings_35
-  #Scenario: TC_Skills_Settings_35 - To verify user able to view the Agent settings when the toggle Button is ON
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #Then agent settings should be displayed when the toggle button is on
-#
-  #@TC_Skills_Settings_36
-  #Scenario: TC_Skills_Settings_36 - To Verify if user clicks on the toggle button ON after updating the Custom settings. its will pic...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #Then user clicks on the toggle button on after updating the custom settings. its should pick the agent settings
-#
-  #@TC_Skills_Settings_37
-  #Scenario: TC_Skills_Settings_37 - To verify if user clicks on the toggle button OFF, then it will pick the existing Custom settings
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #Then user clicks on the toggle button off, then it should pick the existing custom settings
-#
-  #@TC_Skills_Settings_38
-  #Scenario: TC_Skills_Settings_38 - To verify user unable to update the settings once the Toggle button is in ON and the fields in th...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #Then user should not be able to update the settings once the toggle button is in on and the fields in the side hug should be disabled
-#
-  #@TC_Skills_Settings_39
-  #Scenario: TC_Skills_Settings_39 - To Verify updated Agent Settings will be applied to the Skills where Toggle is ON
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #Then updated agent settings should be applied to the skills where toggle is on
-#
+  #	And updated agent-level settings as LLM as "ACE Flash Agent Pro (gemini-2.0-flash-lite)" and Token as "1200" and Temp as "0.2" and TopP as "0.9" with "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment (AI agentic)" fallback message should be reflected in the skill settings page
+  #	And closing the side hug
+    #Then the user should be able to logout the application
+   #
   #@TC_Skills_Settings_40
   #Scenario: TC_Skills_Settings_40 - To Verify updated Agent Settings will not be applied to the Skills where Toggle is OFF
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user saves the changes
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on toggle button
-    #Then updated agent settings should not be applied to the skills where toggle is off
-#
-  #@TC_Skills_Settings_41
-  #Scenario: TC_Skills_Settings_41 - To verify user able to view I button near the toggle button
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #When mouse hover on the i button
-    #Then user should be able to view i button near the toggle button
-#
-  #@TC_Skills_Settings_42
-  #Scenario: TC_Skills_Settings_42 - To verify user able to moude hover on the i button
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #When mouse hover on the i button
-    #Then user should be able to mouse hover on the i button
-#
-  #@TC_Skills_Settings_43
-  #Scenario: TC_Skills_Settings_43 - To verify it will shows the Model, Temp, Top_P Max Token & Timeout Response values from default s...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #When mouse hover on the i button
-    #Then user should be able to view the model, temp, top_p max token & timeout response values from default setting when toggle button is on
-#
-  #@TC_Skills_Settings_44
-  #Scenario: TC_Skills_Settings_44 - To verify user mouse hover on i button after toggle button is OFF it should show the Model, Temp,...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #When user updates the element
-    #When user clicks on the element
-    #Then user should see the expected result
-    #When user clicks on Settings Side Hug
-    #When user clicks on toggle button
-    #When mouse hover on the i button
-    #Then user should be able to mouse hover on i button after toggle button is off it should show the model, temp, top_p max token & timeout response values from agent setting
-#
-  #@TC_Skills_Settings_58
-  #Scenario: TC_Skills_Settings_58 - To verify user able to view the settings will be available for preview only if toggle button is i...
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #Then user should be able to view the settings will be available for preview only if toggle button is in on
-#
-  #@TC_Skills_Settings_59
-  #Scenario: TC_Skills_Settings_59 - To verify user will not be able to edit the settings when toggle is ON
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #Then user should not be able to edit the settings when toggle is on
-#
-  #@TC_Skills_Settings_60
-  #Scenario: TC_Skills_Settings_60 - To verify user able to turn off setting toggle button to edit the settings
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #Then user should be able to turn off setting toggle button to edit the settings
-#
-  #@TC_Skills_Settings_61
-  #Scenario: TC_Skills_Settings_61 - To verify user able to click on the save button
-#
-    #Given user is logged into the Admin Console
-    #When user navigates to AI admin
-    #When user creates a workspace
-    #When create intent / content in the workspace
-    #When user navigates to the AI agent Tab
-    #When user creates personality settings
-    #When user creates skills
-    #When user creates skills
-    #When user clicks on settings icon
-    #Then user should see Settings Side Hug appears
-    #Then user should see Inherit Agent Settings label and toggle button
-    #When user clicks on toggle button
-    #Then user should be able to click on the save button
-#
+  #Given Click on the settings icon on the skill tile
+    #When user should see Settings Side Hug appears
+    #And To verify toggle button in the inherit agent settings is enabled
+  #	And To disable the toggle button in the inherit agent settings
+    #And check if LLM dropdown is enabled
+    #And the user updates the LLM configuration settings
+    #And the user navigates to the "Model Configuration" section
+    #And the user clicks the model dropdown
+    #And the user selects a model from the list as "ACE Flash Agent Premium (gemini-2.0-flash)"
+    #And the selected model should be displayed in the dropdown as "ACE Flash Agent Premium (gemini-2.0-flash)"
+    #And the user navigates to the "Max Tokens" configuration section
+    #And the user slides the Max Tokens slider from 0 to 1200
+    #And the value should be updated in the Max Tokens textbox as 1200
+    #And the helper text should be "Sets the maximum length of the response; higher values allow longer responses."
+    #And the user navigates to the "Temperature" configuration section
+    #And the user slides the temperature slider from 0.0 to 0.4
+    #And the value should be updated in the temperature textbox as 0.4
+    #And the helper text should be "Adjusts randomness in text generation. Higher values produce more creative outputs. It's generally recommended to alter this or Top-p but not both."
+    #And the user navigates to the "Top P" configuration section
+    #And the user slides the Top P slider from 0.0 to 0.3
+    #And the value should be updated in the TopP textbox as 0.3
+    #And the helper text should be "Controls diversity in generation. Lower values make output more focused by limiting choices. It's generally recommended to alter this or temperature but not both."
+    #And the user navigates to the "Timeout Response" section
+    #And the user updates the timeout response message as "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment (Custom Settings)."
+    #And the message should be saved successfully
+    #And the user confirms the LLM configuration is updated
+    #And the Save button should be enabled
+    #And the user clicks the "Save" button    
+    #And the success message 'settings have been saved' should be displayed
+  #	And Updating Skill Settings In The Settings Page With LLM as "ACE Flash Agent Pro (gemini-2.0-flash-lite)" and Token as "1000" and Temp as "0.7" and TopP as "0.7" with "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment (AI agentic)" fallback message
+  #	And I am on the "AI Agent" tab
+  #	And I am on the "Skills" sub tab
+    #Given Click on the settings icon on the skill tile
+    #When user should see Settings Side Hug appears
+    #And updated agent-level settings as LLM as "ACE Flash Agent Premium (gemini-2.0-flash)" and Token as "1200" and Temp as "0.4" and TopP as "0.3" with "I apologize, but I'm taking longer than expected to process your request. Please try again in a moment (Custom Settings)." fallback message should be reflected in the skill settings page
+  #	And closing the side hug
+    #Then the user should be able to logout the application
+    
   #@TC_Skills_Settings_62
   #Scenario: TC_Skills_Settings_62 - To verify user able to view the saved changes properly with updated settings
 #

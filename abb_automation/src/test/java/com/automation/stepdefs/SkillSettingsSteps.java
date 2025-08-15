@@ -209,6 +209,24 @@ public class SkillSettingsSteps {
 		logger.info("<== STEP: the agent-level settings should be reflected in the skill settings");
 	}
 
+	@And("the agent-level settings should be reflected in the skill settings with LLM as {string} and Token as {string} and Temp as {string} and TopP as {string} with {string} fallback message")
+	public void theAgentLevelSettingsShouldBeReflectedInSkillSettingsWithLLMTempTopP(String LLM, String Token,
+			String Temp, String TopP, String fallback) {
+		logger.info("==> STEP: the agent-level settings should be reflected in the skill settings");
+		skillSettingsPage.sameSettingsInTheAIAgentIsReflectedInTheInheritTheAgentLevelSettingsIsDisplayeds(LLM, Token,
+				Temp, TopP, fallback);
+		logger.info("<== STEP: the agent-level settings should be reflected in the skill settings");
+	}
+	
+	@And("Updating Skill Settings In The Settings Page With LLM as {string} and Token as {string} and Temp as {string} and TopP as {string} with {string} fallback message")
+	public void updatingAIAgenticSettingsInSettingsPage(String LLM, String Token,
+			String Temp, String TopP, String fallback) {
+		logger.info("==> STEP: the agent-level settings should be reflected in the skill settings");
+		skillSettingsPage.updatingAIAgenticSettingsInSettingsPage(LLM, Token,
+				Temp, TopP, fallback);
+		logger.info("<== STEP: the agent-level settings should be reflected in the skill settings");
+	}
+
 	@And("the subtext below {string} should be displayed as {string}")
 	public void theSubtextBelowLabelShouldBeDisplayedAs(String label, String subtext) {
 		logger.info("==> STEP: the subtext below '{}' should be displayed as '{}'", label, subtext);
@@ -312,9 +330,24 @@ public class SkillSettingsSteps {
 		logger.info("<== STEP: the user selects a model from the list");
 	}
 
+	@And("the user selects a model from the list as {string}")
+	public void theUserSelectsAModelFromTheListWithLLMModels(String modelName) {
+		logger.info("==> STEP: the user selects a model from the list");
+		assertTrue(skillSettingsPage.selectModelFromList(modelName), "Model should be selected from the list");
+		logger.info("<== STEP: the user selects a model from the list");
+	}
+
 	@And("the selected model should be displayed in the dropdown")
 	public void theSelectedModelShouldBeDisplayedInTheDropdown() {
 		String modelName = "ACE Agentic pro (gpt-4o-mini)";
+		logger.info("==> STEP: the selected model should be displayed in the dropdown");
+		assertTrue(skillSettingsPage.isSelectedModelDisplayed(modelName),
+				"Selected model should be displayed in the dropdown");
+		logger.info("<== STEP: the selected model should be displayed in the dropdown");
+	}
+
+	@And("the selected model should be displayed in the dropdown as {string}")
+	public void theSelectedModelShouldBeDisplayedInTheDropdownAsModelName(String modelName) {
 		logger.info("==> STEP: the selected model should be displayed in the dropdown");
 		assertTrue(skillSettingsPage.isSelectedModelDisplayed(modelName),
 				"Selected model should be displayed in the dropdown");
@@ -428,6 +461,13 @@ public class SkillSettingsSteps {
 		logger.info("<== STEP: the user updates the timeout response message");
 	}
 
+	@And("the user updates the timeout response message as {string}")
+	public void the_user_updates_the_timeout_response_message_as_text(String timeoutMessage) {
+		assertTrue(skillSettingsPage.updateTimeoutResponseMessage(timeoutMessage),
+				"Timeout response message should be updated successfully");
+		logger.info("<== STEP: the user updates the timeout response message");
+	}
+
 	@And("the message should be saved successfully")
 	public void the_message_should_be_saved_successfully() {
 		logger.info("==> STEP: the message should be saved successfully");
@@ -457,6 +497,43 @@ public class SkillSettingsSteps {
 		assertTrue(skillSettingsPage.isSuccessMessageDisplayed(expectedMessage),
 				"Success message should be displayed: " + expectedMessage);
 		logger.info("<== STEP: the success message '{}' should be displayed", expectedMessage);
+	}
+
+	@And("To enable the toggle button in the inherit agent settings")
+	public void to_Enable_The_Toggle_Button_In_The_Inherit_Agent_Settings() {
+		assertTrue(skillSettingsPage.toEnableInheritToggleButton(), "Inherit Button is Enabled");
+	}
+
+	@And("To disable the toggle button in the inherit agent settings")
+	public void to_Disable_The_Toggle_Button_In_The_Inherit_Agent_Settings() {
+		assertTrue(skillSettingsPage.toDisableInheritToggleButton(), "Inherit Button is Disabled");
+	}
+
+	@And("To verify toggle button in the inherit agent settings is enabled")
+	public void To_verify_toggle_button_in_the_inherit_agent_settings_is_enabled() {
+		assertTrue(skillSettingsPage.toEnableInheritToggleButton(), "Inherit Button is Enabled");
+	}
+
+	@And("To verify toggle button in the inherit agent settings is disabled")
+	public void To_verify_toggle_button_in_the_inherit_agent_settings_is_disabled() {
+		assertTrue(skillSettingsPage.toDisableInheritToggleButton(), "Inherit Button is Disabled");
+	}
+
+	@And("check if LLM dropdown is enabled")
+	public void To_verify_LLM_dropdown_is_enabled() {
+		assertTrue(skillSettingsPage.toVerifyInheritToggleButtonIsEnabled(), "LLm dropdown is enabled");
+	}
+
+	@And("check if LLM dropdown is disabled")
+	public void To_verify_LLM_dropdown_is_disabled() {
+		assertTrue(skillSettingsPage.toVerifyInheritToggleButtonIsDisabled(), "LLm dropdown is disabled");
+	}
+
+	@And("updated agent-level settings as LLM as {string} and Token as {string} and Temp as {string} and TopP as {string} with {string} fallback message should be reflected in the skill settings page")
+	public void To_verify_LLM_dropdown_is_disabled(String LLM, String Tokens, String Temp, String TopP,
+			String Fallback) {
+		assertTrue(skillSettingsPage.skillSettingsValuesInTheSideHug(LLM, Tokens, Temp, TopP, Fallback),
+				"Side hug has the proper updated values");
 	}
 
 }

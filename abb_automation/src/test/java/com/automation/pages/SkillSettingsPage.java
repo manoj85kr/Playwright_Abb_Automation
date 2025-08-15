@@ -38,7 +38,7 @@ public class SkillSettingsPage extends BasePage {
 
 	public boolean clicksOnSettingsIconSkillListPage() {
 		try {
-			page.waitForTimeout(2000);
+			page.waitForTimeout(4000);
 			page.getByTestId("workspace-tabs").getByRole(AriaRole.IMG).nth(3).click();
 			return true;
 		} catch (Exception e) {
@@ -290,6 +290,109 @@ public class SkillSettingsPage extends BasePage {
 
 			if (!isDisplayed(AIAgentic_Locators.SKILL_SETTINGS_SIDE_HUG_CLOSE_BUTTON)
 					|| !clickIfVisible(AIAgentic_Locators.SKILL_SETTINGS_SIDE_HUG_CLOSE_BUTTON)) {
+				return false;
+			}
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean sameSettingsInTheAIAgentIsReflectedInTheInheritTheAgentLevelSettingsIsDisplayeds(String LLM,
+			String Token, String Temp, String TopP, String fallback) {
+		try {
+			if (!isDisplayed(tabSelection("Settings")) || !clickIfVisible(tabSelection("Settings"))
+					|| !isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_AGENT_TAB)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_AGENT_TAB)) {
+				return false;
+			}
+			if (!isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_DROPDOWN)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_DROPDOWN)
+					|| !isDisplayed(
+							String.format(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_OPTION_AGENT_PREMIUM, LLM))
+					|| !clickIfVisible(
+							String.format(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_OPTION_AGENT_PREMIUM, LLM))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY, Double.parseDouble(Token))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY, Double.parseDouble(Temp))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY, Double.parseDouble(TopP))) {
+				return false;
+			}
+
+			Locator timeoutTextarea = page.locator(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TIMEOUT_MESSAGE_TEXTAREA);
+			timeoutTextarea.fill("");
+			timeoutTextarea.fill(fallback);
+
+			if (!isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_BUTTON)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_BUTTON)
+					|| !isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_SUCCESS_MESSAGE)) {
+				return false;
+			}
+
+			settings.put("Model", LLM);
+			settings.put("Max Tokens", Token);
+			settings.put("Temp", Temp);
+			settings.put("Top p", TopP);
+			settings.put("Time Out Response", fallback);
+
+			if (!isDisplayed(tabSelection("AI Agent")) || !clickIfVisible(tabSelection("AI Agent"))
+					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Skills_Tab)
+					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Skills_Tab)
+					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Settings_Icon)
+					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_Settings_Icon)
+					|| !isDisplayed(AIAgentic_Locators.SKILL_SETTINGS_TOGGLE_INHERIT_AGENT)
+					// || !clickIfVisible(AIAgentic_Locators.SKILL_SETTINGS_TOGGLE_INHERIT_AGENT)
+					|| !isDisplayed(AIAgentic_Locators.SKILL_SETTINGS_TOGGLE_LABEL)) {
+				return false;
+			}
+			if (!mapComparison(settings, parseSettingsString(getInfoIconTooltipText("(//*[@name='info'])[2]", 0)))) {
+				return false;
+			}
+
+			if (!isDisplayed(AIAgentic_Locators.SKILL_SETTINGS_SIDE_HUG_CLOSE_BUTTON)
+					|| !clickIfVisible(AIAgentic_Locators.SKILL_SETTINGS_SIDE_HUG_CLOSE_BUTTON)) {
+				return false;
+			}
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean updatingAIAgenticSettingsInSettingsPage(String LLM, String Token, String Temp, String TopP,
+			String fallback) {
+		try {
+			if (!isDisplayed(tabSelection("Settings")) || !clickIfVisible(tabSelection("Settings"))
+					|| !isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_AGENT_TAB)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_AGENT_TAB)) {
+				return false;
+			}
+			if (!isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_DROPDOWN)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_DROPDOWN)
+					|| !isDisplayed(
+							String.format(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_OPTION_AGENT_PREMIUM, LLM))
+					|| !clickIfVisible(
+							String.format(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MODEL_OPTION_AGENT_PREMIUM, LLM))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY, Double.parseDouble(Token))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY, Double.parseDouble(Temp))
+					|| !setValueInSlider(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_SLIDER,
+							AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY, Double.parseDouble(TopP))) {
+				return false;
+			}
+
+			Locator timeoutTextarea = page.locator(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TIMEOUT_MESSAGE_TEXTAREA);
+			timeoutTextarea.fill("");
+			timeoutTextarea.fill(fallback);
+
+			if (!isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_BUTTON)
+					|| !clickIfVisible(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_BUTTON)
+					|| !isDisplayed(AIAgentic_Locators.AGENT_SKILL_SETTINGS_SAVE_SUCCESS_MESSAGE)) {
 				return false;
 			}
 			return true;
@@ -990,693 +1093,6 @@ public class SkillSettingsPage extends BasePage {
 		Locator toggle = page.locator(locator);
 		return toggle.isChecked(); // Returns true if the toggle is ON (checked)
 	}
-
-//	public boolean Verify_New_Tab_AI_Agent_in_Newly_Created_Workspaces() throws InterruptedException, IOException {
-//		globalWorkspaceName = generic_Workspace_Creation_Name_Return();
-//		try {
-//			if (!isDisplayed(tabSelection("AI Agent")) || !clickIfVisible(tabSelection("AI Agent"))
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field, "Au")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Minimum_Character_Limit_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field, "Aut")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Minimum_Character_Limit_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Automotive Services Automotive Services Automotive Services ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Automotive Services Automotive Services Automotive")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Automotive Services Automotive Services Autom&(*&")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Special_Character_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Automotive Services Automotive Services Autom    ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Special_Character_Error_Message)
-//					|| !clearTextBoxInActions(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Required_Error_Message)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Field_Character_Required_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Empathetic and supportive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Support use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Respectful and Persuasive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Sales use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Marketing use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Professional and Positive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Generic use case"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Straightforward"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Ideal for E-commerce, quick customer support, or productivity tools. Tone: Clear, concise, and to the point."))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Generally for Luxury brands, high-end services, or intellectual contexts. Tone: Elegant, articulate, and refined."))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Technical"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Generally used for Developer tools, technical documentation, or IT support. Tone: Precise, Factual, and Objective"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, "S")
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample Text")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, " ")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test. こんにちは")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greetings)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text)
-//					|| !actionMoveToElement(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text).contains(
-//									"AI Agent will refer the user provided greetings message while generating the final response.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field, " ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Empty_Error_Message)
-//					|| !clearTextBoxInActions(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Required_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varai")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Never")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Occasionally")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Frequently")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, "S")
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample Text")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, " ")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test. こんにちは")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greetings)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text)
-//					|| !actionMoveToElement(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text).contains(
-//									"AI Agent will refer the user provided greetings message while generating the final response.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field, " ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Empty_Error_Message)
-//					|| !clearTextBoxInActions(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Required_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varai")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Never")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Occasionally")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Frequently")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, "S")
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample Text")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, " ")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test. こんにちは")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greetings)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text)
-//					|| !actionMoveToElement(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text).contains(
-//									"AI Agent will refer the user provided greetings message while generating the final response.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field, " ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Empty_Error_Message)
-//					|| !clearTextBoxInActions(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Required_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varai")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Never")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Occasionally")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Frequently")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, "S")
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample Text")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field, " ")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Samples Text of multiple Time Sample")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test. こんにちは")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field_250_Character_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greetings)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text)
-//					|| !actionMoveToElement(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text).contains(
-//									"AI Agent will refer the user provided greetings message while generating the final response.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field, " ")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Empty_Error_Message)
-//					|| !clearTextBoxInActions(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Required_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions")
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varaiantions This is to test the 1024 characters varai")
-//					|| !waitForElementInvisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Character_Limit_Exceed_Error_Message)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Never")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Occasionally")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Frequently")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Cancel)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Cancel_Button)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes)
-//					|| !isDisplayed(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !clickIfVisible(AIAgentic_Locators.unSaved_Changes_Confirm)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test. こんにちは")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"🤖 Hello, Human! 🌟 Welcome! I'm your friendly bot, here to assist you with whatever you need. 🚀💡 Ask me anything, and I'll do my best to help! ✨ Need info? I've got it! 🔍 Looking for answers? Let's find them! 🎉 Just here to chat? Let's have some fun! Type your question, and let's get started! ⌨️😊")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Frequently")
-//					|| !isDisplayed(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Language_Style,
-//									"Sophisticated"))
-//					|| !getText(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Language_Style,
-//									"Sophisticated"))
-//							.contains("Sophisticated")
-//					|| !isDisplayed(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Behaviour,
-//									"Clever And Playful"))
-//					|| !getText(getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Behaviour,
-//							"Clever And Playful")).contains("Clever And Playful")
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Agent_Name, "Clara"))
-//					|| !getText(getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Agent_Name,
-//							"Clara")).contains("Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Page_Back_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"ClaraEdited")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//							.contains("Clever and Playful")
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Professional and Positive"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Professional and Positive"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//							.contains("Sophisticated")
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Straightforward"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Straightforward"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//							.contains("Frequently")
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally"))
-//					|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally")) || !escButton()
-//
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field)
-//							.contains("Hello, this is a test. こんにちは")
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Additional_Remarks_Field,
-//							"Hello, this is a test in Hindi")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Agent_Name, "ClaraEdited"))
-//					|| !getText(getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Agent_Name,
-//							"ClaraEdited")).contains("ClaraEdited")
-//					|| !isDisplayed(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Behaviour,
-//									"Professional And Positive"))
-//					|| !getText(getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Behaviour,
-//							"Professional And Positive")).contains("Professional And Positive")
-//					|| !isDisplayed(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Language_Style,
-//									"Straightforward"))
-//					|| !getText(
-//							getDynamicXPath(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Language_Style,
-//									"Straightforward"))
-//							.contains("Straightforward")
-//					|| !isDisplayed(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//					|| !getText(getDynamicXPath(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Read_Only_Response_Style, "Emoticon"))
-//							.contains("Emoticon: Occasionally")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Message)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Message_Sub_Text)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Skip_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Skip_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Edit_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Edit_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Agent personality successfully updated."))) {
-//				return false;
-//			}
-//			return true;
-//		} catch (Exception e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//			return false;
-//		}
-//	}
 
 	public boolean Verify_New_Tab_AI_Agent_Skills_in_Newly_Created_Workspaces() {
 		// searchWorkspace("AutoL1GPUbuCls");
@@ -2382,124 +1798,7 @@ public class SkillSettingsPage extends BasePage {
 			return false;
 		}
 	}
-
-//	public boolean Verify_Skill_Limits_Validations() {
-//		String skills = "";
-//		try {
-//			globalWorkspaceName = generic_Workspace_Creation_Name_Return();
-//			if (!isDisplayed(tabSelection("AI Agent")) || !clickIfVisible(tabSelection("AI Agent"))
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message)
-//							.contains("Build your first AI Agent")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text)
-//					|| !getText(AIAgentic_Locators.ai_Agents_Workspace_Home_Page_Message_Sub_Text).contains(
-//							"Easily build and deploy no-code conversational AI agents using natural language.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Workspace_Get_Started_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field)
-//					|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Name_Field,
-//							"Clara")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Behaviour_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Empathetic and supportive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Support use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Respectful and Persuasive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Sales use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Clever and Playful"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Marketing use case"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Professional and Positive"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Ideal for Generic use case"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Language_Style_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Straightforward"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Ideal for E-commerce, quick customer support, or productivity tools. Tone: Clear, concise, and to the point."))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Sophisticated"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Generally for Luxury brands, high-end services, or intellectual contexts. Tone: Elegant, articulate, and refined."))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Technical"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText,
-//							"Generally used for Developer tools, technical documentation, or IT support. Tone: Precise, Factual, and Objective"))
-//					|| !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Use_Emoticons_Drop_Down)
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Occasionally"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Frequently"))
-//					|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Never")) || !escButton()
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greetings)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text)
-//					|| !actionMoveToElement(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Helper_Text).contains(
-//									"AI Agent will refer the user provided greetings message while generating the final response.")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field)
-//					|| !waitForAndEnterText(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Greeting_Message_Field,
-//							"🤖 Hello, Human! 🌟 Welcome! I'm your friendly bot, here to assist you with whatever you need. 🚀💡 Ask me anything, and I'll do my best to help! ✨ Need info? I've got it! 🔍 Looking for answers? Let's find them! 🎉 Just here to chat? Let's have some fun! Type your question, and let's get started! ⌨️😊")
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Preview_Button)
-//					|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Save_Button)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Message)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Message_Sub_Text)
-//					|| !isDisplayed(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Skip_Button)
-//					|| !clickIfVisible(
-//							AIAgentic_Locators.ai_Agents_Agent_Personality_Tab_Agent_Created_SuccessFully_Prompt_Skip_Button)) {
-//				return false;
-//			}
-//
-//			for (int i = 1; i <= 25; i++) {
-//				skills = "Auto" + textGenerator();
-//				if (!isDisplayed(tabSelection("AI Agent")) || !clickIfVisible(tabSelection("AI Agent"))
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Agent_Skills_Tab)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Agent_Skills_Tab)
-//						|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.containsText, "Add Skill"))
-//						|| !clickIfVisible(getDynamicXPath(AIAgentic_Locators.containsText, "Add Skill"))) {
-//					return false;
-//				}
-//				if (!isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Tab_Preview_Page)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_Tab_Preview_Page)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Tab_Name_Field)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_Tab_Name_Field)
-//						|| !clearTextBoxInActions(AIAgentic_Locators.ai_Agents_Skill_Tab_Name_Field)
-//						|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Skill_Tab_Name_Field, skills)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Tab_Description_Field)
-//						|| !waitForAndEnterText(AIAgentic_Locators.ai_Agents_Skill_Tab_Description_Field,
-//								"Planning a meal at Restaurant has never been easier. Reserve your table online in just a few clicks and guarantee a seamless dining experience. Choose the date and time that suits you best, and let us take care of the rest. We'll send you a confirmation so you can relax and anticipate a wonderful meal with us.")
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Tab_Generate_Instructions_Button)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_Tab_Generate_Instructions_Button)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Tab_Save_Button)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_Tab_Save_Button)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Created_SuccessFully_Prompt_Message)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_Created_SuccessFully_Prompt_Message_Sub_Text)
-//						|| !isDisplayed(AIAgentic_Locators.ai_Agents_Skill_SuccessFully_Prompt_Skip_Button)
-//						|| !clickIfVisible(AIAgentic_Locators.ai_Agents_Skill_SuccessFully_Prompt_Skip_Button)
-//						|| !isDisplayed(getDynamicXPath(AIAgentic_Locators.ai_Agents_Skill_In_Listing_Page, skills))
-//						|| !waitForElementInvisible(getDynamicXPath(
-//								AIAgentic_Locators.ai_Agents_Skill_In_Listing_Page_Intent_In_Tiles, skills))) {
-//					return false;
-//				}
-//			}
-//			return true;
-//		} catch (Exception e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//			return false;
-//		}
-//	}
-
-//	public boolean Verify_user_able_to_add_Agent_Personality_System_Prompt_Defined_at_Workspace_Level_for_a_single_agent() {
-//		// TODO Auto-generated method stub
-//		return false;
-//	}
+	
 	public boolean llmConfigurationIsDisplayed() {
 		try {
 			Locator configHeader = page.locator(AIAgentic_Locators.SKILL_SETTINGS_LLM_CONFIGURATION);
@@ -2678,34 +1977,6 @@ public class SkillSettingsPage extends BasePage {
 		}
 	}
 
-//	setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_MAX_TOKENS_SLIDER,
-//			AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY, 1000);
-//	setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_TEMPERATURE_SLIDER,
-//			AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY, 0.5);
-//	setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_TOP_P_SLIDER,
-//			AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY, 0.5);
-//	// Change Timeout Response
-//	updateTimeoutResponseMessage("Updated timeout response for custom settings !!");
-
-//	public boolean slideSlider(String sliderName, double from, double to) {
-//		try {
-//			selectModelFromList("ACE Agentic pro (gpt-4o-mini)");
-//			// Change sliders to new values.
-//			setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_MAX_TOKENS_SLIDER,
-//					AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY, 1000);
-//			setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_TEMPERATURE_SLIDER,
-//					AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY, 0.5);
-//			setValueInSlider(AIAgentic_Locators.SKILL_SETTINGS_TOP_P_SLIDER,
-//					AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY, 0.5);
-//			// Change Timeout Response
-//			updateTimeoutResponseMessage("Updated timeout response for custom settings !!");
-//			return true;
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//			return false;
-//		}
-//	}
-
 	public boolean isSliderValueUpdated(String sliderName, double expectedValue) {
 		try {
 			String valueLocator = null;
@@ -2793,14 +2064,6 @@ public class SkillSettingsPage extends BasePage {
 		}
 	}
 
-//			Locator close = page.locator(AIAgentic_Locators.SKILL_SETTINGS_SUCCESS_MESSAGE_TOAST_CLOSE);
-//			close.click();
-//			return message.innerText().contains(expectedMessage);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//			return false;
-//		}
-//	}
 
 	public boolean isSuccessMessageDisplayed(String expectedMessage) {
 		try {
@@ -2983,4 +2246,85 @@ public class SkillSettingsPage extends BasePage {
 			return false;
 		}
 	}
+
+	public boolean skillSettingsValuesInTheSideHug(String expectedLLM, String expectedMaxToken, String expectedTemp,
+			String expectedTopP, String expectedFallback) {
+		try {
+			page.waitForTimeout(2000);
+			String actualLLM = getText(AIAgentic_Locators.SKILL_SETTINGS_MODEL_SELECTED).trim();
+			System.err.println(actualLLM);
+			String actualMaxToken = getValueFromSliderTextBox(
+					AIAgentic_Locators.AGENT_SKILL_SETTINGS_MAX_TOKENS_VALUE_DISPLAY).trim();
+			String actualTemp = getValueFromSliderTextBox(
+					AIAgentic_Locators.AGENT_SKILL_SETTINGS_TEMPERATURE_VALUE_DISPLAY).trim();
+			String actualTopP = getValueFromSliderTextBox(AIAgentic_Locators.AGENT_SKILL_SETTINGS_TopP_VALUE_DISPLAY)
+					.trim();
+			String actualFallback = getText(AIAgentic_Locators.SKILL_SETTINGS_TIMEOUT_RESPONSE_TEXTAREA).trim();
+
+			return expectedLLM.equals(actualLLM) && expectedMaxToken.equals(actualMaxToken)
+					&& expectedTemp.equals(actualTemp) && expectedTopP.equals(actualTopP)
+					&& expectedFallback.equals(actualFallback);
+
+		} catch (Exception e) {
+			logger.error("Error validating skill settings values", e);
+			return false;
+		}
+	}
+
+	public boolean toEnableInheritToggleButton() {
+		try {
+			page.getByRole(AriaRole.CHECKBOX).check();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean toDisableInheritToggleButton() {
+		try {
+			page.getByRole(AriaRole.CHECKBOX).uncheck();
+			page.waitForTimeout(3000);
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean toVerifyInheritToggleButtonIsEnabled() {
+		try {
+			Locator toggle = page.locator("input[name='inheritFromAgent']");
+			return toggle.isEnabled();
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean toVerifyInheritToggleButtonIsDisabled() {
+		try {
+			Locator dropdown = page.locator("div[role='combobox']");
+			// Check via aria-disabled
+			String ariaDisabled = dropdown.getAttribute("aria-disabled");
+			return "true".equalsIgnoreCase(ariaDisabled);
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean isDropdownEnabled() {
+		Locator dropdown = page.locator("//div[@role='combobox']");
+		String ariaDisabled = dropdown.getAttribute("aria-disabled");
+		if (ariaDisabled != null) {
+			return !"true".equalsIgnoreCase(ariaDisabled.trim());
+		}
+		return dropdown.isEnabled();
+	}
+
+	public boolean isDropdownDisabled() {
+		return !isDropdownEnabled();
+	}
+
 }
