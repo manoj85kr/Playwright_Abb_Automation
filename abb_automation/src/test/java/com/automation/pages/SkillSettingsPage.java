@@ -484,8 +484,6 @@ public class SkillSettingsPage extends BasePage {
 		}
 	}
 
-	////
-	///
 	public boolean openPersonalityTab() throws InterruptedException, IOException {
 		try {
 			System.err.println("entered in personality tab");
@@ -1798,7 +1796,7 @@ public class SkillSettingsPage extends BasePage {
 			return false;
 		}
 	}
-	
+
 	public boolean llmConfigurationIsDisplayed() {
 		try {
 			Locator configHeader = page.locator(AIAgentic_Locators.SKILL_SETTINGS_LLM_CONFIGURATION);
@@ -2064,7 +2062,6 @@ public class SkillSettingsPage extends BasePage {
 		}
 	}
 
-
 	public boolean isSuccessMessageDisplayed(String expectedMessage) {
 		try {
 			Thread.sleep(2000);
@@ -2325,6 +2322,20 @@ public class SkillSettingsPage extends BasePage {
 
 	public boolean isDropdownDisabled() {
 		return !isDropdownEnabled();
+	}
+
+	public boolean workspaceWhenTrainingDetailsIsVisible(String TrainingDetails) {
+		page.waitForTimeout(2000);
+		System.err.println("//*[contains(text(),'" + testContext.workspaceName
+				+ "')]/parent::td/parent::tr/td/span[contains(text(),'" + TrainingDetails + "')]");
+		Locator trainingDetails = page.locator("//*[contains(text(),'" + testContext.workspaceName
+				+ "')]/parent::td/parent::tr/td/span[contains(text(),'" + TrainingDetails + "')]");
+		return trainingDetails.isVisible();
+	}
+
+	public String getSaveButtonState() {
+		Locator saveButton = page.locator("//button[normalize-space(.)='Save']");
+		return saveButton.isEnabled() ? "enabled" : "disabled";
 	}
 
 }

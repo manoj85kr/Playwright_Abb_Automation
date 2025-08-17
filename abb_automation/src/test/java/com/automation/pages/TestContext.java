@@ -11,9 +11,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Test context class for managing page objects and browser resources.
- * This class provides a centralized way to access the Playwright Page instance
- * and share data between step definitions.
+ * Test context class for managing page objects and browser resources. This
+ * class provides a centralized way to access the Playwright Page instance and
+ * share data between step definitions.
  * 
  * IMPROVED: Singleton pattern with thread safety for consistent data sharing
  */
@@ -22,13 +22,15 @@ public class TestContext {
 	private static final ThreadLocal<TestContext> instance = new ThreadLocal<>();
 	private final Page page;
 	private final PageProvider pageProvider;
-	
-	// Data sharing map for step definitions - using ConcurrentHashMap for thread safety
+	public String workspaceName;
+
+	// Data sharing map for step definitions - using ConcurrentHashMap for thread
+	// safety
 	private final Map<String, Object> sharedData = new ConcurrentHashMap<>();
 
 	/**
-	 * Public constructor for PicoContainer dependency injection.
-	 * This constructor is used by PicoContainer but maintains singleton behavior per thread.
+	 * Public constructor for PicoContainer dependency injection. This constructor
+	 * is used by PicoContainer but maintains singleton behavior per thread.
 	 * 
 	 * @param pageProvider The page provider instance
 	 */
@@ -52,8 +54,8 @@ public class TestContext {
 	}
 
 	/**
-	 * Factory method for PicoContainer dependency injection.
-	 * This method creates or returns the existing TestContext instance.
+	 * Factory method for PicoContainer dependency injection. This method creates or
+	 * returns the existing TestContext instance.
 	 * 
 	 * @param pageProvider The page provider instance
 	 * @return The TestContext instance for the current thread
@@ -63,8 +65,8 @@ public class TestContext {
 	}
 
 	/**
-	 * Get or create the TestContext instance for the current thread.
-	 * This ensures singleton behavior per thread.
+	 * Get or create the TestContext instance for the current thread. This ensures
+	 * singleton behavior per thread.
 	 * 
 	 * @param pageProvider The page provider instance
 	 * @return The TestContext instance for the current thread
@@ -87,7 +89,8 @@ public class TestContext {
 	public static TestContext getCurrentInstance() {
 		TestContext context = instance.get();
 		if (context == null) {
-			logger.warn("No TestContext instance found for thread: {}. Creating new instance.", Thread.currentThread().getId());
+			logger.warn("No TestContext instance found for thread: {}. Creating new instance.",
+					Thread.currentThread().getId());
 			PageProvider pageProvider = new PageProvider();
 			context = new TestContext(pageProvider);
 			instance.set(context);
@@ -107,11 +110,12 @@ public class TestContext {
 	/**
 	 * Store a value that can be shared between step definitions
 	 * 
-	 * @param key The key to store the value under
+	 * @param key   The key to store the value under
 	 * @param value The value to store
 	 */
 	public void setSharedData(String key, Object value) {
-		logger.info("Storing shared data with key: {} and value: {} in thread: {}", key, value, Thread.currentThread().getId());
+		logger.info("Storing shared data with key: {} and value: {} in thread: {}", key, value,
+				Thread.currentThread().getId());
 		sharedData.put(key, value);
 	}
 
@@ -123,14 +127,15 @@ public class TestContext {
 	 */
 	public Object getSharedData(String key) {
 		Object value = sharedData.get(key);
-		logger.info("Retrieved shared data with key: {} and value: {} from thread: {}", key, value, Thread.currentThread().getId());
+		logger.info("Retrieved shared data with key: {} and value: {} from thread: {}", key, value,
+				Thread.currentThread().getId());
 		return value;
 	}
 
 	/**
 	 * Retrieve a shared value with type casting
 	 * 
-	 * @param key The key to retrieve the value for
+	 * @param key   The key to retrieve the value for
 	 * @param clazz The class to cast the value to
 	 * @return The stored value cast to the specified type, or null if not found
 	 */
@@ -138,12 +143,12 @@ public class TestContext {
 	public <T> T getSharedData(String key, Class<T> clazz) {
 		Object value = sharedData.get(key);
 		if (value != null && clazz.isInstance(value)) {
-			logger.info("Retrieved shared data with key: {} and value: {} of type {} from thread: {}", 
-				key, value, clazz.getSimpleName(), Thread.currentThread().getId());
+			logger.info("Retrieved shared data with key: {} and value: {} of type {} from thread: {}", key, value,
+					clazz.getSimpleName(), Thread.currentThread().getId());
 			return (T) value;
 		}
-		logger.warn("No shared data found for key: {} or value is not of type {} in thread: {}", 
-			key, clazz.getSimpleName(), Thread.currentThread().getId());
+		logger.warn("No shared data found for key: {} or value is not of type {} in thread: {}", key,
+				clazz.getSimpleName(), Thread.currentThread().getId());
 		return null;
 	}
 
@@ -173,7 +178,8 @@ public class TestContext {
 	 */
 	public boolean hasSharedData(String key) {
 		boolean exists = sharedData.containsKey(key);
-		logger.info("Checking shared data key: {} exists: {} in thread: {}", key, exists, Thread.currentThread().getId());
+		logger.info("Checking shared data key: {} exists: {} in thread: {}", key, exists,
+				Thread.currentThread().getId());
 		return exists;
 	}
 
@@ -187,8 +193,8 @@ public class TestContext {
 	}
 
 	/**
-	 * Debug method to print current TestContext state
-	 * Useful for troubleshooting data sharing issues
+	 * Debug method to print current TestContext state Useful for troubleshooting
+	 * data sharing issues
 	 */
 	public void debugTestContextState() {
 		logger.info("=== TestContext Debug Information ===");
@@ -203,38 +209,38 @@ public class TestContext {
 	}
 
 	/**
-	 * Cleanup method for test resources.
-	 * Ensures proper browser closure and resource cleanup.
+	 * Cleanup method for test resources. Ensures proper browser closure and
+	 * resource cleanup.
 	 */
 	public void cleanup() {
 		try {
 			logger.info("Cleaning up TestContext resources for thread: {}", Thread.currentThread().getId());
-			
+
 			// Clear shared data
 			clearSharedData();
-			
+
 			// Close browser using BrowserManager
 			BrowserManager.closeBrowser();
 			logger.info("Browser closed via TestContext cleanup");
-			
+
 			// Also close via PageProvider for additional cleanup
 			if (pageProvider != null) {
 				pageProvider.close();
 				logger.info("PageProvider closed via TestContext cleanup");
 			}
-			
+
 			// Remove the thread-local instance
 			instance.remove();
 			logger.info("TestContext instance removed for thread: {}", Thread.currentThread().getId());
-			
+
 		} catch (Exception e) {
 			logger.error("Error during TestContext cleanup", e);
 		}
 	}
 
 	/**
-	 * Reset the TestContext instance for the current thread.
-	 * Useful for test isolation.
+	 * Reset the TestContext instance for the current thread. Useful for test
+	 * isolation.
 	 */
 	public static void reset() {
 		TestContext context = instance.get();

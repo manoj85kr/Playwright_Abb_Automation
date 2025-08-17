@@ -11,7 +11,7 @@ public class RetryConfig {
     private static final Logger logger = LoggerFactory.getLogger(RetryConfig.class);
     
     // Retry configuration constants
-    public static final int MAX_RETRY_COUNT = 0;
+    public static final int MAX_RETRY_COUNT = 2;
     public static final int RETRY_DELAY_MS = 1000;
     public static final boolean ENABLE_RETRY = true;
     public static final boolean LOG_RETRY_ATTEMPTS = true;

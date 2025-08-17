@@ -217,13 +217,12 @@ public class SkillSettingsSteps {
 				Temp, TopP, fallback);
 		logger.info("<== STEP: the agent-level settings should be reflected in the skill settings");
 	}
-	
+
 	@And("Updating Skill Settings In The Settings Page With LLM as {string} and Token as {string} and Temp as {string} and TopP as {string} with {string} fallback message")
-	public void updatingAIAgenticSettingsInSettingsPage(String LLM, String Token,
-			String Temp, String TopP, String fallback) {
+	public void updatingAIAgenticSettingsInSettingsPage(String LLM, String Token, String Temp, String TopP,
+			String fallback) {
 		logger.info("==> STEP: the agent-level settings should be reflected in the skill settings");
-		skillSettingsPage.updatingAIAgenticSettingsInSettingsPage(LLM, Token,
-				Temp, TopP, fallback);
+		skillSettingsPage.updatingAIAgenticSettingsInSettingsPage(LLM, Token, Temp, TopP, fallback);
 		logger.info("<== STEP: the agent-level settings should be reflected in the skill settings");
 	}
 
@@ -534,6 +533,17 @@ public class SkillSettingsSteps {
 			String Fallback) {
 		assertTrue(skillSettingsPage.skillSettingsValuesInTheSideHug(LLM, Tokens, Temp, TopP, Fallback),
 				"Side hug has the proper updated values");
+	}
+
+	@And("visiblity on the workspace audit when Training Details is {string}")
+	public void click_on_the_workspace_when_Training_Details(String values) {
+		assertTrue(skillSettingsPage.workspaceWhenTrainingDetailsIsVisible(values),
+				"Training Details column is visible");
+	}
+
+	@Then("the Save button should be {string}")
+	public void theSaveButtonShouldBe(String expectedState) {
+		Assert.assertEquals(skillSettingsPage.getSaveButtonState(), expectedState, "Save button state mismatch!");
 	}
 
 }

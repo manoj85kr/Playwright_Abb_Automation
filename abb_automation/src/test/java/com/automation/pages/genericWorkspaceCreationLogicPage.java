@@ -1,6 +1,7 @@
 package com.automation.pages;
 
 import java.io.IOException;
+import java.util.regex.Pattern;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -52,6 +53,7 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			logger.info("Current shared data keys before storage: {}", testContext.getAllSharedDataKeys());
 
 			String AgenticWorkspaceName = Name + textGenerator();
+			testContext.workspaceName = AgenticWorkspaceName;
 			logger.info("Generated workspace name: {} for thread: {}", AgenticWorkspaceName,
 					Thread.currentThread().getId());
 
@@ -64,7 +66,7 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 				return false;
 			}
 
-			// Log shared data after storage
+//			 Log shared data after storage
 			logger.info("Shared data keys after storage: {}", testContext.getAllSharedDataKeys());
 			logger.info("Successfully stored AIAgenticWorkspaceName: {} in shared data", AgenticWorkspaceName);
 
@@ -121,8 +123,7 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 	public boolean userCreatesGenericTemplate() {
 		try {
 			String workspaceName = "Auto" + textGenerator();
-			testContext.setSharedData("workspaceName", workspaceName);
-
+			// testContext.setSharedData("workspaceName", workspaceName);
 			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceNameFieldEditIcon).click();
 			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceNameFieldInputField).click();
 			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceNameFieldInputField).fill("");
@@ -453,4 +454,29 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			return false;
 		}
 	}
+
+	public boolean navigateToAuditWorkspace() {
+		try {
+			page.waitForTimeout(2000);
+			page.locator("#layout_content_container_id").getByRole(AriaRole.BUTTON)
+					.filter(new Locator.FilterOptions().setHasText(Pattern.compile("^$"))).click();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+	
+	public boolean UnSavedConfirmationPopUpCloseButton() {
+		try {
+			page.waitForTimeout(500);
+		    page.getByTestId("closeIcon-testid").click();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+	
+	
 }

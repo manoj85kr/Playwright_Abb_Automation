@@ -116,11 +116,22 @@ public class genericWorkspaceCreationLogicSteps {
 		boolean result = genericWorkspacePageCreationLogicPage.navigateToAdmin();
 		Assert.assertTrue(result, "Tab is selected");
 	}
-	
+
 	@And("Navigate to Settings subtabs of {string}")
-	public void navigate_To_Settings_Sub_tab(String name)
-	{
+	public void navigate_To_Settings_Sub_tab(String name) {
 		boolean result = genericWorkspacePageCreationLogicPage.settingsSubTab(name);
 		Assert.assertTrue(result, "Settings Sub tab is Clicked");
+	}
+
+	@And("Navigate to Workspace Audit page")
+	public void navigate_To_Workspace_Audit_Page() {
+		boolean result = genericWorkspacePageCreationLogicPage.navigateToAuditWorkspace();
+		Assert.assertTrue(result, "Settings Sub tab is Clicked");
+	}
+
+	@And("UnSaved confirmation Popup close button")
+	public void UnSaved_Confirmation_PopUp_Close_Button() {
+		boolean result = genericWorkspacePageCreationLogicPage.UnSavedConfirmationPopUpCloseButton();
+		Assert.assertTrue(result, "UnSaved Confirmation Popup Close Button is Clicked");
 	}
 }
