@@ -30,7 +30,7 @@ public class Login {
 
 	// Dynamic project selector - will be constructed based on config
 	public static String getProjectSelector() {
-		String projectName = Configuration.getInstance().getProperty("Project");
+		String projectName = Configuration.getInstance().getProperty("projectname");
 		return "//div[text()='" + projectName + "']";
 	}
 

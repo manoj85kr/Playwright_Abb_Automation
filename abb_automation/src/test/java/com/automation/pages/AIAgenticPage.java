@@ -1265,6 +1265,50 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean enterTextInstructionFieldsText(String Field, String Number, String textToEntered) {
+		try {
+			Locator instructionField = page.locator("//*[contains(text(),'" + Field + "')]/parent::div/div[2]");
+			instructionField.click();
+			page.waitForTimeout(500);
+			Locator instructionFields = page.locator("#instructions-" + Number);
+			instructionFields.click();
+			page.waitForTimeout(500);
+			page.keyboard().press("End");
+			page.keyboard().press("Space");
+			page.waitForTimeout(500);
+			instructionFields.type(textToEntered);
+			page.waitForTimeout(500);
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+	
+//	public boolean enterTextInstructionFieldsText(String field, String number, String textToEnter) {
+//	    try {
+//	        // Locate and click the instruction field label
+//	        Locator instructionField = page.locator("//*[contains(text(),'" + field + "')]/parent::div/div[2]");
+//	        instructionField.click();
+//	        page.waitForTimeout(500);
+//	        // Locate the actual input field
+//	        Locator instructionInput = page.locator("#instructions-" + number);
+//	        instructionInput.click();
+//	        page.waitForTimeout(500);
+//	        // Get the current value
+//	        String existingValue = instructionInput.inputValue();
+//	        // Append new text with a space
+//	        String newValue = existingValue + " " + textToEnter;
+//	        // Fill ensures old text is replaced reliably
+//	        instructionInput.fill(newValue);
+//	        page.waitForTimeout(500);
+//	        return true;
+//	    } catch (Exception e) {
+//	        logger.error("Exception in entering the Text: " + e.getMessage(), e);
+//	        return false;
+//	    }
+//	}
+
 	public boolean errorTextMessageShouldBeDisplayed(String text) {
 		try {
 			page.getByText(text).isVisible();

@@ -7,6 +7,8 @@ import com.automation.config.Configuration;
 import com.automation.pages.GenericWorkspacePage;
 import com.automation.pages.LoginPage;
 import com.automation.pages.TestContext;
+import com.automation.pages.genericWorkspaceCreationLogicPage;
+import com.automation.pages.CommerceWorkspacePage;
 import com.automation.pages.CreateIntentPagePlaywright;
 import com.automation.utils.TabNavigationHelper;
 import com.automation.values.Console_Intent_Entities_Config_Values;
@@ -31,9 +33,11 @@ public class WorkspaceCommerceCreationSteps {
 	private static final Logger logger = LogManager.getLogger(WorkspaceCommerceCreationSteps.class);
 	private final LoginPage loginPage;
 	private final GenericWorkspacePage workspacePage;
+	private final CommerceWorkspacePage commerceWorkspacePage;
 	private final CreateIntentPagePlaywright intentPage;
 	private final TestContext testContext;
 	private final TabNavigationHelper tabNavigationHelper;
+	private final genericWorkspaceCreationLogicPage genericWorkspacePageCreationLogicPage;
 	private Scenario scenario;
 	private Page page;
 
@@ -47,8 +51,11 @@ public class WorkspaceCommerceCreationSteps {
 		this.testContext = testContext;
 		this.loginPage = new LoginPage(testContext.getPage());
 		this.workspacePage = new GenericWorkspacePage(testContext.getPage(), testContext);
+		this.commerceWorkspacePage = new CommerceWorkspacePage(testContext.getPage(), testContext);
 		this.intentPage = new CreateIntentPagePlaywright(testContext.getPage());
 		this.tabNavigationHelper = new TabNavigationHelper(testContext.getPage());
+		this.genericWorkspacePageCreationLogicPage = new genericWorkspaceCreationLogicPage(testContext.getPage(),
+				testContext);
 		this.page = testContext.getPage();
 	}
 
@@ -63,29 +70,41 @@ public class WorkspaceCommerceCreationSteps {
 		Assert.assertTrue(result, "Failed to click Create Workspace button");
 	}
 
+	@When("the user creates a commerce workspace name as {string}")
+	public void the_user_creates_a_workspace(String name) throws Exception {
+		boolean result = commerceWorkspacePage.userCreatesCommerceTemplate(name);
+		Assert.assertTrue(result, "Failed to create workspace");
+	}
+
 	@Then("the commerce workspace status should be {string}")
 	public void the_commerce_workspace_status_should_be(String expectedStatus) throws Exception {
-		logger.info("[the_commerce_workspace_status_should_be] Validating commerce workspace status: {}", expectedStatus);
-		
+		logger.info("[the_commerce_workspace_status_should_be] Validating commerce workspace status: {}",
+				expectedStatus);
+
 		// Enhanced validation with timeout and retry logic
 		boolean statusValid = false;
 		int maxAttempts = 3;
 		int attempt = 0;
-		
+
 		while (!statusValid && attempt < maxAttempts) {
 			attempt++;
-			logger.info("[the_commerce_workspace_status_should_be] Attempt {}/{} - checking workspace status", attempt, maxAttempts);
-			
+			logger.info("[the_commerce_workspace_status_should_be] Attempt {}/{} - checking workspace status", attempt,
+					maxAttempts);
+
 			try {
 				// Use the enhanced status validation method
 				boolean result = workspacePage.isWorkspaceStatusReadyForCommerce();
-				
+
 				if (result) {
-					logger.info("[the_commerce_workspace_status_should_be] Workspace status validation successful on attempt {}", attempt);
+					logger.info(
+							"[the_commerce_workspace_status_should_be] Workspace status validation successful on attempt {}",
+							attempt);
 					statusValid = true;
 				} else {
-					logger.warn("[the_commerce_workspace_status_should_be] Workspace status validation failed on attempt {}", attempt);
-					
+					logger.warn(
+							"[the_commerce_workspace_status_should_be] Workspace status validation failed on attempt {}",
+							attempt);
+
 					// Wait before retry
 					if (attempt < maxAttempts) {
 						logger.info("[the_commerce_workspace_status_should_be] Waiting 5 seconds before retry...");
@@ -93,18 +112,37 @@ public class WorkspaceCommerceCreationSteps {
 					}
 				}
 			} catch (Exception e) {
-				logger.error("[the_commerce_workspace_status_should_be] Exception during status validation attempt {}: {}", attempt, e.getMessage());
-				
+				logger.error(
+						"[the_commerce_workspace_status_should_be] Exception during status validation attempt {}: {}",
+						attempt, e.getMessage());
+
 				if (attempt < maxAttempts) {
 					logger.info("[the_commerce_workspace_status_should_be] Waiting 5 seconds before retry...");
 					page.waitForTimeout(5000);
 				}
 			}
 		}
+
+		// Final assertion with detailed error message
+		if (!statusValid) {
+			logger.error("[the_commerce_workspace_status_should_be] All {} attempts failed - workspace status did not become Ready", maxAttempts);
+			
+			// Additional debugging information
+			try {
+				if (workspacePage.isDisplayed(Generic_Workspace_Locators.workspace_Status)) {
+					String currentStatus = workspacePage.getText(page, Generic_Workspace_Locators.workspace_Status);
+					logger.error("[the_commerce_workspace_status_should_be] Final status from UI: {}", currentStatus);
+				} else {
+					logger.error("[the_commerce_workspace_status_should_be] Status element not visible in UI");
+				}
+			} catch (Exception e) {
+				logger.error("[the_commerce_workspace_status_should_be] Error getting final status: {}", e.getMessage());
+			}
+		}
+
+		Assert.assertTrue(statusValid, "Workspace status did not become Ready after " + maxAttempts + " attempts");
 	}
-	
-	
-	
+
 //	@Then("the commerce workspace status should be {string}")
 //	public void the_commerce_workspace_status_should_be(String expectedStatus) throws Exception {
 //		logger.info("[the_commerce_workspace_status_should_be] Validating commerce workspace status: {}", expectedStatus);
@@ -187,16 +225,19 @@ public class WorkspaceCommerceCreationSteps {
 			ExtentReportManager.logPass("Successfully navigated to Catalog tab");
 
 			// Upload the catalog file
-			boolean uploadResult = workspacePage.catalogFileUpload(Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
+			boolean uploadResult = workspacePage
+					.catalogFileUpload(Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
 			if (!uploadResult) {
 				ExtentReportManager.captureStepScreenshot("Catalog File Upload", "FAIL");
-				ExtentReportManager.logFail("Failed to upload catalog file: " + Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
+				ExtentReportManager.logFail(
+						"Failed to upload catalog file: " + Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
 				throw new RuntimeException("Failed to upload catalog file");
 			}
 
 			// Capture screenshot after successful upload
 			ExtentReportManager.captureStepScreenshot("Catalog File Upload", "PASS");
-			ExtentReportManager.logPass("Successfully uploaded catalog file: " + Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
+			ExtentReportManager.logPass(
+					"Successfully uploaded catalog file: " + Console_8_0_Config.Workspace_Commerce_Product_Catalogue);
 
 		} catch (Exception e) {
 			ExtentReportManager.captureStepScreenshot("Catalog File Upload", "FAIL");
@@ -244,36 +285,39 @@ public class WorkspaceCommerceCreationSteps {
 		}
 	}
 
-    @And("check the workspace is in {string} status")
-    public void check_the_workspace_is_in_status(String expectedStatus) throws Exception {
-        // Wait for upload message to disappear before checking status
-        com.automation.stepdefs.ImportExportSteps.waitForUploadMessageToDisappear(page);
-        
-        // Wait for workspace status to become expected status with timeout and retry
-        boolean statusReady = false;
-        int maxAttempts = 30; // 30 seconds with 1-second intervals
-        int attempt = 0;
-        
-        ExtentReportManager.logInfo("Waiting for workspace status to become '" + expectedStatus + "'...");
-        
-        while (!statusReady && attempt < maxAttempts) {
-            try {
-                Locator status = page.locator(com.automation.locators.Import_Export_Intent_Entities_Locators.workspaceReadyStatus);
-                statusReady = status.isVisible();
-                if (statusReady) {
-                    ExtentReportManager.logInfo("Workspace status is now '" + expectedStatus + "' after " + attempt + " seconds");
-                    break;
-                }
-            } catch (Exception e) {
-                ExtentReportManager.logInfo("Attempt " + (attempt + 1) + ": Status check failed, retrying...");
-            }
-            
-            attempt++;
-            if (attempt < maxAttempts) {
-                page.waitForTimeout(1000); // Wait 1 second before next attempt
-            }
-        }
-        
-        Assert.assertTrue(statusReady, "Workspace status did not become '" + expectedStatus + "' within " + maxAttempts + " seconds");
-    }
+	@And("check the workspace is in {string} status")
+	public void check_the_workspace_is_in_status(String expectedStatus) throws Exception {
+		// Wait for upload message to disappear before checking status
+		com.automation.stepdefs.ImportExportSteps.waitForUploadMessageToDisappear(page);
+
+		// Wait for workspace status to become expected status with timeout and retry
+		boolean statusReady = false;
+		int maxAttempts = 30; // 30 seconds with 1-second intervals
+		int attempt = 0;
+
+		ExtentReportManager.logInfo("Waiting for workspace status to become '" + expectedStatus + "'...");
+
+		while (!statusReady && attempt < maxAttempts) {
+			try {
+				Locator status = page
+						.locator(com.automation.locators.Import_Export_Intent_Entities_Locators.workspaceReadyStatus);
+				statusReady = status.isVisible();
+				if (statusReady) {
+					ExtentReportManager
+							.logInfo("Workspace status is now '" + expectedStatus + "' after " + attempt + " seconds");
+					break;
+				}
+			} catch (Exception e) {
+				ExtentReportManager.logInfo("Attempt " + (attempt + 1) + ": Status check failed, retrying...");
+			}
+
+			attempt++;
+			if (attempt < maxAttempts) {
+				page.waitForTimeout(1000); // Wait 1 second before next attempt
+			}
+		}
+
+		Assert.assertTrue(statusReady,
+				"Workspace status did not become '" + expectedStatus + "' within " + maxAttempts + " seconds");
+	}
 }

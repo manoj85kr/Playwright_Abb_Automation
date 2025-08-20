@@ -55,8 +55,6 @@ public class WorkspaceCreationSteps {
 		Assert.assertTrue(result, "Failed to create workspace");
 	}
 
-	
-
 	@Then("the workspace Intent status should be {string}")
 	public void the_workspace_intent_status_should_be(String expectedStatus) throws Exception {
 		boolean result = workspacePage.isWorkspaceIntentStatusReady();

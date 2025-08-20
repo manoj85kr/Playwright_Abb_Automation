@@ -1,0 +1,522 @@
+package com.automation.tests;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import java.io.IOException;
+import java.lang.reflect.Method;
+
+import org.testng.ITestContext;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+import com.automation.pages.ImportExportIntentEntitiesPage;
+import com.automation.utils.ScreenshotUtil;
+import com.automation.utils.TestLogger;
+
+public class ImportExportIntentEntitiesTest extends BaseTest {
+
+	public ImportExportIntentEntitiesPage importExportIntentEntities;
+
+	@BeforeMethod
+	@BeforeMethod
+	public void setUp(Method method) {
+		TestLogger.testStart(method.getName());
+		importExportIntentEntities = new ImportExportIntentEntitiesPage(driver);
+		softAssert = new SoftAssert();
+	}
+
+	@AfterMethod
+	@AfterMethod
+	public void tearDown(ITestResult result) {
+		if (result.getStatus() == ITestResult.FAILURE || softAssert != null) { // Check for soft assertion failures
+			ScreenshotUtil.captureScreenshotOnFailure(driver, result.getName());
+			TestLogger.error("Test failed: " + result.getName(), result.getThrowable());
+		}
+		TestLogger.testEnd(result.getName(), result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "FAILED");
+	}
+
+//	@Test(groups = { "Sanity", "Regression" }, priority = 1)
+//	public void Export_Import_of_Intents_Entity_143_to_147_149(ITestContext context)
+//			throws InterruptedException, IOException {
+//		test = extent.createTest(
+//				"Validation of import intent and entities >> Export_Import_of_Intents_Entity_143/144/145/146/147/149");
+//		verifyAssertion(importExportIntentEntities.To_verify_user_able_to_click_the_Sample_link_in_the_setting_tab(),
+//				"To verify user able to view the Sample link in the setting tab."
+//						+ "To verify usert able to click on the Sample link in the settings tab."
+//						+ "To verify user able to download the sample copy for the Intents and Entities through Settings Tab."
+//						+ "To verify all user able to view the Sample link in the settings tab."
+//						+ "To verify user able to view the downloaded .zip file"
+//						+ "To verify user able to download a sample file for the first time use if there are no intent and entities in the Workspace",
+//				"Export_Import_of_Intents_Entity_143/Export_Import_of_Intents_Entity_144/Export_Import_of_Intents_Entity_145/Export_Import_of_Intents_Entity_146/Export_Import_of_Intents_Entity_147/Export_Import_of_Intents_Entity_149",
+//				context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 2)
+//	public void Export_Import_of_Intents_Entity_148_150_152(ITestContext context)
+//			throws InterruptedException, IOException {
+//		test = extent
+//				.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_148/150/152");
+//		verifyAssertion(importExportIntentEntities.To_verify_user_able_to_upload_a_zip_file_in_the_Setting_Tabs(),
+//				"To verify user able to upload a .zip file in the Setting Tabs"
+//						+ "To verify workspace should be changed from Draft state to Ready state on successful first time of upload of .zip intent and entities"
+//						+ "To verify user able to Progress Bar for Upload .zip.",
+//				"Export_Import_of_Intents_Entity_148/Export_Import_of_Intents_Entity_150/Export_Import_of_Intents_Entity_152",
+//				context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 3)
+//	public void Export_Import_of_Intents_Entity_151(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_151");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_workspace_should_be_changed_from_Draft_state_to_Ready_state_on_successful_manual_creation_and_training_of_intent_and_entities(),
+//				"To verify workspace should be changed from Draft state to Ready state on successful manual creation and training of intent and entities",
+//				"Export_Import_of_Intents_Entity_151", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 4)
+//	public void Export_Import_of_Intents_Entity_153(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_153");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_can_upload_maximum_Intent_mentioned_as_20_intent_by_default_with_Intent_ID_Intent_Name_Intent_Description_Utterance_Sample(),
+//				"To verify user can upload maximum Intent mentioned as 20 intent by default with Intent ID, Intent Name, Intent Description, Utterance Sample (Manually Added)",
+//				"Export_Import_of_Intents_Entity_153", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 5)
+//	public void Export_Import_of_Intents_Entity_154(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_154");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_uploads_the_same_Intent_Name_and_Entity_Name_and_associated_data_Description_and_other_values_would_override_the_existing_data(),
+//				"To verify user uploads the same Intent Name and Entity Name and associated data ( Description and other values) would override the existing data",
+//				"Export_Import_of_Intents_Entity_154", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+	@Test(groups = { "Sanity", "Regression" }, priority = 6)
+	public void Export_Import_of_Intents_Entity_155(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_155");
+		verifyAssertion(importExportIntentEntities
+				.To_verify_uset_upload_the_same_Intent_Name_and_Entity_Name_are_uploaded_in_the_file_the_latest_data_would_be_considered(),
+				"To verify uset upload the same Intent Name and Entity Name are uploaded in the file, the latest data would be considered",
+				"Export/Import_of_Intents/Entity_155", context, test, softAssert);
+		softAssert.assertAll();
+	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 7)
+//	public void Export_Import_of_Intents_Entity_156_157(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_156/157");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_if_the_uploaded_Intents_are_more_than_maximum_configured_Intent_then_system_would_consider_the_top_maximum_valid_Intents_Entity(),
+//				"To verify if the uploaded Intents are more than maximum configured Intent then system would consider the top maximum valid Intents Entity"
+//						+ "To verify user able to view the error message as :The maximum upload limit of Intent is 20 per workspaces",
+//				"Export_Import_of_Intents_Entity_156/Export_Import_of_Intents_Entity_157", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 8)
+//	public void Export_Import_of_Intents_Entity_158(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_158");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_upload_Entity_with_following_values_as_Entity_ID_Entity_Name_Entity_Description_Sample_Value_Regex(),
+//				"To verify user able to upload Entity with following values as Entity ID, Entity Name, Entity Description, Sample Value, Regex",
+//				"Export_Import_of_Intents_Entity_158", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 9)
+//	public void Export_Import_of_Intents_Entity_160_161(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_160/161");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_if_user_uploaded_Intents_are_more_than_maximum_configured_Intent_then_system_would_consider_the_top_maximum_valid_Intents_Entity(),
+//				"To verify if user uploaded Intents are more than maximum configured Intent then system would consider the top maximum valid Intents/Entity"
+//						+ "To verify user able to view the error message as The maximum upload limit of Entities is 20 per workspaces",
+//				"Export_Import_of_Intents_Entity_160/Export_Import_of_Intents_Entity_161", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 10)
+//	public void Export_Import_of_Intents_Entity_162(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_162");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_user_able_to_view_the_Settings_Tab_with_Save_and_Train_button(),
+//				"To verify user able to view the Settings Tab with Save and Train button.",
+//				"Export_Import_of_Intents_Entity_162", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 11)
+//	public void Export_Import_of_Intents_Entity_163_164(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_163/164");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_upload_Empty_zip_loaded_it_should_show_error_message_as_Intent_and_Entity_config_file_is_missing_not_in_expected_format(),
+//				"To verify user able to upload Empty zip loaded it should show error message as Intent and Entity config file is missing not in expected format."
+//						+ "To verify user able to upload the Empty intent AND Empty Entities csv uploaded it should show error message as Intent and Entity config file is missing not in expected format.",
+//				"Export_Import_of_Intents_Entity_163/Export_Import_of_Intents_Entity_164", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 12)
+//	public void Export_Import_of_Intents_Entity_165(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_165");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_upload_the_file_with_Either_of_the_file_has_improper_header_mapping_it_should_show_error_message_as_Intent_and_Entity_config_file_is_missing_not_in_expected_format(),
+//				"To verify user able to upload the file with Either of the file has improper header mapping it should show error message as Intent and Entity config file is missing/ not in expected format.",
+//				"Export_Import_of_Intents_Entity_165", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 13)
+//	public void Export_Import_of_Intents_Entity_166(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_166");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_upload_All_valid_intents_in_intents_csv_but_all_entities_are_invalid_in_csv_file(),
+//				"To verify user able to upload All valid intents in intents.csv but all entities are invalid in csv file.",
+//				"Export_Import_of_Intents_Entity_166", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 14)
+//	public void Export_Import_of_Intents_Entity_167(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_167");
+//		verifyAssertion(
+//				importExportIntentEntities
+//						.To_verify_empty_entity_name_or_wrong_mapped_intents_in_entities_are_not_uploaded(),
+//				"To verify empty entity name or wrong mapped intents in entities are not uploaded",
+//				"Export_Import_of_Intents_Entity_167", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 15)
+//	public void Export_Import_of_Intents_Entity_168(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_168");
+//		verifyAssertion(
+//				importExportIntentEntities
+//						.Only_the_intents_will_be_uploaded_if_the_entities_are_invalid_and_worngly_mapped_intents(),
+//				"Only the intents will be uploaded if the entities are invalid and worngly mapped intents",
+//				"Export_Import_of_Intents_Entity_168", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 16)
+//	public void Export_Import_of_Intents_Entity_170(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_170");
+//		verifyAssertion(importExportIntentEntities
+//				.Entities_Creation_Updation_is_allowed_along_with_Blank_Intent_file_provided_the_Intent_exists_in_the_Intent_section(),
+//				"Entities Creation/Updation is allowed along with Blank Intent file provided the Intent exists in the Intent section",
+//				"Export_Import_of_Intents_Entity_170", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 17)
+//	public void Export_Import_of_Intents_Entity_171(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_171");
+//		verifyAssertion(importExportIntentEntities
+//				.System_should_not_allow_creation_of_Entities_if_there_is_no_corresponding_Intent_in_the_same_file_or_existing_in_the_Intent_section(),
+//				"System should not allow creation of Entities if there is no corresponding Intent in the same file or existing in the Intent section",
+//				"Export_Import_of_Intents_Entity_171", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 18)
+//	public void Export_Import_of_Intents_Entity_174(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_174");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_uploaded_file_with_Intent_DO_NOT_EXISTS_application_should_considered_the_uploaded_zip_file_as_invalid(),
+//				"To verify user uploaded file with Intent DO NOT EXISTS application should considered the uploaded .zip file as invalid.",
+//				"Export_Import_of_Intents_Entity_174", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 19)
+//	public void Export_Import_of_Intents_Entity_175(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_175");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_uploaded_file_with_Intent_DO_NOT_EXISTS_application_first_set_of_Intents_are_invalid_and_hence_Entities_cant_be_created(),
+//				"To verify user uploaded file with Intent DO NOT EXISTS application first set of Intents are invalid and hence Entities cant be created.",
+//				"Export_Import_of_Intents_Entity_175", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 20)
+//	public void Export_Import_of_Intents_Entity_176(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_176");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_view_the_error_message_as_Intents_should_exist_or_created_before_respective_entities_are_created(),
+//				"To verify user able to view the error message as Intents should exist or created before respective entities are created",
+//				"Export_Import_of_Intents_Entity_176", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 21)
+//	public void Export_Import_of_Intents_Entity_177(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_177");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_uploaded_file_with_Intent_EXISTS_application_should_considered_the_uploaded_zip_file_as_valid(),
+//				"To verify user uploaded file with Intent EXISTS application should considered the uploaded .zip file as valid.",
+//				"Export_Import_of_Intents_Entity_177", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 22)
+//	public void Export_Import_of_Intents_Entity_178(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_178");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_uploaded_file_with_Intent_EXISTS_application_would_accept_the_uploaded_zip_file_as_valid_Intents_are_existing_in_the_Intent_section(),
+//				"To verify user uploaded file with Intent EXISTS application would accept the uploaded .zip file as valid Intents are existing in the Intent section.",
+//				"Export_Import_of_Intents_Entity_178", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 23)
+//	public void Export_Import_of_Intents_Entity_179(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_179");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_view_the_success_message_as_Successfully_saved_and_trained_in_previous_instances(),
+//				"To verify user able to view the success message as Successfully saved and trained in previous instances",
+//				"Export_Import_of_Intents_Entity_179", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 24)
+//	public void Export_Import_of_Intents_Entity_180_181(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_180/181");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_Upload_file_with_more_than_allowed_Intents_and_Entities_system_should_not_allow_upload_of_the_zip_file(),
+//				"To verify user able to Upload file with more than allowed Intents and Entities, system should not allow upload of the .zip file"
+//						+ "To verify user should displayed an error message as Maximum limit for Intent/Entity Upload is exceeded. Please ensure you're providing upto #Intent and #Entity per workspace.",
+//				"Export_Import_of_Intents_Entity_180/Export_Import_of_Intents_Entity_181", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 25)
+//	public void Export_Import_of_Intents_Entity_182(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_182");
+//		verifyAssertion(
+//				importExportIntentEntities
+//						.To_verify_system_would_allow_partial_upload_of_the_zip_file_for_Valid_Intents_and_Entity(),
+//				"To verify system would allow partial upload of the .zip file for Valid Intents and Entity",
+//				"Export_Import_of_Intents_Entity_182", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+	@Test(groups = { "Sanity", "Regression" }, priority = 26)
+	public void Export_Import_of_Intents_Entity_183(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_183");
+		verifyAssertion(importExportIntentEntities
+				.To_verify_if_user_tries_to_upload_intent_file_with_FAQ_and_Product_SearchQA_Intent_it_should_not_create_a_Generic_or_Commerce_Workspace(),
+				"To verify if user tries to upload intent file with FAQ and Product Search,Q&A Intent, it should not create a Generic or Commerce Workspace",
+				"Export_Import_of_Intents_Entity_183", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 27)
+	public void Export_Import_of_Intents_Entity_184(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_184");
+		verifyAssertion(importExportIntentEntities
+				.To_verify_user_able_to_view_the_error_message_as_FAQ__Product_Search_QA_are_system_generated_Intents_and_cannot_be_createdupdated(),
+				"To verify user able to view the error message as FAQ / Product Search, Q&A are system generated Intents and cannot be created/updated.",
+				"Export_Import_of_Intents_Entity_184", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 28)
+	public void Export_Import_of_Intents_Entity_185(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_185");
+		verifyAssertion(importExportIntentEntities
+				.To_verify_if_user_tries_to_upload_the_entities_as_Price_Range_Tags_Product_Category_it_should_not_be_created_a_either_Generic_or_Commerce_Workspace(),
+				"To verify if user tries to upload the entities as Price_Range, Tags, Product_Category it should not be created a either Generic or Commerce Workspace",
+				"Export_Import_of_Intents_Entity_185", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 29)
+	public void Export_Import_of_Intents_Entity_186(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_186");
+		verifyAssertion(importExportIntentEntities
+				.To_verify_user_able_to_view_the_error_message_as_Price_Range_Tags_Product_Category_are_system_generated_Entities_and_cannot_be_createdupdated(),
+				"To verify user able to view the error message as Price_Range, Tags, Product_Category are system generated Entities and cannot be created/updated.",
+				"Export_Import_of_Intents_Entity_186", context, test, softAssert);
+		softAssert.assertAll();
+	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 30)
+//	public void Export_Import_of_Intents_Entity_189(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_189");
+//		verifyAssertion(
+//				importExportIntentEntities
+//						.To_verify_user_able_to_view_the_Count_of_uploaded_intents_and_entities_in_UI(),
+//				"To verify user able to view the Count of uploaded intents and entities in UI.",
+//				"Export_Import_of_Intents_Entity_189", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 31)
+//	public void Export_Import_of_Intents_Entity_190(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_190");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_user_able_to_view_the_count_as_eg_Intents_Uploaded_Successfully(),
+//				"To verify user able to view the count as eg.Intents Uploaded Successfully:10",
+//				"Export_Import_of_Intents_Entity_190", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 32)
+//	public void Export_Import_of_Intents_Entity_191(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_191");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_view_the_count_as_eg_Intent_Upload_Failed_2_To_be_shown_if_more_than_0(),
+//				"To verify user able to view the count as eg..Intent Upload Failed:2(To be shown if more than 0)",
+//				"Export_Import_of_Intents_Entity_191", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 33)
+//	public void Export_Import_of_Intents_Entity_192(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_192");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_user_able_to_view_the_count_as_eg_Entities_Uploaded_Successfully(),
+//				"To verify user able to view the count as eg.Entities Uploaded Successfully: 10",
+//				"Export_Import_of_Intents_Entity_192", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 34)
+//	public void Export_Import_of_Intents_Entity_193_194(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_193/194");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_view_the_count_as_eg_Entities_Upload_Failed_2_To_be_shown_if_more_than_0(),
+//				"To verify user able to view the count as eg.Entities Upload Failed: 2 ( To be shown if more than 0)"
+//						+ "To verify user click on Continue will land on the Settings Screen",
+//				"Export_Import_of_Intents_Entity_193/Export_Import_of_Intents_Entity_194", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 35)
+//	public void Export_Import_of_Intents_Entity_195(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_195");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_if_user_upload_valid_Intent_and_Empty_Entities_file_it_allows_to_upload_the_Intent_(),
+//				"To verify if user upload valid Intent and Empty Entities file, it allows to upload the Intent",
+//				"Export_Import_of_Intents_Entity_195", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 36)
+//	public void Export_Import_of_Intents_Entity_196(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_196");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_if_user_upload_valid_Entities_and_Empty_intent_file_it_should_display_the_error_message_and_upload_is_not_allowed(),
+//				"To verify if user upload valid Entities and Empty intent file, it should display the error message and upload is not allowed",
+//				"Export_Import_of_Intents_Entity_196", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 37)
+//	public void Export_Import_of_Intents_Entity_197_198(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_197/198");
+//		verifyAssertion(importExportIntentEntities.To_verify_Unique_Intent_and_Entity_name_would_be_considered(),
+//				"To verify Unique Intent and Entity name would be considered."
+//						+ "To verify if duplicate Intent name / Entity will be discarded",
+//				"Export_Import_of_Intents_Entity_197/Export_Import_of_Intents_Entity_198", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 38)
+//	public void Export_Import_of_Intents_Entity_199(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_199");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_user_able_Upload_the_intents_as_it_should_shows_the_progress_bar(),
+//				"To verify user able Upload the intents as it should shows the progress bar.",
+//				"Export_Import_of_Intents_Entity_199", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 39)
+//	public void Export_Import_of_Intents_Entity_200(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_200");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_uploaded_file_will_be_discard_when_user_navigates_to_other_tab(),
+//				"To verify uploaded file will be discard when user navigates to other tab",
+//				"Export_Import_of_Intents_Entity_200", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 40)
+//	public void Export_Import_of_Intents_Entity_201(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_201");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_import_should_not_happen_when_user_navigates_to_other_tab(),
+//				"To verify import should not happen when user navigates to other tab",
+//				"Export_Import_of_Intents_Entity_201", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 41)
+//	public void Export_Import_of_Intents_Entity_202(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_202");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_navigates_to_other_module_while_importing_the_intent_entities_import_should_not_happen_and_discarded(),
+//				"To verify user navigates to other module while importing the intent / entities, import should not happen and discarded",
+//				"Export_Import_of_Intents_Entity_202", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 42)
+//	public void Export_Import_of_Intents_Entity_203(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_203");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_workspace_should_be_in_draft_if_user_navigates_to_other_module_while_import_in_progress(),
+//				"To verify workspace should be in draft, if user navigates to other module while import in progress",
+//				"Export_Import_of_Intents_Entity_203", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 43)
+//	public void Export_Import_of_Intents_Entity_205(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_205");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_by_Default_Settings_would_be_in_the_read_only_mode_and_Click_on_Edit_Settings_to_upload_the_ImportExport_Entity_file(),
+//				"To verify by Default, Settings would be in the read-only mode and Click on Edit Settings to upload the Import/Export Entity file",
+//				"Export_Import_of_Intents_Entity_205", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 44)
+//	public void Export_Import_of_Intents_Entity_206(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_206");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_status_of_the_Workspace_and_Training_would_be_inprogress_and_once_training_is_done_it_should_change_the_status_a_Ready(),
+//				"To verify status of the Workspace and Training would be inprogress and once training is done it should change the status as Ready",
+//				"Export_Import_of_Intents_Entity_206", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 45)
+//	public void Export_Import_of_Intents_Entity_207_208(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_207/208");
+//		verifyAssertion(importExportIntentEntities
+//				.To_verify_user_able_to_view_the_Export_Icon_only_if_the_Intent_and_Entities_are_available_in_the_Workspace(),
+//				"To verify user able to view the Export Icon only if the Intent and Entities are available in the Workspace"
+//						+ "To verify user able to view the success message on click on the Export link",
+//				"Export_Import_of_Intents_Entity_207/Export_Import_of_Intents_Entity_208", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity", "Regression" }, priority = 46)
+//	public void Export_Import_of_Intents_Entity_210_211(ITestContext context) throws InterruptedException, IOException {
+//		test = extent.createTest("Validation of import intent and entities >> Export_Import_of_Intents_Entity_210/211");
+//		verifyAssertion(
+//				importExportIntentEntities.To_verify_user_able_to_upload_more_than_20_utterances_for_the_Intent(),
+//				"To verify user able to upload more than 20 utterances for the Intent"
+//						+ "To verify system should reject the Intent which has more than 20 intent",
+//				"Export_Import_of_Intents_Entity_210/Export_Import_of_Intents_Entity_211", context, test, softAssert);
+//		softAssert.assertAll();
+//	}
+}

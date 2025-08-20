@@ -1,0 +1,255 @@
+package com.automation.tests;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
+import org.testng.ITestContext;
+import org.testng.ITestResult;
+import org.testng.asserts.SoftAssert;
+import java.io.IOException;
+import java.lang.reflect.Method;
+import com.automation.locators.Create_Entities_Locators;
+import com.automation.pages.CommerceWorkspacePage;
+import com.automation.pages.CreateEntitiesPage;
+import com.automation.pages.CreateIntentPage;
+import com.automation.pages.GenericWorkspacePage;
+import com.automation.pages.TeachScreenPage;
+import com.automation.pages.UntrainingIntentPage;
+import com.automation.pages.UntrainingTeachPage;
+import com.automation.pages.ValidateWorkspacePage;
+import com.automation.pages.WorkspaceAuditConsumptionAIExportPage;
+import com.automation.utils.TestLogger;
+import com.automation.values.Console_Intent_Entities_Config_Values;
+import com.opencsv.exceptions.CsvException;
+import com.automation.utils.GlobalValues;
+import com.automation.utils.ScreenshotUtil;
+
+public class Sanity_Test extends BaseTest {
+
+	@SuppressWarnings("unused")
+	public GenericWorkspacePage genericWorkspace;
+	@SuppressWarnings("unused")
+	public CommerceWorkspacePage commerceWorkspace;
+	@SuppressWarnings("unused")
+	public CreateIntentPage createintent;
+	public CreateEntitiesPage createentities;
+	public TeachScreenPage teachscreen;
+	public UntrainingIntentPage untrainIntents;
+	public UntrainingTeachPage unTrainTeachPage;
+	public ValidateWorkspacePage validateWorkspace;
+	public WorkspaceAuditConsumptionAIExportPage workspaceAuditConsumpAIPage;
+
+	@BeforeMethod
+	@BeforeMethod
+	public void setUp(Method method) {
+		TestLogger.testStart(method.getName());
+		genericWorkspace = new GenericWorkspacePage(driver);
+		commerceWorkspace = new CommerceWorkspacePage(driver);
+		createintent = new CreateIntentPage(driver);
+		createentities = new CreateEntitiesPage(driver);
+		teachscreen = new TeachScreenPage(driver);
+		untrainIntents = new UntrainingIntentPage(driver);
+		unTrainTeachPage = new UntrainingTeachPage(driver);
+		validateWorkspace = new ValidateWorkspacePage(driver);
+		workspaceAuditConsumpAIPage = new WorkspaceAuditConsumptionAIExportPage(driver);
+		softAssert = new SoftAssert();
+	}
+
+	@AfterMethod
+	@AfterMethod
+	public void tearDown(ITestResult result) {
+		if (result.getStatus() == ITestResult.FAILURE || softAssert != null) { // Check for soft assertion failures
+			ScreenshotUtil.captureScreenshotOnFailure(driver, result.getName());
+			TestLogger.error("Test failed: " + result.getName(), result.getThrowable());
+		}
+		TestLogger.testEnd(result.getName(), result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "FAILED");
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 1, description = "Create Workspace Generic Domain")
+	public void GenericWorkspaceNameFieldValidations(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a generic workspace !!!!!");
+		verifyAssertion(genericWorkspace
+				.To_verify_post_creation_of_the_first_category_user_would_be_able_to_add_the_content_and_create_a_new_category_from_the_dropdown(),
+				"To verify post creation of the first category, user would be able to add the content and create a new category from the dropdown",
+				"TC_MW_01", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 2, description = "Create Intent in Generic Workspace")
+	public void CreateIntentInGenericWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a intent in the generic workspace !!!!!");
+		verifyAssertion(createintent.VerifyUserAbleToCreateIntentWithManualUtterances(),
+				"To verify user able to create intent with manual utterances added", "TC_MW_02", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 3, description = "Create Entities in Generic Workspace")
+	public void CreateEntitiesInGenericWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a entities in the generic workspace !!!!!");
+		verifyAssertion(createentities.verifyUserCanCreateEntitiesWithAllValues(),
+				"To verify user able to create Entities with All values", "TC_MW_03", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 4, description = "Edit Intent in Generic Workspace")
+	public void EditIntentInGenericWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to Edit a intent in the generic workspace !!!!!");
+		verifyAssertion(
+				createintent.VerifyUserAbleToEditIntentWithManualUtterances(GlobalValues.getGeneric_Workspace_Name()),
+				"To verify user able to Edit intent with manual utterances added", "TC_MW_04", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 5, description = "Edit Entities in Generic Workspace")
+	public void EditEntitiesInGenericWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to Edit a entities in the generic workspace !!!!!");
+		verifyAssertion(
+				createentities.verifyUserCanEditEntitiesWithAllValues(GlobalValues.getGeneric_Workspace_Name(),
+						Console_Intent_Entities_Config_Values.ValidOrderFoodIntentName,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodEntitiesName1,
+						Create_Entities_Locators.workspaceEntitiesDescription,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodEntitiesDescription1,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodIntentName),
+				"To verify user able to edit Entities with All values", "TC_MW_05", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 6, description = "Create Workspace Commerce Domain")
+	public void CommerceWorkspaceNameFieldValidations(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a commerce workspace !!!!!");
+		verifyAssertion(commerceWorkspace
+				.To_verify_Product_search_and_QA_intent_will_be_created_by_default_when_user_upload_the_file_and_completes_the_training_in_the_content_section(),
+				"To verify Product search and Q&A intent will be created by default, when user upload the file and completes the training in the content section",
+				"TC_MW_06", context, test, softAssert);
+
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 7, description = "Create Intent in Commerce Workspace")
+	public void CreateIntentInCommerceWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a intent in the generic workspace !!!!!");
+		verifyAssertion(createintent.VerifyUserAbleToCreateIntentWithManualUtterancesInCommerce(),
+				"To verify user able to create intent with manual utterances added", "TC_MW_07", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 8, description = "Create Entities in Commerce Workspace")
+	public void CreateEntitiesInCommerceWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to create a entities in the generic workspace !!!!!");
+		verifyAssertion(createentities.verifyUserCanCreateEntitiesWithAllValuesInCommerce(),
+				"To verify user able to create Entities with All values", "TC_MW_08", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 9, description = "Edit Intent in Commerce Workspace")
+	public void EditIntentInCommerceWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to Edit a intent in the commerce workspace !!!!!");
+		verifyAssertion(
+				createintent.VerifyUserAbleToEditIntentWithManualUtterances(GlobalValues.getCommerce_Workspace_Name()),
+				"\"To verify user able to Edit a intent in the commerce workspace", "TC_MW_09", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 10, description = "Edit Entities in Commerce Workspace")
+	public void EditEntitiesInCommerceWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify user able to Edit a entities in the Commerce workspace !!!!!");
+		verifyAssertion(
+				createentities.verifyUserCanEditEntitiesWithAllValues(GlobalValues.getGeneric_Workspace_Name(),
+						Console_Intent_Entities_Config_Values.ValidOrderFoodIntentName,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodEntitiesName1,
+						Create_Entities_Locators.workspaceEntitiesDescription,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodEntitiesDescription1,
+						Console_Intent_Entities_Config_Values.ValidOrderFoodIntentName),
+				"To verify user able to Edit a entities in the Commerce workspace", "TC_MW_10", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 11, description = "Verify user able to upload teach Screen in generic workspace")
+	public void VerifyUserAbleToUploadInTeachScreenInGenericWorkspace(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("Verify user able to upload teach Screen in generic workspace !!!!!");
+		verifyAssertion(teachscreen.verifyUserCanAddNonFAQUtterancesWithLimit200(),
+				"Verify user able to upload teach Screen in generic workspace", "TC_MW_11", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 12, description = "Verify user able to enter teach Screen in generic workspace")
+	public void VerifyUserAbleToEnterInTeachScreenInGenericWorkspace(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("Verify user able to enter teach Screen in generic workspace !!!!!");
+		verifyAssertion(teachscreen.To_verify_user_able_to_add_utterances(),
+				"Verify user able to enter teach Screen in generic workspace", "TC_MW_12", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 13, description = "Verify user able to upload teach Screen in Commerce workspace")
+	public void VerifyUserAbleToUploadInTeachScreenInCommerceWorkspace(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("Verify user able to enter teach Screen in generic workspace !!!!!");
+		verifyAssertion(teachscreen.verifyUserCanAddNonFAQUtterancesWithLimit200ForCommerce(),
+				"Verify user able to enter teach Screen in commerce workspace", "TC_MW_13", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 14, description = "Verify user able to enter teach Screen in commerce workspace")
+	public void VerifyUserAbleToEnterInTeachScreenInCommerceWorkspace(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("Verify user able to enter teach Screen in commerce workspace !!!!!");
+		verifyAssertion(teachscreen.To_verify_user_able_to_add_utterances_Commerce(),
+				"Verify user able to enter teach Screen in generic workspace", "TC_MW_14", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 15, description = "Untraining Intents")
+	public void Untrain_Intent_Validations(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Untraining Intents");
+		verifyAssertion(untrainIntents.createIntentButtonvalidations(), "To verify Untrain Intents", "Intent_Untrain",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 16, description = "UnTrain Teach Screen")
+	public void Teach_Screen_Untrain(ITestContext context) throws InterruptedException, IOException, CsvException {
+		test = extent.createTest("Untraining Teach Screen Test Case");
+		verifyAssertion(unTrainTeachPage.validationOnDeleteIconNextToTeachUtterances(),
+				"To verify UnTrain Teach Screen", "Teach_Screen_Untrain", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 17, description = "Validate Workspace")
+	public void validateListingPageWarnings(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("Create Workspace Validation - Listing Page Warnings");
+		verifyAssertion(validateWorkspace.validationsBasedOnTheWarningRecommendationsInTheListingPage(),
+				"To verify Validate Workspace", "Validate_Workspace", context, test, softAssert);
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 18, description = "To verify Traning Audit")
+	public void To_verify_user_able_to_view_training_audit_would_consists_of_1_Workspace_Creation_Deletion_2_Intent_Entity_Creation_Deletion_3_Content_Update_Deletion_4_Settings_Update(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("To verify Traning Audit");
+		verifyAssertion(workspaceAuditConsumpAIPage
+				.To_verify_user_able_to_view_training_audit_would_consists_of_1_Workspace_Creation_Deletion_2_Intent_Entity_Creation_Deletion_3_Content_Update_Deletion_4_Settings_Update(),
+				"To verify Traning Audit", "Workspace Training Audit", context, test, softAssert);
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 19, description = "To verify UnTrain Links Button")
+	public void To_verify_user_able_to_view_UnTrain_Links_Button(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("To verify UnTrain Links Button");
+		verifyAssertion(genericWorkspace.To_verify_UnTrain_Links_Button_On_Generic_Workspace_Creation(),
+				"To verify UnTrain Links Button", "UnTrainLinks", context, test, softAssert);
+	}
+
+}

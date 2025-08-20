@@ -1,4 +1,4 @@
-@sanity
+	@sanity
 Feature: Verify user able to create a commerce workspace with content,Intent,Entities,Teach data upload and Manual utterances and should be ready status
   As a user
   I want to create a comprehensive workspace with all necessary components

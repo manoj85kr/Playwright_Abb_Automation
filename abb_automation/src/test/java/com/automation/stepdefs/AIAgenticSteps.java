@@ -364,13 +364,13 @@ public class AIAgenticSteps {
 		boolean result = agenticPage.duplicateSkillNameErrorMessageIsDisplayed();
 		Assert.assertTrue(result, "base tempalte is clicked");
 	}
-	
+
 	@And("closing the error toast message")
 	public void closingTheErrorToastMessage() {
 		boolean result = agenticPage.errorToastCloseButton();
 		Assert.assertTrue(result, "Error toast is close button");
 	}
-	
+
 	@And("closing the error Prompt")
 	public void closingTheErrorPrompt() {
 		boolean result = agenticPage.promptCloseButton();
@@ -417,6 +417,12 @@ public class AIAgenticSteps {
 	public void enterTextInTheInstructionFields(String Number, String generatedTextNumber) {
 		boolean result = agenticPage.enterTextInTheInstructionFields(Number, generatedTextNumber);
 		Assert.assertTrue(result, "Text Entered In The Instruction Field");
+	}
+
+	@And("text entered in the {string} Text Instruction field of {string} with character as {string}")
+	public void enterTextInToolTextInstructionFields(String Fields, String Number, String generatedTextNumber) {
+		boolean result = agenticPage.enterTextInstructionFieldsText(Fields, Number, generatedTextNumber);
+		Assert.assertTrue(result, "Text Entered In The Instruction Fields");
 	}
 
 	@And("error text message should be displayed as {string}")
@@ -543,6 +549,12 @@ public class AIAgenticSteps {
 	@And("I observe the {string} text is displayed in the Prompt")
 	public void observe_The_Text_Is_Displayed_In_The_Prompt(String text) {
 		boolean result = genericWorkspacePageCreationLogicPage.observeTheTextIsVisible(text);
+		Assert.assertTrue(result, "Text is displayed!!!!");
+	}
+
+	@And("Tool name and description with system tool is displayed as {string}")
+	public void tool_Name_And_Description_With_System_Tool_Is_Displayed(String text) {
+		boolean result = genericWorkspacePageCreationLogicPage.verifyTextIsVisible(text);
 		Assert.assertTrue(result, "Text is displayed!!!!");
 	}
 

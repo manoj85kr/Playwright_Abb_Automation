@@ -216,7 +216,7 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			if (createNewTagBtn.count() > 0 && createNewTagBtn.isVisible()) {
 				createNewTagBtn.click();
 			}
-
+			page.waitForTimeout(500);
 			// Click input field if visible
 			Locator inputField = page
 					.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceContentContentTagInputField);
@@ -229,12 +229,16 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			// Click create button
 			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceContentCreateContentTagButton).click();
 
+			page.waitForTimeout(500);
+
 			// Check for success toast and close it
 			Locator toastMsg = page.getByTestId(
 					generic_Workspace_Creation_Logic_Locators.workspaceContentCreateContentTagSuccessToastMessage);
 			if (toastMsg.count() > 0 && toastMsg.isVisible()) {
 				page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
 			}
+
+			page.waitForTimeout(500);
 
 			// Select the tag again (if needed)
 			page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Select Tag " + tagName)).click();
@@ -421,6 +425,11 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 		return isInputVisible;
 	}
 
+	public boolean verifyTextIsVisible(String text) {
+		Locator inputSchema = page.getByText(text, new Page.GetByTextOptions().setExact(true));
+		return inputSchema.count() > 0 && inputSchema.first().isVisible();
+	}
+
 	public boolean confirmationPopupIsDisplayed() {
 		try {
 			page.waitForTimeout(1000);
@@ -466,17 +475,16 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			return false;
 		}
 	}
-	
+
 	public boolean UnSavedConfirmationPopUpCloseButton() {
 		try {
 			page.waitForTimeout(500);
-		    page.getByTestId("closeIcon-testid").click();
+			page.getByTestId("closeIcon-testid").click();
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
 			return false;
 		}
 	}
-	
-	
+
 }

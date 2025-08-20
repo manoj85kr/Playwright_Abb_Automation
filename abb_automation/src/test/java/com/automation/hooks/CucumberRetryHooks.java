@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class CucumberRetryHooks {
     private static final Logger logger = LoggerFactory.getLogger(CucumberRetryHooks.class);
-    private static final int maxRetryCount = 2;
+    private static final int maxRetryCount = 0;
     
     // Thread-safe retry counters for each scenario
     private static final ConcurrentHashMap<String, AtomicInteger> scenarioRetryCounters = new ConcurrentHashMap<>();

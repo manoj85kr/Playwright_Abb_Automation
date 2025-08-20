@@ -2,6 +2,7 @@ package com.automation.stepdefs;
 
 import com.automation.config.PlaywrightFactory;
 import com.automation.pages.CommerceWorkspacePage;
+import com.automation.pages.TestContext;
 import com.automation.utils.CommonUiFunctions;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -14,10 +15,12 @@ public class WorkspaceSteps {
     private final PlaywrightFactory playwrightFactory;
     private final CommerceWorkspacePage workspacePage;
     private final CommonUiFunctions commonUiFunctions;
+    private final TestContext testContext;
     
-    public WorkspaceSteps(PlaywrightFactory playwrightFactory) {
+    public WorkspaceSteps(PlaywrightFactory playwrightFactory, TestContext testContext) {
         this.playwrightFactory = playwrightFactory;
-        this.workspacePage = new CommerceWorkspacePage(playwrightFactory.initializePage("chromium", false));
+        this.testContext = testContext;
+        this.workspacePage = new CommerceWorkspacePage(playwrightFactory.initializePage("chromium", false), testContext);
         this.commonUiFunctions = new CommonUiFunctions(playwrightFactory.initializePage("chromium", false));
     }
     

@@ -25,6 +25,7 @@ import com.automation.config.Configuration;
 import com.automation.locators.Commerce_Workspace_Locators;
 import com.automation.locators.Generic_Workspace_Locators;
 import com.automation.locators.Teach_Screen_Locators;
+import com.automation.locators.generic_Workspace_Creation_Logic_Locators;
 import com.automation.utils.Console_8_0_Config;
 import com.automation.utils.GlobalValues;
 import com.automation.utils.PropertyManager;
@@ -1098,9 +1099,6 @@ public class GenericWorkspacePage extends BasePage {
 	public boolean clicksOnTheCommerceCreateWorkspaceButton() {
 		try {
 			logger.info("Starting Create Workspace button click process...");
-
-			// Check if we're already on the AI Admin page by looking for the Create
-			// Workspace button
 			if (isDisplayed(Generic_Workspace_Locators.createWorkspaceButton)) {
 				logger.info("Create Workspace button is already visible, skipping AI Admin navigation");
 			} else {
@@ -1110,22 +1108,17 @@ public class GenericWorkspacePage extends BasePage {
 					return false;
 				}
 			}
-
 			logger.info("Clicking on Create Workspace button...");
 			if (!clickIfVisible(Generic_Workspace_Locators.createWorkspaceButton)) {
 				logger.error("Failed to click on createWorkspaceButton.");
 				return false;
 			}
-
 			logger.info("Selecting generic template...");
 			if (!clickIfVisible(Generic_Workspace_Locators.commerceTemplate)) {
 				logger.error("Failed to click on commerceTemplate.");
 				return false;
 			}
-
-			// Use the improved toast handling logic
 			handleToastMessages();
-
 			logger.info("Create Workspace button click process completed successfully");
 			return true;
 		} catch (Exception e) {
@@ -1134,12 +1127,24 @@ public class GenericWorkspacePage extends BasePage {
 		}
 	}
 
+//	public boolean clicksOnTheCommerceCreateWorkspaceButton() {
+//		try {
+//			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceCreateButton).click();
+//			page.getByTestId("Commerce-click-btn").click();
+//			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceNameCreationSucessMessage).isDisabled();
+//			page.getByTestId(generic_Workspace_Creation_Logic_Locators.workspaceNameCreationSucessDescriptionMessage)
+//					.isDisabled();
+//			page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close")).click();
+//			return true;
+//		} catch (Exception e) {
+//			logger.error("Exception in clicksOnTheCreateWorkspaceButton: " + e.getMessage(), e);
+//			return false;
+//		}
+//	}
+
 	public boolean clicksOnTheCreateWorkspaceButton() {
 		try {
 			logger.info("Starting Create Workspace button click process...");
-
-			// Step 2: Check if we're already on the AI Admin page by looking for the Create
-			// Workspace button
 			if (isDisplayed(Generic_Workspace_Locators.createWorkspaceButton)) {
 				logger.info("Create Workspace button is already visible, skipping AI Admin navigation");
 			} else {
@@ -1148,38 +1153,27 @@ public class GenericWorkspacePage extends BasePage {
 					logger.error("Failed to click on unified_Project_AI_Admin after retries.");
 					return false;
 				}
-
-				// Wait for page to load after navigation
 				waitForPageLoadEnhanced();
 			}
-
-			// Step 3: Click on Create Workspace button with enhanced retry logic
 			logger.info("Clicking on Create Workspace button...");
 			if (!clickIfVisibleWithRetry(Generic_Workspace_Locators.createWorkspaceButton, 3)) {
 				logger.error("Failed to click on createWorkspaceButton after retries.");
 				return false;
 			}
-
-			// Step 4: Wait for template selection modal to appear
 			logger.info("Waiting for template selection modal...");
 			if (!waitForElementVisible(Generic_Workspace_Locators.genericTemplate, 10000)) {
 				logger.error("Template selection modal did not appear within timeout.");
 				return false;
 			}
-
-			// Step 5: Select generic template with enhanced retry logic
 			logger.info("Selecting generic template...");
 			if (!clickIfVisibleWithRetry(Generic_Workspace_Locators.genericTemplate, 3)) {
 				logger.error("Failed to click on genericTemplate after retries.");
 				return false;
 			}
-
-			// Step 6: Verify success toast message and handle it
 			logger.info("Verifying success toast message...");
 			if (!verifyAndCloseSuccessToast()) {
 				logger.warn("Success toast verification failed, but continuing...");
 			}
-
 			logger.info("Create Workspace button click process completed successfully");
 			return true;
 		} catch (Exception e) {
@@ -1635,22 +1629,18 @@ public class GenericWorkspacePage extends BasePage {
 	}
 
 	public boolean userCreatesWorkspace(String name) throws InterruptedException, IOException {
-		String workspaceName = name;
+		String AgenticWorkspaceName = name + textGenerator();
+		String workspaceName = AgenticWorkspaceName;
 		try {
 			logger.info("[userCreatesWorkspace] Starting workspace creation with name: {}", workspaceName);
-
-			// Step 1: Perform workspace creation actions
 			if (!performWorkspaceCreationActions(workspaceName)) {
 				logger.error("[userCreatesWorkspace] Failed to perform workspace creation actions");
 				return false;
 			}
-
-			// Step 2: Wait for success message with timeout
 			if (!waitForSuccessMessage()) {
 				logger.error("[userCreatesWorkspace] Success message not found within timeout");
 				return false;
 			}
-
 			logger.info("[userCreatesWorkspace] Workspace creation completed successfully");
 			return true;
 

@@ -1,0 +1,2005 @@
+package com.automation.tests;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
+import org.testng.ITestContext;
+import org.testng.ITestResult;
+import org.testng.asserts.SoftAssert;
+import java.io.IOException;
+import java.lang.reflect.Method;
+import com.automation.pages.GenericWorkspacePage;
+import com.automation.utils.TestLogger;
+import com.opencsv.exceptions.CsvException;
+import com.automation.utils.ScreenshotUtil;
+
+public class GenericWorkspaceTest extends BaseTest {
+
+	private GenericWorkspacePage genericWorkspace;
+
+	@BeforeMethod
+	@BeforeMethod
+	public void setUp(Method method) {
+		TestLogger.testStart(method.getName());
+		genericWorkspace = new GenericWorkspacePage(driver);
+		softAssert = new SoftAssert();
+	}
+
+	@AfterMethod
+	@AfterMethod
+	public void tearDown(ITestResult result) {
+		if (result.getStatus() == ITestResult.FAILURE || softAssert != null) { // Check for soft assertion failures
+			ScreenshotUtil.captureScreenshotOnFailure(driver, result.getName());
+			TestLogger.error("Test failed: " + result.getName(), result.getThrowable());
+		}
+		TestLogger.testEnd(result.getName(), result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "FAILED");
+	}
+
+	@Test(priority = 1)
+	public void TC_MW_01_02_VerifyAIMenuVisible(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_01 >> TC_MW_02");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_View_Click_AI_Menu_in_the_left_side_of_the_pane(),
+				"To verify user able to View & Click AI Menu in the left side of the pane & To verify user able to view AI page is loaded.",
+				"TC_MW_01 / TC_MW_02", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 2)
+	public void TC_MW_03_VerifyHeaderMessage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_03");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Create_your_own_AI_powered_workflows_and_take_full_control_of_your_chatbot_responses_by_easily_integrating_with_your_data_sources_message_in_the_header(),
+				"To verify user able to view the Create your own AI powered workflows and take full control of your chatbot responses by easily integrating with your data sources message in the header.",
+				"TC_MW_03", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 3)
+	public void TC_MW_05_VerifyCreateWorkspaceButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_05");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_click_Create_Workspace_button(),
+				"To verify user able to view & click Create Workspace button.", "TC_MW_05", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 4)
+	public void TC_MW_06_VerifyTemplatePrompt(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_06");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Select_a_template_or_start_from_scratch_prompt_with_Start_from_Scratch_Commerce_option(),
+				"To verify user able to view the Select a template or start from scratch prompt with Start from Scratch & Commerce option.",
+				"TC_MW_06", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 5)
+	public void TC_MW_07_VerifyClickStartFromScratch(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_07");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_Start_from_Scratch(),
+				"To verify user able to click on Start from Scratch.", "TC_MW_07", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 6)
+	public void TC_MW_08_VerifyCreateWorkspaceDefaultName(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_08");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_create_a_workspace_with_default_workspace_Name(),
+				"To verify user able to create a workspace with default workspace Name", "TC_MW_08", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 7)
+	public void TC_MW_09_VerifyWorkspaceCreationToast(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_09");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_message_as_Workspace_ws_01_created_successfully_in_toast_message(),
+				"To verify user able to view the message as Workspace ws_01 created successfully in toast message.",
+				"TC_MW_09", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 8)
+	public void TC_MW_10_VerifyEditWorkspaceName(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_10");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_edit_the_workspace_Name(),
+				"To verify user able to edit the workspace Name", "TC_MW_10", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 9)
+	public void TC_MW_11_12_13_VerifyCharacterLimitValidation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_11/TC_MW_12/TC_MW_13");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_error_message_as_Workspace_Name_character_limit_exceeded_Please_ensure_there_are_upto_30_characters(),
+				"To verify user able to enter the maximum character count for the workspace will be 30 characters limit"
+						+ "To verify user able to view the error message when the character limit exceeds"
+						+ "To verify user able to view error message as Workspace Name character limit exceeded. Please ensure there are upto 30 characters",
+				"TC_MW_11/TC_MW_12/TC_MW_13", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 10)
+	public void TC_MW_14_VerifyAllowedSymbols(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_14");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_enter_the_basic_symbols_are_allowed_such_as_hyphens_underscores_and_bracket_while_creating_a_workspace_name(),
+				"To verify user able to enter the basic symbols are allowed, such as hyphens (-), underscores (_), and bracket while creating a workspace name.",
+				"TC_MW_14", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 11)
+	public void TC_MW_15_VerifySpecialSymbolError(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_15");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_error_message_for_the_special_symbols_which_are_not_allowed_as_Please_enter_valid_characters_Only_alphanumeric_underscore_hyphen_and_brackets_are_allowed(),
+				"To verify user able to view the error message for the special symbols which are not allowed as Please enter valid characters. Only alphanumeric, underscore, hyphen and brackets are allowed.",
+				"TC_MW_15", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 12)
+	public void TC_MW_16_Verify_Duplicate_Workspace_Name(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_16 >> Duplicate Workspace Name Validation");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Duplicate_Workspace_name_please_add_another_name_if_he_tries_a_duplicate_name(),
+				"To verify user able to view the Duplicate Workspace name, please add another name if he tries a duplicate name.",
+				"TC_MW_16", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 13)
+	public void TC_MW_17_Verify_Workspace_Name_Changed(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_17 >> Workspace Name Change Validation");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Workspace_name_changed_from_Previous_to_New_when_user_edits_the_workspace_Name(),
+				"To verify user able to view the Workspace name changed from Previous to New when user edits the workspace Name.",
+				"TC_MW_17", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 14)
+	public void TC_MW_18_Verify_Workspace_Creation_Message(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_18 >> Workspace Creation Message Validation");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_workspace_saved_message_as_Workspace_WSXXX_created_successfully(),
+				"To verify user able to view the workspace saved message as Workspace WSXXX created successfully",
+				"TC_MW_18", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 15)
+	public void TC_MW_19_Verify_Click_On_Content_Tab(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_19 >> Click on Content Tab Validation");
+		verifyAssertion(genericWorkspace.To_verify_user_able_view_and_click_on_Content_tab(),
+				"To verify user able view and click on Content tab.", "TC_MW_19", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 16)
+	public void TC_MW_20_Verify_Land_On_Content_Page(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_20 >> Land on Content Page Validation");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_land_on_the_Content_page(),
+				"To verify user able to land on the Content page.", "TC_MW_20", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 17)
+	public void TC_MW_21_Verify_Content_Folder_Section(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_21 >> Content Folder Section Visibility");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Content_Folder_section(),
+				"To verify user able to view the Content Folder section", "TC_MW_21", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 18)
+	public void TC_MW_22_Verify_Content_Category_Info_Button(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_22 >> Content Category Info Button");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Content_Category_i_button_next_to_the_label(),
+				"To verify user able to view the Content Category i button next to the label", "TC_MW_22", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 19)
+	public void TC_MW_24_Verify_Content_Category_Dropdown_Click(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_24 >> Content Category Dropdown Click");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_and_click_on_the_Content_Category_dropdown(),
+				"To verify user able to view and click on the Content Category dropdown", "TC_MW_24", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 20)
+	public void TC_MW_25_Verify_Error_Without_Content_Category(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_25 >> Error on Missing Content Category");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_error_message_as_Please_create_a_content_tag_if_user_tries_to_create_a_content_without_the_Content_Category(),
+				"To verify user able to view error message as Please create a content tag if user tries to create a content without the Content Category",
+				"TC_MW_25", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 21)
+	public void TC_MW_26_Verify_Content_Category_Dropdown_Clickable(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_26 >> Content Category Dropdown Clickable");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_the_Content_Category_dropdown(),
+				"To verify user able to click on the Content Category dropdown", "TC_MW_26", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 22)
+	public void TC_MW_27_Verify_Create_New_Content_Category(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_27 >> Create New Content Category");
+		verifyAssertion(
+				genericWorkspace.To_verify_user_able_to_view_and_click_on_Create_New_Content_Category_in_the_dropdown(),
+				"To verify user able to view and click on + Create New Content Category in the dropdown", "TC_MW_27",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 23)
+	public void TC_MW_28_Verify_New_Category_Popup(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_28 >> New Category Popup Elements");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_New_Category_popup_with_Enter_Content_tag_Name_field_with_Cancel_and_Create_button(),
+				"To verify user able to view the New Category popup with Enter Content tag Name field with Cancel and Create button",
+				"TC_MW_28", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 24)
+	public void TC_MW_29_Verify_Enter_Category_Name(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_29 >> Enter Category Name");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_the_category_name_in_the_field(),
+				"To verify user able to enter the category name in the field.", "TC_MW_29", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 25)
+	public void TC_MW_30_Verify_Empty_Validation_Category_Name(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_30 >> Empty Validation on Category Name Field");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_empty_validation_in_the_category_name_field(),
+				"To verify user able to view the empty validation in the category name field", "TC_MW_30", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 26)
+	public void TC_MW_31_To_verify_user_able_to_enter_50_character_limit_validation_in_the_category_name_field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_31");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_enter_50_character_limit_validation_in_the_category_name_field(),
+				"To verify user able to enter 50 character limit validation in the category name field", "TC_MW_31",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 27)
+	public void TC_MW_32_To_verify_user_able_to_enter_minimum_5_character_limit_validation_in_the_category_name_field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_32");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_enter_minimum_5_character_limit_validation_in_the_category_name_field(),
+				"To verify user able to enter minimum 5 character limit validation in the category name field",
+				"TC_MW_32", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 28)
+	public void TC_MW_33_To_verify_user_able_to_view_the_special_character_validation_in_the_category_name_field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_33");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_view_the_special_character_validation_in_the_category_name_field(),
+				"To verify user able to view the special character validation in the category name field", "TC_MW_33",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 29)
+	public void TC_MW_34_35_To_verify_user_able_to_view_the_validation_message_if_it_exceeds_20_category_for_a_workspace(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_34 / TC_MW_35");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_view_the_validation_message_if_it_exceeds_20_category_for_a_workspace(),
+				"To verify user able to add maximum 20 category for a workspace"
+						+ "To verify user able to view the validation message if it exceeds 20 category for a workspace",
+				"TC_MW_34/TC_MW_35", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 30)
+	public void TC_MW_36_To_verify_Create_button_should_be_in_disabled_mode_until_user_enters_the_Category_Name_Field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_36");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_Create_button_should_be_in_disabled_mode_until_user_enters_the_Category_Name_Field(),
+				"To verify user able to view the validation message if it exceeds 20 category for a workspace",
+				"TC_MW_36", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 31)
+	public void TC_MW_37_To_verify_Create_button_should_be_enabled_mode_only_when_user_enters_the_Category_Name_Field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_37");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_Create_button_should_be_enabled_mode_only_when_user_enters_the_Category_Name_Field(),
+				"To verify Create button should be enabled mode only when user enters the Category Name Field.",
+				"TC_MW_37", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 32)
+	public void TC_MW_38_To_verify_user_able_to_view_the_message_as_Category_name_already_exits_if_user_enters_the_duplicate_Category_Name_field(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_38");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_message_as_Category_name_already_exits_if_user_enters_the_duplicate_Category_Name_field(),
+				"To verify user able to view the message as Category name already exits, if user enters the duplicate Category Name field.",
+				"TC_MW_38", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 33)
+	public void TC_MW_39_To_verify_user_able_to_view_the_Category_Tag_created_successfully_success_message_once_user_created_a_category(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_39");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Category_Tag_created_successfully_success_message_once_user_created_a_category(),
+				"To verify user able to view the Category_Tag created successfully success message once user created a category",
+				"TC_MW_39", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 34)
+	public void TC_MW_40_To_verify_By_Default_no_category_would_be_created_available_on_the_Content_Category_dropdown(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_40");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_By_Default_no_category_would_be_created_available_on_the_Content_Category_dropdown(),
+				"To verify user able to view the Category_Tag created successfully success message once user created a category",
+				"TC_MW_40", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 35)
+	public void TC_MW_41_53_To_verify_post_creation_of_the_first_category_user_would_be_able_to_add_the_content_and_create_a_new_category_from_the_dropdown(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_41 / TC_MW_53");
+		verifyAssertion(genericWorkspace
+				.To_verify_post_creation_of_the_first_category_user_would_be_able_to_add_the_content_and_create_a_new_category_from_the_dropdown(),
+				"To verify post creation of the first category, user would be able to add the content and create a new category from the dropdown",
+				"TC_MW_41/TC_MW_53", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 36)
+	public void TC_MW_42_To_verify_Categories_would_display_in_the_order_of_the_creation_in_the_dropdown(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_42");
+		verifyAssertion(
+				genericWorkspace.To_verify_Categories_would_display_in_the_order_of_the_creation_in_the_dropdown(),
+				"To verify Categories would display in the order of the creation in the dropdown", "TC_MW_42", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 37)
+	public void TC_MW_43_To_verify_created_Category_Name_is_displayed_in_the_dropdown(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_43");
+		verifyAssertion(genericWorkspace.To_verify_created_Category_Name_is_displayed_in_the_dropdown(),
+				"To verify created Category Name is displayed in the dropdown", "TC_MW_43", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 38)
+	public void TC_MW_44_To_verify_user_able_to_choose_the_category_from_the_dropdown(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_44");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_category_from_the_dropdown(),
+				"To verify user able to choose the category from the dropdown", "TC_MW_44", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 39)
+	public void TC_MW_45_To_verify_user_able_to_choose_the_category_from_the_dropdown(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_45");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_category_from_the_dropdown(),
+				"To verify user able to define and create the categories of the content", "TC_MW_45", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 40)
+	public void TC_MW_46_To_verify_uploaded_data_or_content_once_mapped_to_the_category_will_be_applied_to_selected_category_only(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_46");
+		verifyAssertion(genericWorkspace
+				.To_verify_uploaded_data_or_content_once_mapped_to_the_category_will_be_applied_to_selected_category_only(),
+				"To verify uploaded data or content once mapped to the category will be applied to selected category only.",
+				"TC_MW_46", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 41)
+	public void TC_MW_47_To_verify_user_able_to_choose_only_one_category_for_the_workspace(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_47");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_only_one_category_for_the_workspace(),
+				"To verify user able to choose only one category for the workspace", "TC_MW_47", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 42)
+	public void TC_MW_48_To_verify_one_category_training_is_inprogress_user_not_able_to_create_a_another_category(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_48");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_one_category_training_is_inprogress_user_not_able_to_create_a_another_category(),
+				"To verify one category training is inprogress, user not able to create a another category", "TC_MW_48",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 43)
+	public void TC_MW_49_To_verify_user_unable_to_edit_the_content_of_that_category_until_the_training_is_successful(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_49");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_unable_to_edit_the_content_of_that_category_until_the_training_is_successful(),
+				"To verify user unable to edit the content of that category until the training is successful.",
+				"TC_MW_49", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 44)
+	public void TC_MW_50_56_66_To_verify_user_able_to_create_a_new_category_in_case_the_training_failed_on_content(
+			ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_50 / TC_MW_56 / TC_MW_66");
+		verifyAssertion(
+				genericWorkspace.To_verify_user_able_to_create_a_new_category_in_case_the_training_failed_on_content(),
+				"To verify user able to create a new category in case the training failed on content."
+						+ "To_verify_user_able_to_view_the_status_as_Failed_when_the_training_is_in_Failed_state"
+						+ "To_verify_error_message_is_displayed_if_workspace_name_creation_is_failed",
+				"TC_MW_50 / TC_MW_56/TC_MW_66", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 45)
+	public void testFailedCategoryEditableAndSavable(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_51 >> To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained");
+		verifyAssertion(
+				genericWorkspace.To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained(),
+				"To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained", "TC_MW_51", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 46)
+	public void testCategoryStatusMaintainedInStages(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_52 >> To_verify_status_of_the_category_is_maintained_in_four_stages");
+		verifyAssertion(genericWorkspace.To_verify_status_of_the_category_is_maintained_in_four_stages(),
+				"To_verify_status_of_the_category_is_maintained_in_four_stages", "TC_MW_52", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 47)
+	public void testReadyStateDisplayedInJB(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_54/TC_MW_55 >> To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed and In-progress view check");
+		verifyAssertion(genericWorkspace.To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed(),
+				"To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed"
+						+ "To_verify_user_able_to_view_the_status_as_Inprgress_when_the_training_is_in_progress",
+				"TC_MW_54/TC_MW_55", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 48)
+	public void testDraftStatusWhenNoContent(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_57 >> To_verify_user_able_to_view_the_status_as_Draft...");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_status_as_Draft_If_there_is_a_category_created_but_no_content_is_uploaded_in_it_It_will_be_in_the_draft_status(),
+				"To_verify_user_able_to_view_the_status_as_Draft_If_there_is_a_category_created_but_no_content_is_uploaded_in_it_It_will_be_in_the_draft_status",
+				"TC_MW_57", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 49)
+	public void testViewContentReadOnly(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_57 >> To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode");
+		verifyAssertion(
+				genericWorkspace.To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode(),
+				"To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode", "TC_MW_57", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 50)
+	public void testEditContentButtonVisible(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_59 >> To_verify_user_able_to_view_the_Edit_Content_button");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Edit_Content_button(),
+				"To_verify_user_able_to_view_the_Edit_Content_button", "TC_MW_59", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 51)
+	public void testTrainingFailureShowsError(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_65 >> To_verify_user_able_to_view_error_message_if_the_training_is_not_successful");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_error_message_if_the_training_is_not_successful(),
+				"To_verify_user_able_to_view_the_Edit_Content_button", "TC_MW_65", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 52)
+	public void testWebsiteLinkFieldPresence(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_67 >> To_verify_user_able_to_view_the_Content_Folder_Website_links...");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_Content_Folder_Website_links_user_can_provide_the_website_links_in_the_section(),
+				"To_verify_user_able_to_view_the_Content_Folder_Website_links_user_can_provide_the_website_links_in_the_section",
+				"TC_MW_67", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 53)
+	public void testWebsiteLinkValidationAndAddButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_68/TC_MW_69/TC_MW_104 >> Link validation, error and Add button check");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_website_link_input_field_validates_the_entered_website_link_to_ensure_that_it_is_a_valid_URL_and_displays_an_error_message_as_The_entered_URL_is_invalid_Please_enter_a_valid_URL_if_the_input_is_invalid(),
+				"To_verify_that_the_website_link_input_field_validates_the_entered_website_link_to_ensure_that_it_is_a_valid_URL_and_displays_an_error_message_as_The_entered_URL_is_invalid_Please_enter_a_valid_URL_if_the_input_is_invalid"
+						+ "To_verify_that_the_website_link_input_field_displays_a_add_button",
+				"TC_MW_68/TC_MW_69/TC_MW_104", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 54)
+	public void testRemoveWebsiteLink(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_70 >> Remove website link after adding");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_that_the_website_link_input_field_allows_users_to_remove_the_link_once_entered(),
+				"To_verify_that_the_website_link_input_field_allows_users_to_remove_the_link_once_entered", "TC_MW_70",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 55)
+	public void testOptionalWebsiteLinkField(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_71 >> Website link field is optional");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_website_link_input_field_is_optional_and_can_be_left_blank_if_the_user_does_not_want_to_add_a_website_link(),
+				"To_verify_that_the_website_link_input_field_is_optional_and_can_be_left_blank_if_the_user_does_not_want_to_add_a_website_link",
+				"TC_MW_71", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 56)
+	public void testFormCannotSubmitWithInvalidLink(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_72 >> Prevent form submit with invalid link");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_website_link_input_field_does_not_allow_the_user_to_submit_the_form_or_save_the_data_until_a_valid_website_link_is_entered(),
+				"To_verify_that_the_website_link_input_field_does_not_allow_the_user_to_submit_the_form_or_save_the_data_until_a_valid_website_link_is_entered",
+				"TC_MW_72", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 57)
+	public void testSavedWebsiteLinkPreview(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_73/TC_MW_74 >> Save and preview website links");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_website_link_input_field_correctly_saves_and_displays_the_entered_data_on_the_appropriate_page_once_it_is_added(),
+				"To_verify_that_the_website_link_input_field_correctly_saves_and_displays_the_entered_data_on_the_appropriate_page_once_it_is_added"
+						+ "To_verify_preview_of_the_urls_are_shown_after_adding_the_urls",
+				"TC_MW_73/TC_MW_74", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 58)
+	public void testUploadTwentyLinksLimit(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_75 >> Upload 20 links limit check");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_upload_20_links_and_exceeding_after_that_it_will_gives_the_error_message_as_Exceeded_maximum_URLs_allowed_Please_ensure_upto_20_URLs_are_provided(),
+				"To_verify_user_able_to_upload_20_links_and_exceeding_after_that_it_will_gives_the_error_message_as_Exceeded_maximum_URLs_allowed_Please_ensure_upto_20_URLs_are_provided",
+				"TC_MW_75", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 59)
+	public void testUploadUnlimitedLinksInBatch(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_76 >> Upload unlimited links with 20 limit at once");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_upload_unlimited_links_and_Product_restriction_only_20_URLs_at_one_time(),
+				"To_verify_user_able_to_upload_unlimited_links_and_Product_restriction_only_20_URLs_at_one_time",
+				"TC_MW_76", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 60)
+	public void testUploadMultipleLinksWithSemicolon(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_77 >> Upload multiple links separated by semicolon");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_upload_multiple_links_with_semi_colon_seprate(),
+				"To_verify_user_able_to_upload_multiple_links_with_semi_colon_seprate", "TC_MW_77", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 61, description = "TC_MW_78: Validation of special character error message for link separation")
+	public void validateSpecialCharacterErrorMessage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_78 >> Validation of special character error message for link separation");
+		verifyAssertion(genericWorkspace
+				.To_verify_error_message_is_displayed_if_there_are_any_other_special_characters_apart_from_semicolon_provided_for_link_separation(),
+				"To_verify_error_message_is_displayed_if_there_are_any_other_special_characters_apart_from_semicolon_provided_for_link_separation",
+				"TC_MW_78", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 62, description = "TC_MW_79: Validation of system scraping data from URLs")
+	public void validateSystemScrapingFromURLs(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest("TC_MW_79 >> Validation of system scraping data from URLs");
+		verifyAssertion(genericWorkspace.To_verify_system_scrape_the_data_from_the_website_URLs(),
+				"To_verify_system_scrape_the_data_from_the_website_URLs", "TC_MW_79", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 63, description = "TC_MW_80: Success message after adding URLs")
+	public void validateSuccessMessageAfterAddingURLs(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_80 >> Success message after adding URLs");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_success_message_after_adding_the_urls(),
+				"To_verify_user_able_to_view_the_success_message_after_adding_the_urls", "TC_MW_80", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 64, description = "TC_MW_81: Validation of duplicate URL entry prevention")
+	public void validateDuplicateURLEntryPrevention(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_81 >> Duplicate URL entry prevention");
+		verifyAssertion(genericWorkspace
+				.To_verify_If_the_same_link_is_being_entered_by_the_user_System_will_accept_a_single_entry_of_the_respective_URL(),
+				"To_verify_If_the_same_link_is_being_entered_by_the_user_System_will_accept_a_single_entry_of_the_respective_URL",
+				"TC_MW_81", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 65, description = "TC_MW_60/TC_MW_61/TC_MW_82: Save Train button visibility after Edit Content")
+	public void validateSaveTrainButtonVisibility(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_60/TC_MW_61/TC_MW_82 >> Save Train button visibility after Edit Content");
+		verifyAssertion(
+				genericWorkspace.To_verify_Save_Train_button_will_be_visible_once_Edit_Content_button_is_clicked(),
+				"To_verify_Save_Train_button_will_be_visible_once_Edit_Content_button_is_clicked",
+				"TC_MW_60/TC_MW_61/TC_MW_82", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 66, description = "TC_MW_63/TC_MW_64: Success message after clicking Save Train")
+	public void validateSuccessMessageOnSaveTrain(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_63/TC_MW_64 >> Success message after clicking Save Train");
+		verifyAssertion(genericWorkspace.To_verify_if_user_click_on_Save_Train_button_it_shows_the_success_message(),
+				"To_verify_if_user_click_on_Save_Train_button_it_shows_the_success_message", "TC_MW_63/TC_MW_64",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 67, description = "TC_MW_82: Restriction on tab navigation during training")
+	public void validateTabNavigationRestrictionDuringTraining(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_82 >> Restriction on tab navigation during training");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_not_able_to_navigate_to_other_tabs_while_website_url_training_is_inprogress(),
+				"To_verify_user_not_able_to_navigate_to_other_tabs_while_website_url_training_is_inprogress",
+				"TC_MW_82", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 68, description = "TC_MW_83: Show More/Show Less functionality for uploaded links")
+	public void validateShowMoreShowLessLinks(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_83 >> Show More/Show Less functionality for uploaded links");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_click_on_Show_More_and_Show_Less_to_expand_and_collapse_to_see_the_uploaded_links(),
+				"To_verify_user_able_to_click_on_Show_More_and_Show_Less_to_expand_and_collapse_to_see_the_uploaded_links",
+				"TC_MW_83", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 69, description = "TC_MW_84/TC_MW_845/TC_MW_86: CSV file download validations")
+	public void validateCSVFileDownload(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_84/TC_MW_845/TC_MW_86 >> CSV file download validations");
+		verifyAssertion(genericWorkspace.To_verify_downloaded_File_is_in_CSV_file_format(),
+				"To_verify_user_able_to_download_the_csv_file_on_clicking_the_Download_URLs_links_in_the_page"
+						+ "To_verify_to_confirm_that_a_download_dialog_or_notification_appears"
+						+ "To_verify_downloaded_File_is_in_CSV_file_format",
+				"TC_MW_84/TC_MW_845/TC_MW_86", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 70, description = "TC_MW_87: Validate CSV headers")
+	public void validateCSVFileHeaders(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_87 >> Validate CSV headers");
+		verifyAssertion(genericWorkspace.To_verify_that_the_CSV_file_contains_columns_with_relevant_headers(),
+				"To_verify_that_the_CSV_file_contains_columns_with_relevant_headers", "TC_MW_87", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 71, description = "TC_MW_88: Validate URL comparison between UI and CSV")
+	public void validateURLComparison(ITestContext context) throws InterruptedException, IOException, CsvException {
+		test = extent.createTest("TC_MW_88 >> Validate URL comparison between UI and CSV");
+		verifyAssertion(
+				genericWorkspace.To_verify_and_compare_the_URLs_in_the_downloaded_CSV_file_with_the_WebSite_URLs(),
+				"To_verify_and_compare_the_URLs_in_the_downloaded_CSV_file_with_the_WebSite_URLs", "TC_MW_88", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 72, description = "TC_MW_90: Validate download links are hidden when scraping fails")
+	public void validateNoDownloadLinksOnScrapingFailure(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_90 >> Validate download links are hidden when scraping fails");
+		verifyAssertion(genericWorkspace.To_verify_if_scarping_is_failed_it_should_not_show_the_download_urls(),
+				"To_verify_if_scarping_is_failed_it_should_not_show_the_download_urls", "TC_MW_90", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 73, description = "TC_MW_90 - TC_MW_94: Error messages and UI validations on scraping failure")
+	public void validateScrapingErrorMessagesAndUI(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_90/TC_MW_91/TC_MW_92/TC_MW_93/TC_MW_94 >> Error messages and UI validations on scraping failure");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_when_scarpping_is_not_happened_then_appropriate_error_messages_are_displayed(),
+				"To_verify_when_scarpping_is_not_happened_then_appropriate_error_messages_are_displayed"
+						+ "To_verify_user_able_to_click_on_the_Add_button_to_add_the_links"
+						+ "To_verify_user_able_to_view_the_error_message_if_the_url_is_not_able_to_added"
+						+ "To_verify_user_able_to_view_the_Web_scraping_settings_accordion"
+						+ "To_verify_user_able_to_click_on_the_Web_scraping_settings_accordion_to_expand_and_collapse_the_section",
+				"TC_MW_90/TC_MW_91/TC_MW_92/TC_MW_93/TC_MW_94", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 74, description = "TC_MW_95: Max Depth of Scraping label")
+	public void validateMaxDepthLabel(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_95 >> Max Depth of Scraping label");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Max_Depth_of_Scraping_label(),
+				"To_verify_user_able_to_view_the_Max_Depth_of_Scraping_label", "TC_MW_95", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 75, description = "TC_MW_96 - TC_MW_97 - TC_MW_105: Helper text on I button")
+	public void validateHelperTextOnInfoButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_96/TC_MW_97/TC_MW_105 >> Helper text on I button");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_helper_text_message_on_hover_on_the_I_button_as_This_setting_determines_how_deep_into_a_websites_structure_the_scraper_will_explore_to_collect_data(),
+				"To_verify_user_able_to_view_the_i_symbol_next_to_Max_Depth_of_Scraping_label"
+						+ "To_verify_user_able_to_view_the_helper_text_message_on_hover_on_the_I_button_as_This_setting_determines_how_deep_into_a_websites_structure_the_scraper_will_explore_to_collect_data"
+						+ "To verify user able to view the I button in the page label to prompt the helper text as The Web pages to be included or excluded from scrapping. URLs or String value of the path can be specified.",
+				"TC_MW_96/TC_MW_97/TC_MW_105", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 76, description = "TC_MW_106: Pages feature include and exclude")
+	public void validatePagesFeatureIncludeExclude(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_106 >> Pages feature include and exclude");
+		verifyAssertion(genericWorkspace
+				.To_verify_the_functionality_of_the_Pages_feature_include_and_exclude_is_available_in_the_webscrapping(),
+				"To verify the functionality of the Pages feature include and exclude is available in the webscrapping.",
+				"TC_MW_106", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 77, description = "TC_MW_98: Dropdown values for scraping depth")
+	public void validateDropdownValues(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_98 >> Dropdown values for scraping depth");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_values_as_Only_Provided_Page_Unlimited_Depth_Default_7_Pages_in_the_dropdown(),
+				"To_verify_user_able_to_view_the_values_as_Only_Provided_Page_Unlimited_Depth_Default_7_Pages_in_the_dropdown",
+				"TC_MW_98", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 78, description = "TC_MW_99: Selecting dropdown value")
+	public void validateDropdownSelection(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_99 >> Selecting dropdown value");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_value_from_the_dropdown(),
+				"To_verify_user_able_to_choose_the_value_from_the_dropdown", "TC_MW_99", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 79, description = "TC_MW_100: Default 7 pages selected")
+	public void validateDefault7PagesOption(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_100 >> Default 7 pages selected");
+		verifyAssertion(genericWorkspace.To_verify_Default_7_pages_this_option_will_be_selected_by_the_system(),
+				"To_verify_Default_7_pages_this_option_will_be_selected_by_the_system", "TC_MW_100", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 80, groups = { "Sanity", "Regression" })
+	public void validateWebScrapingAllPages(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest(
+				"TC_MW_101 >> To verify web scraping successfully scrape data from all pages of the website");
+		verifyAssertion(
+				genericWorkspace.To_verify_web_scraping_successfully_scrape_data_from_all_pages_of_the_website(),
+				"To_verify_web_scraping_successfully_scrape_data_from_all_pages_of_the_website", "TC_MW_101", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 81, groups = { "Sanity", "Regression" })
+	public void validateScrapingStartingPageOnly(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest(
+				"TC_MW_102/TC_MW_103 >> To verify scraping only the starting page of the website URL and exclude linked pages");
+		verifyAssertion(genericWorkspace.To_verify_scraping_only_the_starting_page_of_the_website_URL(),
+				"To_verify_scraping_only_the_starting_page_of_the_website_URL"
+						+ "To_verify_scraped_data_should_contain_information_only_from_the_initial_page_and_not_include_data_from_linked_pages",
+				"TC_MW_102/TC_MW_103", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 82, groups = { "Sanity", "Regression" })
+	public void validateIncludeOptionPagesFeature(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_107 >> To verify user able to enter on the Include option in the Pages feature");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_on_the_Include_option_in_the_Pages_feature(),
+				"To verify user able to enter on the Include option in the Pages feature.", "TC_MW_107", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 83, groups = { "Sanity", "Regression" })
+	public void validateIncludeUrlsAsChip(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_108 >> To verify user provides a list of urls to include as chip using enter key");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_provides_a_list_of_urls_to_include_http_wwww_examples_com_http_wwww_examples2_com_by_make_it_as_chip_by_using_the_enter_keys_in_keyborad(),
+				"To verify user provides a list of urls to include, e.g.,http://wwww.examples.com,http://wwww.examples2.com by make it as chip by using the enter keys in keyborad",
+				"TC_MW_108", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 84, groups = { "Sanity", "Regression" })
+	public void validateSpecifiedPagesIncluded(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest(
+				"TC_MW_109 >> To verify specified pages (page1 and page2) should be included in the scraping process");
+		verifyAssertion(
+				genericWorkspace.To_verify_specified_pages_page1_and_page2_should_be_included_in_the_scraping_process(),
+				"To verify specified pages (page1 and page2) should be included in the scraping process.", "TC_MW_109",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 85, groups = { "Sanity", "Regression" })
+	public void validateExcludeOptionPagesFeature(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_110 >> To verify user able to enter on the Exclude option in the Pages feature");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_on_the_Exclude_option_in_the_Pages_feature(),
+				"To verify user able to enter on the Exclude option in the Pages feature.", "TC_MW_110", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 86, groups = { "Sanity", "Regression" })
+	public void validateExcludeUrlsAsChip(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_111 >> To verify user provides a list of String to exclude as chip");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_provides_a_list_of_String_to_include_exclude1_exclude2_by_making_it_as_chip_and_by_passing_Enter_keywoard(),
+				"To verify user provides a list of String to include, e.g., \"exclude1\",\"exclude2\" by making it as chip and by passing Enter keywoard",
+				"TC_MW_111", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 87, groups = { "Sanity", "Regression" })
+	public void validateChipCreationWithUrls(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_112 >> To verify user provides a chip by enter key to pass list of urls to include");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_provides_a_chip_by_enter_key_to_pass_list_of_urls_to_include_e_g_http_www_examples_com_http_wwww_examples2_com(),
+				"To verify user provides a chip by enter key to pass list of urls to include, e.g., \"http://wwww.examples.com\"\"http://wwww.examples2.com\".",
+				"TC_MW_112", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 88, groups = { "Sanity", "Regression" })
+	public void validateExcludedPagesAreExcluded(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest(
+				"TC_MW_113 >> To verify specified pages (exclude1 and exclude2) should be excluded from scraping");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_specified_pages_exclude1_and_exclude2_should_be_excluded_from_the_scraping_process(),
+				"To verify specified pages (exclude1 and exclude2) should be excluded from the scraping process.",
+				"TC_MW_113", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 89, groups = { "Sanity", "Regression" })
+	public void validateIncludeAndExcludeFeature(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent
+				.createTest("TC_MW_114 >> To verify user can use both Include and Exclude options in Pages feature");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_enter_on_both_Include_and_Exclude_options_in_the_Pages_feature(),
+				"To verify user able to enter on both \"Include\" and \"Exclude\" options in the Pages feature.",
+				"TC_MW_114", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 90, groups = { "Sanity", "Regression" })
+	public void validateIncludedPagesInResults(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest("TC_MW_115 >> To verify only included pages should appear in scraping results");
+		verifyAssertion(genericWorkspace
+				.To_verify_only_the_included_pages_included1_and_included2_should_be_present_in_the_scraping_results(),
+				"To verify only the included pages (included1 and included2) should be present in the scraping results.",
+				"TC_MW_115", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 91, groups = { "Sanity", "Regression" })
+	public void validateExcludedPagesNotInResults(ITestContext context)
+			throws InterruptedException, IOException, CsvException {
+		test = extent.createTest("TC_MW_116 >> To verify content from excluded pages is not present in results");
+		verifyAssertion(genericWorkspace
+				.To_verify_content_from_the_excluded_pages_excluded1_and_excluded2_is_not_present_in_the_scraping_results(),
+				"To verify content from the excluded pages (excluded1 and excluded2) is not present in the scraping results.",
+				"TC_MW_116", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 92, groups = { "Sanity", "Regression" })
+	public void validateEmptyIncludeExcludeStillScrapes(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_117 >> To verify scraping still happens if include/exclude fields are empty");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_leaves_the_inclusion_and_exclusion_fields_empty_as_its_not_mandatory_still_scrapping_should_happen(),
+				"To verify user leaves the inclusion and exclusion fields empty as its not mandatory still scrapping should happen.",
+				"TC_MW_117", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 93, groups = { "Sanity", "Regression" })
+	public void validateHelperTextWithInfoButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_118 >> To verify helper text displays when 'i' button is clicked");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_i_button_in_page_section_to_prompt_the_helper_text_as_The_Web_pages_to_be_included_or_excluded_from_scrapping_URLs_or_string_value_of_the_path_can_be_specified(),
+				"To verify user able to view the i button in page section to prompt the helper text as The Web pages to be included or excluded from scrapping URLs or String value of the path can be specified",
+				"TC_MW_118", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 94, groups = { "Sanity", "Regression" })
+	public void validateSameUrlValidationIncludeWebUrl(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_119 >> To verify validation message when same URL is used in include and web URL");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_validation_message_as_Same_URL_detected_in_Include_Exclude_Website_Links_if_the_provided_url_in_the_Include_page_is_same_as_in_the_add_Web_url_section(),
+				"To verify user able to view the validation message as Same URL detected in Include/Exclude/Website Links, if the provided url in the Include page is same as in the add Web url section.",
+				"TC_MW_119", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 95, groups = { "Sanity", "Regression" })
+	public void validateSameUrlValidationIncludeExclude(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_120 >> To verify validation message when same URL used in include and exclude");
+		verifyAssertion(genericWorkspace
+				.To_verify_validation_message_displays_as_Same_URL_detected_in_Include_Exclude_Website_Links_when_include_and_exclude_option_shares_the_same_URL_Strings(),
+				"To verify validation message displays as Same URL detected in Include/Exclude/Website Links when include and exclude option shares the same URL / Strings",
+				"TC_MW_120", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 96, groups = { "Sanity", "Regression" })
+	public void validateSameUrlValidationExcludeWebUrl(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_121 >> To verify validation message when same URL is used in exclude and web URL");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_validation_message_as_Same_URL_detected_in_Include_Exclude_Website_Links_if_the_provided_url_in_the_Exclude_page_is_same_as_in_the_add_Web_url_section(),
+				"To verify user able to view the validation message as Same URL detected in Include/Exclude/Website Links , if the provided url in the Exclude page is same as in the add Web url section.",
+				"TC_MW_121", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 97, groups = { "Sanity", "Regression" })
+	public void validateDuplicateUrlsInExclude(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_122 >> To verify error shown for duplicate URLs in Exclude section");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_view_the_error_message_if_duplicate_urls_scenario_input_exclude_page(),
+				"To verify user able to view the error message if duplicate urls scenario /input / exclude page.",
+				"TC_MW_122", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 98, groups = { "Sanity", "Regression" })
+	public void validateDuplicateUrlsAddButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_123 >> To verify error on adding same URL in include/exclude section");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_error_message_when_the_user_enters_the_same_URL_in_the_Website_Link_Include_Exclude_section_and_clicks_on_Add_Button(),
+				"To verify user able to viewerror message whenthe userenters thesame URLin the Website Link/Include/Exclude section and clicks on Add Button.",
+				"TC_MW_123", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 99, groups = { "Sanity", "Regression" })
+	public void validateSameUrlDetectedMessage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_124 >> To verify error message as Same URL detected");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_error_message_as_Same_URL_detected_in_Include_Exclude_Website_Links(),
+				"To verify user able to view the error message as Same URL detected in Include/Exclude/Website Links",
+				"TC_MW_124", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 100, groups = { "Sanity", "Regression" })
+	public void validateMaxLimitIncludeExcludePages(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_125/TC_MW_126 >> To verify maximum limit for Include/Exclude page links");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_enter_the_maximum_limit_of_50_pages_links_each_can_be_added_into_include_and_exclude(),
+				"To verify user able to enterthe maximumlimit of 50 pages/links eachcan beadded intoinclude and exclude"
+						+ "The maximum limit of pages for Include/Exclude section is 10. Please review the section.",
+				"TC_MW_125/TC_MW_126", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 101, description = "TC_MW_127")
+	public void test_TC_MW_127(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_127 >> To verify that the file upload content feature is visible on the appropriate page and labeled as 'Files'");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_is_visible_on_the_appropriate_page_and_labeled_as_Files(),
+				"TC_MW_127",
+				"To verify that the file uploadcontent featureis visibleon theappropriate pageand labeled as\"Files\".",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 102, description = "TC_MW_128")
+	public void test_TC_MW_128(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_128 >> To verify Files label and 'i' button helper text");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_Files_label_and_i_button_with_helper_text_as_Please_upload_upto_20_files_in_specified_formats_for_training(),
+				"TC_MW_128",
+				"To verify that the \"Files\"label and\"i\" button with helper text as \"Please upload upto 20 files inspecified formats for training\"",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 103, description = "TC_MW_129")
+	public void test_TC_MW_129(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_129 >> To verify valid file formats for upload");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_allows_users_to_upload_files_of_appropriate_formats_such_as_PDFCSV_and_TXT_etc(),
+				"TC_MW_129",
+				"To verify that the file uploadcontent featureallows usersto uploadfiles ofappropriate formatssuch as.PDF,.CSV and.TXT etc.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 104, description = "TC_MW_130")
+	public void test_TC_MW_130(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_130 >> To verify rejection of inappropriate file formats");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_does_not_allow_users_to_upload_files_of_inappropriate_formats_such_as_EXE_BAT_Js_etc(),
+				"TC_MW_130",
+				"To verify that the file uploadcontent featuredoes notallow usersto uploadfiles ofinappropriate formatssuch as EXE,BAT,Js etc.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 105, description = "TC_MW_131")
+	public void test_TC_MW_131(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_131 >> To verify watermark text in upload section");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_section_will_have_a_watermark_text_as_Add_multiple_files_pdf_txt_csv_files_up_to_10_MB(),
+				"TC_MW_131",
+				"To verify that the file uploadsection willhave awatermark text as\"Add multiple files-.pdf,.txt,.csvfiles,up to 20 MB",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 106, description = "TC_MW_132")
+	public void test_TC_MW_132(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_132 >> To verify max file size limit 10MB and error message");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_has_a_maximum_file_size_limit_10MB_and_uploading_a_file_larger_than_the_limit_triggers_an_error_message_as_File_size_exceeding_maximum_limit_Please_upload_files_upto_10_MB(),
+				"TC_MW_132",
+				"To verify that the file upload content feature has a maximum file size limit(20MB), and uploading a file larger than the limit triggers an error message as File size exceeding maximum limit. Please upload files upto 20 MB.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 107, description = "TC_MW_133")
+	public void test_TC_MW_133(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_133 >> To verify multiple file upload with limit");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_allows_multiple_files_to_be_uploaded_at_once_with_Limit_upto_20_files_of_supported_combination(),
+				"TC_MW_133",
+				"To verify that the file upload content feature allows multiple files to be uploaded at once with Limit upto 20 files of supported combination",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 108, description = "TC_MW_134")
+	public void test_TC_MW_134(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_134 >> To verify file upload cancel feature");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_allows_users_to_cancel_the_upload_if_he_wants_to_remove_the_file(),
+				"TC_MW_134",
+				"To verify that the file upload content feature allows users to cancel the upload if he wants to remove the file.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 109, description = "TC_MW_135")
+	public void test_TC_MW_135(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_135 >> To verify saved content display after upload");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_file_upload_content_feature_correctly_saves_and_displays_the_content_from_an_uploaded_file_on_the_appropriate_page_once_it_is_validated_and_approved(),
+				"TC_MW_135",
+				"To verify that the file upload content feature correctly saves and displays the content from an uploaded file on the appropriate page once it is validated and approved.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 110, description = "TC_MW_136")
+	public void test_TC_MW_136(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_136 >> To verify 20 file upload limit and error message");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_upload_20_files_with_combination_of_csv_txt_pdf_and_it_should_error_message_after_20_files_as_Maximum_file_upload_limit_of_20_is_exceeded(),
+				"TC_MW_136",
+				"To verify user able to upload 20 files with combination of csv txt pdf and it should error message after 20 files as Maximum file upload limit of 20 is exceeded",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 110, description = "TC_MW_138")
+	public void test_TC_MW_138(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_138 >> To verify user able to view the upload file in the Show More and Show Less to expand and collapse to view the uploaded file");
+		verifyAssertion(genericWorkspace
+				.To_verify_user_able_to_view_the_upload_file_in_the_Show_More_and_Show_Less_to_expand_and_collapse_to_view_the_uploaded_file(),
+				"TC_MW_138",
+				"To verify user able to view the upload file in the Show More and Show Less to expand and collapse to view the uploaded file",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 111, description = "TC_MW_139")
+	public void test_TC_MW_139(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_139 >> To verify validation of file name with 70 characters is allows and exceed should show message as Maximum file name of 70 character exceeded.");
+		verifyAssertion(genericWorkspace
+				.To_verify_validation_of_file_name_with_70_characters_is_allows_and_exceed_should_show_message_as_Maximum_file_name_of_70_character_exceeded(),
+				"TC_MW_139",
+				"To verify validation of file name with 70 characters is allows and exceed should show message as Maximum file name of 70 character exceeded.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 112, description = "TC_MW_141")
+	public void test_TC_MW_141(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_141 >> To verify user able to click on Download CSV Sample link");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_Download_CSV_Sample_link(), "TC_MW_141",
+				"To verify user able to click on Download CSV Sample link", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 113, description = "TC_MW_142")
+	public void test_TC_MW_142(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_142 >> To verify user able to view the success message on click on the link");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_success_message_on_click_on_the_link(),
+				"TC_MW_142", "To verify user able to view the success message on click on the link", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 114, description = "TC_MW_143")
+	public void test_TC_MW_143(ITestContext context) throws InterruptedException, IOException {
+		test = extent
+				.createTest("TC_MW_143 >> To verify that the text input box field is empty and ready for user input.");
+		verifyAssertion(genericWorkspace.To_verify_that_the_text_input_box_field_is_empty_and_ready_for_user_input(),
+				"TC_MW_143", "To verify that the text input box field is empty and ready for user input.", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 115, description = "TC_MW_144/TC_MW_145")
+	public void test_TC_MW_144_145(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_144/TC_MW_145 >> To verify user able to enter valid text data into the input box and it is correctly displayed and saved.");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_valid_text_data_into_the_input_box(),
+				"TC_MW_144/TC_MW_145",
+				"To verify user able to enter valid text data into the input box"
+						+ "To verify that the entered text is correctly displayed and saved in the application without any modification.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 116, description = "TC_MW_146")
+	public void test_TC_MW_146(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_146 >> To verify user able to clear text input box field.");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_clear_text_input_box_field(), "TC_MW_146",
+				"To verify user able to clear text input box field.", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 117, description = "TC_MW_148")
+	public void test_TC_MW_148(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_148 >> To verify error message when input exceeds 15000 characters");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_application_either_displays_an_error_message_indicating_the_text_exceeds_the_maximum_length_with_message_as_Maximum_characters_exceeded_Please_ensure_the_text_is_within_15000_characters(),
+				"TC_MW_148",
+				"To verify that the application either displays an error message indicating the text exceeds the maximum length with message as Maximum characters exceeded.Please ensure the text is within 15000 characters",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 118, description = "TC_MW_149")
+	public void test_TC_MW_149(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_149 >> To verify user can enter special characters, symbols, or numbers");
+		verifyAssertion(
+				genericWorkspace
+						.To_verify_user_able_to_enter_special_characters_symbols_or_numbers_into_the_input_box(),
+				"TC_MW_149", "To verify user able to enter special characters, symbols, or numbers into the input box",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 119, description = "TC_MW_150/TC_MW_151")
+	public void test_TC_MW_150_151(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_150/TC_MW_151 >> To verify input is saved correctly including various character types");
+		verifyAssertion(genericWorkspace
+				.To_verify_that_the_application_accepts_the_input_and_displays_saves_it_correctly_without_any_modification(),
+				"TC_MW_150/TC_MW_151",
+				"To verify that the application accepts the input and displays/saves it correctly without any modification."
+						+ "To verify user able to input the text as lowercase letters, uppercase letters, numbers, special characters, and whitespace.",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 120, description = "TC_MW_152")
+	public void test_TC_MW_152(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_152 >> To verify content is discarded if training fails");
+		verifyAssertion(genericWorkspace.To_verify_if_the_content_training_failed_Content_data_is_discarded(),
+				"TC_MW_152", "To verify if the content training failed.Content data is discarded", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 121, description = "TC_MW_153")
+	public void test_TC_MW_153(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_153 >> To verify only created category is displayed");
+		verifyAssertion(genericWorkspace.To_verify_only_the_created_category_is_displayed(), "TC_MW_153",
+				"To verify only the created category is displayed.", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 122, description = "TC_MW_154")
+	public void test_TC_MW_154(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_154 >> To verify user can edit failed workspace and update training data");
+		verifyAssertion(genericWorkspace.To_verify_user_can_edit_the_failed_workspace_and_update_the_training_data(),
+				"TC_MW_154", "To verify user can edit the failed workspace and update the training data.", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 123, description = "TC_MW_155")
+	public void test_TC_MW_155(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_155 >> To verify user able to retrain the content again");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_retrain_the_content_again(), "TC_MW_155",
+				"To verify user able to retrain the content again", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 124, description = "TC_MW_156/TC_MW_157")
+	public void test_TC_MW_156_157(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest(
+				"TC_MW_156/TC_MW_157 >> To verify user unable to toggle tabs during training and sees unsaved changes message");
+		verifyAssertion(
+				genericWorkspace.To_verify_user_unable_to_toggle_between_other_tab_when_training_is_in_progress(),
+				"TC_MW_156/TC_MW_157",
+				"To verify user unable to toggle between other tab when training is in progress"
+						+ "To_verify_user_able_to_view_the_message_as_You_have_unsaved_changes_Would_you_like_to_continue_with_Yes__No",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 125, description = "TC_MW_158")
+	public void test_TC_MW_158(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_158 >> To verify user able to view the Success message on Save&Train");
+		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Success_message_on_Save_Train(), "TC_MW_158",
+				"To verify user able to view the Success message on Save&Train", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+
+//	@Test(groups = { "Sanity",
+//			"Regression" }, priority = 1, description = "Validation of Test Case TC_MW_01 >> TC_MW_15")
+//	public void Generic_Workspace_Name_Field_Validations(ITestContext context)
+//			throws InterruptedException, IOException {
+//		test = extent.createTest("TC_MW_01 >> Validation of Test Case TC_MW_01 >> TC_MW_50");
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_View_Click_AI_Menu_in_the_left_side_of_the_pane(),
+//				"To verify user able to View & Click AI Menu in the left side of the pane & To verify user able to view AI page is loaded.",
+//				"TC_MW_01 / TC_MW_02", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Create_your_own_AI_powered_workflows_and_take_full_control_of_your_chatbot_responses_by_easily_integrating_with_your_data_sources_message_in_the_header(),
+//				"To verify user able to view the Create your own AI powered workflows and take full control of your chatbot responses by easily integrating with your data sources message in the header.",
+//				"TC_MW_03", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_click_Create_Workspace_button(),
+//				"To verify user able to view & click Create Workspace button.", "TC_MW_05", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Select_a_template_or_start_from_scratch_prompt_with_Start_from_Scratch_Commerce_option(),
+//				"To verify user able to view the Select a template or start from scratch prompt with Start from Scratch & Commerce option.",
+//				"TC_MW_06", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_Start_from_Scratch(),
+//				"To verify user able to click on Start from Scratch.", "TC_MW_07", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_create_a_workspace_with_default_workspace_Name(),
+//				"To verify user able to create a workspace with default workspace Name", "TC_MW_08", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_message_as_Workspace_ws_01_created_successfully_in_toast_message(),
+//				"To verify user able to view the message as Workspace ws_01 created successfully in toast message.",
+//				"TC_MW_09", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_edit_the_workspace_Name(),
+//				"To verify user able to edit the workspace Name", "TC_MW_10", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_error_message_as_Workspace_Name_character_limit_exceeded_Please_ensure_there_are_upto_30_characters(),
+//				" To verify user able to enter the maximum character count for the workspace will be 30 characters limit"
+//						+ "To verify user able to view the error message when the character limit exceeds"
+//						+ "To verify user able to view error message as Workspace Name character limit exceeded. Please ensure there are upto 30 characters",
+//				"TC_MW_11/TC_MW_12/TC_MW_13", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_enter_the_basic_symbols_are_allowed_such_as_hyphens_underscores_and_bracket_while_creating_a_workspace_name(),
+//				"To verify user able to enter the basic symbols are allowed, such as hyphens (-), underscores (_), and bracket while creating a workspace name.",
+//				"TC_MW_14", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_error_message_for_the_special_symbols_which_are_not_allowed_as_Please_enter_valid_characters_Only_alphanumeric_underscore_hyphen_and_brackets_are_allowed(),
+//				"To verify user able to view the error message for the special symbols which are not allowed as Please enter valid characters. Only alphanumeric, underscore, hyphen and brackets are allowed.",
+//				"TC_MW_15", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Duplicate_Workspace_name_please_add_another_name_if_he_tries_a_duplicate_name(),
+//				"To verify user able to view the Duplicate Workspace name, please add another name if he tries a duplicate name.",
+//				"TC_MW_16", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Workspace_name_changed_from_Previous_to_New_when_user_edits_the_workspace_Name(),
+//				"To verify user able to view the Workspace name changed from Previous to New when user edits the workspace Name.",
+//				"TC_MW_17", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_workspace_saved_message_as_Workspace_WSXXX_created_successfully(),
+//				"To verify user able to view the workspace saved message as Workspace WSXXX created successfully",
+//				"TC_MW_18", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_view_and_click_on_Content_tab(),
+//				"To verify user able view and click on Content tab.", "TC_MW_19", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_land_on_the_Content_page(),
+//				"To verify user able to land on the Content page.", "TC_MW_20", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Content_Folder_section(),
+//				"To verify user able to view the Content Folder section", "TC_MW_21", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Content_Category_i_button_next_to_the_label(),
+//				"To verify user able to view the Content Category i button next to the label", "TC_MW_22", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_and_click_on_the_Content_Category_dropdown(),
+//				"To verify user able to view and click on the Content Category dropdown", "TC_MW_24", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_error_message_as_Please_create_a_content_tag_if_user_tries_to_create_a_content_without_the_Content_Category(),
+//				"To verify user able to view error message as Please create a content tag if user tries to create a content without the Content Category",
+//				"TC_MW_25", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_the_Content_Category_dropdown(),
+//				"To verify user able to click on the Content Category dropdown", "TC_MW_26", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_user_able_to_view_and_click_on_Create_New_Content_Category_in_the_dropdown(),
+//				"To verify user able to view and click on + Create New Content Category in the dropdown", "TC_MW_27",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_New_Category_popup_with_Enter_Content_tag_Name_field_with_Cancel_and_Create_button(),
+//				"To verify user able to view the New Category popup with Enter Content tag Name field with Cancel and Create button",
+//				"TC_MW_28", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_the_category_name_in_the_field(),
+//				"To verify user able to enter the category name in the field.", "TC_MW_29", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_empty_validation_in_the_category_name_field(),
+//				"To verify user able to view the empty validation in the category name field", "TC_MW_30", context,
+//				test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_enter_50_character_limit_validation_in_the_category_name_field(),
+//				"To verify user able to enter 50 character limit validation in the category name field", "TC_MW_31",
+//				context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_enter_minimum_5_character_limit_validation_in_the_category_name_field(),
+//				"To verify user able to enter minimum 5 character limit validation in the category name field",
+//				"TC_MW_32", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_view_the_special_character_validation_in_the_category_name_field(),
+//				"To verify user able to view the special character validation in the category name field", "TC_MW_33",
+//				context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_view_the_validation_message_if_it_exceeds_20_category_for_a_workspace(),
+//				"To verify user able to add maximum 20 category for a workspace"
+//						+ "To verify user able to view the validation message if it exceeds 20 category for a workspace",
+//				"TC_MW_34/TC_MW_35", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_Create_button_should_be_in_disabled_mode_until_user_enters_the_Category_Name_Field(),
+//				"To verify user able to view the validation message if it exceeds 20 category for a workspace",
+//				"TC_MW_36", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_Create_button_should_be_enabled_mode_only_when_user_enters_the_Category_Name_Field(),
+//				"To verify Create button should be enabled mode only when user enters the Category Name Field.",
+//				"TC_MW_37", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_message_as_Category_name_already_exits_if_user_enters_the_duplicate_Category_Name_field(),
+//				"To verify user able to view the message as Category name already exits, if user enters the duplicate Category Name field.",
+//				"TC_MW_38", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Category_Tag_created_successfully_success_message_once_user_created_a_category(),
+//				"To verify user able to view the Category_Tag created successfully success message once user created a category",
+//				"TC_MW_39", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_By_Default_no_category_would_be_created_available_on_the_Content_Category_dropdown(),
+//				" To verify user able to view the Category_Tag created successfully success message once user created a category",
+//				"TC_MW_40", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_post_creation_of_the_first_category_user_would_be_able_to_add_the_content_and_create_a_new_category_from_the_dropdown(),
+//				"To verify post creation of the first category, user would be able to add the content and create a new category from the dropdown",
+//				"TC_MW_41/TC_MW_53", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_Categories_would_display_in_the_order_of_the_creation_in_the_dropdown(),
+//				"To verify Categories would display in the order of the creation in the dropdown", "TC_MW_42", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_created_Category_Name_is_displayed_in_the_dropdown(),
+//				"To verify created Category Name is displayed in the dropdown", "TC_MW_43", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_category_from_the_dropdown(),
+//				"To verify user able to choose the category from the dropdown", "TC_MW_44", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_category_from_the_dropdown(),
+//				"To verify user able to define and create the categories of the content", "TC_MW_45", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_uploaded_data_or_content_once_mapped_to_the_category_will_be_applied_to_selected_category_only(),
+//				"To verify uploaded data or content once mapped to the category will be applied to selected category only.",
+//				"TC_MW_46", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_only_one_category_for_the_workspace(),
+//				"To verify user able to choose only one category for the workspace", "TC_MW_47", context, test,
+//				softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_one_category_training_is_inprogress_user_not_able_to_create_a_another_category(),
+//				"To verify one category training is inprogress, user not able to create a another category", "TC_MW_48",
+//				context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_unable_to_edit_the_content_of_that_category_until_the_training_is_successful(),
+//				"To verify user unable to edit the content of that category until the training is successful.",
+//				"TC_MW_49", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_user_able_to_create_a_new_category_in_case_the_training_failed_on_content(),
+//				"To verify user able to create a new category in case the training failed on content."
+//						+ "To_verify_user_able_to_view_the_status_as_Failed_when_the_training_is_in_Failed_state"
+//						+ "To_verify_error_message_is_displayed_if_workspace_name_creation_is_failed",
+//				"TC_MW_50 / TC_MW_56/TC_MW_66", context, test, softAssert);
+//
+//		softAssert.assertAll();
+//	}
+//
+//	@Test(groups = { "Sanity",
+//			"Regression" }, priority = 2, description = "Validation of Test Case TC_MW_51 >> TC_MW_100")
+//	public void Generic_Workspace_Name_Field_Validations2(ITestContext context)
+//			throws InterruptedException, IOException, CsvException {
+//		test = extent.createTest("TC_MW_02 >> Validation of Test Case TC_MW_51 >> TC_MW_100");
+//		SoftAssert softAssert = new SoftAssert();
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained(),
+//				"To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained", "TC_MW_51", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_status_of_the_category_is_maintained_in_four_stages(),
+//				"To_verify_status_of_the_category_is_maintained_in_four_stages", "TC_MW_52", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed(),
+//				"To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed"
+//						+ "To_verify_user_able_to_view_the_status_as_Inprgress_when_the_training_is_in_progress",
+//				"TC_MW_54/TC_MW_55", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_status_as_Draft_If_there_is_a_category_created_but_no_content_is_uploaded_in_it_It_will_be_in_the_draft_status(),
+//				"To_verify_user_able_to_view_the_status_as_Draft_If_there_is_a_category_created_but_no_content_is_uploaded_in_it_It_will_be_in_the_draft_status",
+//				"TC_MW_57", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode(),
+//				"To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode", "TC_MW_57", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Edit_Content_button(),
+//				"To_verify_user_able_to_view_the_Edit_Content_button", "TC_MW_59", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_error_message_if_the_training_is_not_successful(),
+//				"To_verify_user_able_to_view_the_Edit_Content_button", "TC_MW_65", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_Content_Folder_Website_links_user_can_provide_the_website_links_in_the_section(),
+//				"To_verify_user_able_to_view_the_Content_Folder_Website_links_user_can_provide_the_website_links_in_the_section",
+//				"TC_MW_67", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_website_link_input_field_validates_the_entered_website_link_to_ensure_that_it_is_a_valid_URL_and_displays_an_error_message_as_The_entered_URL_is_invalid_Please_enter_a_valid_URL_if_the_input_is_invalid(),
+//				"To_verify_that_the_website_link_input_field_validates_the_entered_website_link_to_ensure_that_it_is_a_valid_URL_and_displays_an_error_message_as_The_entered_URL_is_invalid_Please_enter_a_valid_URL_if_the_input_is_invalid"
+//						+ "To_verify_that_the_website_link_input_field_displays_a_add_button",
+//				"TC_MW_68/TC_MW_69/TC_MW_104", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_that_the_website_link_input_field_allows_users_to_remove_the_link_once_entered(),
+//				"To_verify_that_the_website_link_input_field_allows_users_to_remove_the_link_once_entered", "TC_MW_70",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_website_link_input_field_is_optional_and_can_be_left_blank_if_the_user_does_not_want_to_add_a_website_link(),
+//				"To_verify_that_the_website_link_input_field_is_optional_and_can_be_left_blank_if_the_user_does_not_want_to_add_a_website_link",
+//				"TC_MW_71", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_website_link_input_field_does_not_allow_the_user_to_submit_the_form_or_save_the_data_until_a_valid_website_link_is_entered(),
+//				"To_verify_that_the_website_link_input_field_does_not_allow_the_user_to_submit_the_form_or_save_the_data_until_a_valid_website_link_is_entered",
+//				"TC_MW_72", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_website_link_input_field_correctly_saves_and_displays_the_entered_data_on_the_appropriate_page_once_it_is_added(),
+//				"To_verify_that_the_website_link_input_field_correctly_saves_and_displays_the_entered_data_on_the_appropriate_page_once_it_is_added"
+//						+ "To_verify_preview_of_the_urls_are_shown_after_adding_the_urls",
+//				"TC_MW_73/TC_MW_74", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_upload_20_links_and_exceeding_after_that_it_will_gives_the_error_message_as_Exceeded_maximum_URLs_allowed_Please_ensure_upto_20_URLs_are_provided(),
+//				"To_verify_user_able_to_upload_20_links_and_exceeding_after_that_it_will_gives_the_error_message_as_Exceeded_maximum_URLs_allowed_Please_ensure_upto_20_URLs_are_provided",
+//				"TC_MW_75", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_upload_unlimited_links_and_Product_restriction_only_20_URLs_at_one_time(),
+//				"To_verify_user_able_to_upload_unlimited_links_and_Product_restriction_only_20_URLs_at_one_time",
+//				"TC_MW_76", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_upload_multiple_links_with_semi_colon_seprate(),
+//				"To_verify_user_able_to_upload_multiple_links_with_semi_colon_seprate", "TC_MW_77", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_error_message_is_displayed_if_there_are_any_other_special_characters_apart_from_semicolon_provided_for_link_separation(),
+//				"To_verify_error_message_is_displayed_if_there_are_any_other_special_characters_apart_from_semicolon_provided_for_link_separation",
+//				"TC_MW_78", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_system_scrape_the_data_from_the_website_URLs(),
+//				"To_verify_system_scrape_the_data_from_the_website_URLs", "TC_MW_79", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_success_message_after_adding_the_urls(),
+//				"To_verify_user_able_to_view_the_success_message_after_adding_the_urls", "TC_MW_80", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_If_the_same_link_is_being_entered_by_the_user_System_will_accept_a_single_entry_of_the_respective_URL(),
+//				"To_verify_If_the_same_link_is_being_entered_by_the_user_System_will_accept_a_single_entry_of_the_respective_URL",
+//				"TC_MW_81", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_Save_Train_button_will_be_visible_once_Edit_Content_button_is_clicked(),
+//				"To_verify_Save_Train_button_will_be_visible_once_Edit_Content_button_is_clicked",
+//				"TC_MW_60/TC_MW_61/TC_MW_82", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_if_user_click_on_Save_Train_button_it_shows_the_success_message(),
+//				"To_verify_if_user_click_on_Save_Train_button_it_shows_the_success_message", "TC_MW_63/TC_MW_64",
+//				context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_not_able_to_navigate_to_other_tabs_while_website_url_training_is_inprogress(),
+//				"To_verify_user_not_able_to_navigate_to_other_tabs_while_website_url_training_is_inprogress",
+//				"TC_MW_82", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_click_on_Show_More_and_Show_Less_to_expand_and_collapse_to_see_the_uploaded_links(),
+//				"To_verify_user_able_to_click_on_Show_More_and_Show_Less_to_expand_and_collapse_to_see_the_uploaded_links",
+//				"TC_MW_83", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_downloaded_File_is_in_CSV_file_format(),
+//				"To_verify_user_able_to_download_the_csv_file_on_clicking_the_Download_URLs_links_in_the_page"
+//						+ "To_verify_to_confirm_that_a_download_dialog_or_notification_appears"
+//						+ "To_verify_downloaded_File_is_in_CSV_file_format",
+//				"TC_MW_84/TC_MW_845/TC_MW_86", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_that_the_CSV_file_contains_columns_with_relevant_headers(),
+//				"To_verify_that_the_CSV_file_contains_columns_with_relevant_headers", "TC_MW_87", context, test,
+//				softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_and_compare_the_URLs_in_the_downloaded_CSV_file_with_the_WebSite_URLs(),
+//				"To_verify_and_compare_the_URLs_in_the_downloaded_CSV_file_with_the_WebSite_URLs", "TC_MW_88", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_if_scarping_is_failed_it_should_not_show_the_download_urls(),
+//				"To_verify_if_scarping_is_failed_it_should_not_show_the_download_urls", "TC_MW_90", context, test,
+//				softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_when_scarpping_is_not_happened_then_appropriate_error_messages_are_displayed(),
+//				"To_verify_when_scarpping_is_not_happened_then_appropriate_error_messages_are_displayed"
+//						+ "To_verify_user_able_to_click_on_the_Add_button_to_add_the_links"
+//						+ "To_verify_user_able_to_view_the_error_message_if_the_url_is_not_able_to_added"
+//						+ "To_verify_user_able_to_view_the_Web_scraping_settings_accordion"
+//						+ "To_verify_user_able_to_click_on_the_Web_scraping_settings_accordion_to_expand_and_collapse_the_section",
+//				"TC_MW_90/TC_MW_91/TC_MW_92/TC_MW_93/TC_MW_94", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Max_Depth_of_Scraping_label(),
+//				"To_verify_user_able_to_view_the_Max_Depth_of_Scraping_label", "TC_MW_95", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_helper_text_message_on_hover_on_the_I_button_as_This_setting_determines_how_deep_into_a_websites_structure_the_scraper_will_explore_to_collect_data(),
+//				"To_verify_user_able_to_view_the_i_symbol_next_to_Max_Depth_of_Scraping_label"
+//						+ "To_verify_user_able_to_view_the_helper_text_message_on_hover_on_the_I_button_as_This_setting_determines_how_deep_into_a_websites_structure_the_scraper_will_explore_to_collect_data"
+//						+ "To verify user able to view the I button in the page label to prompt the helper text as The Web pages to be included or excluded from scrapping. URLs or String value of the path can be specified.",
+//				"TC_MW_96/TC_MW_97/TC_MW_105", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_the_functionality_of_the_Pages_feature_include_and_exclude_is_available_in_the_webscrapping(),
+//				"To verify the functionality of the Pages feature include and exclude is available in the webscrapping.",
+//				"TC_MW_106", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_values_as_Only_Provided_Page_Unlimited_Depth_Default_7_Pages_in_the_dropdown(),
+//				"To_verify_user_able_to_view_the_values_as_Only_Provided_Page_Unlimited_Depth_Default_7_Pages_in_the_dropdown",
+//				"TC_MW_98", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_choose_the_value_from_the_dropdown(),
+//				"To_verify_user_able_to_choose_the_value_from_the_dropdown", "TC_MW_99", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_Default_7_pages_this_option_will_be_selected_by_the_system(),
+//				"To_verify_Default_7_pages_this_option_will_be_selected_by_the_system", "TC_MW_100", context, test,
+//				softAssert);
+//
+//		softAssert.assertAll();
+//
+//	}
+//	
+//	@Test(groups = { "Sanity", "Regression" }, priority = 3, description = "Validation of Test Case TC_MW_101 >> ")
+//	public void Generic_Workspace_Name_Field_Validations3(ITestContext context)
+//			throws InterruptedException, IOException, CsvException {
+//		test = extent.createTest("TC_MW_03 >> Validation of Test Case TC_MW_101 >> ");
+//		SoftAssert softAssert = new SoftAssert();
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_web_scraping_successfully_scrape_data_from_all_pages_of_the_website(),
+//				"To_verify_web_scraping_successfully_scrape_data_from_all_pages_of_the_website", "TC_MW_101", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_scraping_only_the_starting_page_of_the_website_URL(),
+//				"To_verify_scraping_only_the_starting_page_of_the_website_URL"
+//						+ "To_verify_scraped_data_should_contain_information_only_from_the_initial_page_and_not_include_data_from_linked_pages",
+//				"TC_MW_102/TC_MW_103", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_on_the_Include_option_in_the_Pages_feature(),
+//				"To verify user able to enter on the Include option in the Pages feature.", "TC_MW_107", context, test,
+//				softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_provides_a_list_of_urls_to_include_http_wwww_examples_com_http_wwww_examples2_com_by_make_it_as_chip_by_using_the_enter_keys_in_keyborad(),
+//				"To verify user provides a list of urls to include, e.g.,http://wwww.examples.com,http://wwww.examples2.com by make it as chip by using the enter keys in keyborad",
+//				"TC_MW_108", context, test, softAssert);
+//		verifyAssertion(
+//				genericWorkspace.To_verify_specified_pages_page1_and_page2_should_be_included_in_the_scraping_process(),
+//				"To verify specified pages (page1 and page2) should be included in the scraping process.", "TC_MW_109",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_on_the_Exclude_option_in_the_Pages_feature(),
+//				"To verify user able to enter on the Exclude option in the Pages feature.", "TC_MW_110", context, test,
+//				softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_provides_a_list_of_String_to_include_exclude1_exclude2_by_making_it_as_chip_and_by_passing_Enter_keywoard(),
+//				"To verify user provides a list of String to include, e.g., \"exclude1\",\"exclude2\" by making it as chip and by passing Enter keywoard",
+//				"TC_MW_111", context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_provides_a_chip_by_enter_key_to_pass_list_of_urls_to_include_e_g_http_www_examples_com_http_wwww_examples2_com(),
+//				"To verify user provides a chip by enter key to pass list of urls to include, e.g., \"http://wwww.examples.com\"\"http://wwww.examples2.com\".",
+//				"TC_MW_112", context, test, softAssert);
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_specified_pages_exclude1_and_exclude2_should_be_excluded_from_the_scraping_process(),
+//				"To verify specified pages (exclude1 and exclude2) should be excluded from the scraping process.",
+//				"TC_MW_113", context, test, softAssert);
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_enter_on_both_Include_and_Exclude_options_in_the_Pages_feature(),
+//				"To verify user able to enter on both \"Include\" and \"Exclude\" options in the Pages feature.",
+//				"TC_MW_114", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_only_the_included_pages_included1_and_included2_should_be_present_in_the_scraping_results(),
+//				"TC_MW_115",
+//				"To verify only the included pages (included1 and included2) should be present in the scraping results.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_content_from_the_excluded_pages_excluded1_and_excluded2_is_not_present_in_the_scraping_results(),
+//				"TC_MW_116",
+//				"To verify content from the excluded pages (excluded1 and excluded2) is not present in the scraping results.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_leaves_the_inclusion_and_exclusion_fields_empty_as_its_not_mandatory_still_scrapping_should_happen(),
+//				"TC_MW_117",
+//				"To verify user leaves the inclusion and exclusion fields empty as its not mandatory still scrapping should happen.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_i_button_in_page_section_to_prompt_the_helper_text_as_The_Web_pages_to_be_included_or_excluded_from_scrapping_URLs_or_string_value_of_the_path_can_be_specified(),
+//				"TC_MW_118",
+//				"To verify user able to view the i button in page section to prompt the helper text as The Web pages to be included or excluded from scrapping URLs or String value of the path can be specified",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_validation_message_as_Same_URL_detected_in_Include_Exclude_Website_Links_if_the_provided_url_in_the_Include_page_is_same_as_in_the_add_Web_url_section(),
+//				"TC_MW_119",
+//				"To verify user able to view the validation message as Same URL detected in Include/Exclude/Website Links, if the provided url in the Include page is same as in the add Web url section.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_validation_message_displays_as_Same_URL_detected_in_Include_Exclude_Website_Links_when_include_and_exclude_option_shares_the_same_URL_Strings(),
+//				"TC_MW_120",
+//				"To verify validation message displays as Same URL detected in Include/Exclude/Website Links when include and exclude option shares the same URL / Strings",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_validation_message_as_Same_URL_detected_in_Include_Exclude_Website_Links_if_the_provided_url_in_the_Exclude_page_is_same_as_in_the_add_Web_url_section(),
+//				"TC_MW_121",
+//				"To verify user able to view the validation message as Same URL detected in Include/Exclude/Website Links , if the provided url in the Exclude page is same as in the add Web url section.",
+//				context, test, softAssert);
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_view_the_error_message_if_duplicate_urls_scenario_input_exclude_page(),
+//				"TC_MW_122",
+//				"To verify user able to view the error message if duplicate urls scenario /input / exclude page.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_error_message_when_the_user_enters_the_same_URL_in_the_Website_Link_Include_Exclude_section_and_clicks_on_Add_Button(),
+//				"TC_MW_123",
+//				"To verify user able to viewerror message whenthe userenters thesame URLin the Website Link/Include/Exclude section and clicks on Add Button.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_error_message_as_Same_URL_detected_in_Include_Exclude_Website_Links(),
+//				"TC_MW_124",
+//				"To verify user able to view the error message as Same URL detected in Include/Exclude/Website Links",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_enter_the_maximum_limit_of_50_pages_links_each_can_be_added_into_include_and_exclude(),
+//				"TC_MW_125/TC_MW_126",
+//				"To verify user able to enterthe maximumlimit of 50 pages/links eachcan beadded intoinclude and exclude"
+//						+ "The maximum limit of pages for Include/Exclude section is 10. Please review the section.",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_is_visible_on_the_appropriate_page_and_labeled_as_Files(),
+//				"TC_MW_127",
+//				"To verify that the file uploadcontent featureis visibleon theappropriate pageand labeled as\\\"Files\\\".",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_Files_label_and_i_button_with_helper_text_as_Please_upload_upto_20_files_in_specified_formats_for_training(),
+//				"TC_MW_128",
+//				"To verify that the \\\"Files\\\"label and\\\"i\\\" button with helper text as \\\"Please upload upto 20 files inspecified formats for training\\\"",
+//				context, test, softAssert);
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_allows_users_to_upload_files_of_appropriate_formats_such_as_PDFCSV_and_TXT_etc(),
+//				"TC_MW_129",
+//				"To verify that the file uploadcontent featureallows usersto uploadfiles ofappropriate formatssuch as.PDF,.CSV and.TXT etc.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_does_not_allow_users_to_upload_files_of_inappropriate_formats_such_as_EXE_BAT_Js_etc(),
+//				"TC_MW_130",
+//				"To verify that the file uploadcontent featuredoes notallow usersto uploadfiles ofinappropriate formatssuch as EXE,BAT,Js etc.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_section_will_have_a_watermark_text_as_Add_multiple_files_pdf_txt_csv_files_up_to_10_MB(),
+//				"TC_MW_131",
+//				"To verify that the file uploadsection willhave awatermark text as\"Add multiple files-.pdf,.txt,.csvfiles,up to 20 MB",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_has_a_maximum_file_size_limit_10MB_and_uploading_a_file_larger_than_the_limit_triggers_an_error_message_as_File_size_exceeding_maximum_limit_Please_upload_files_upto_10_MB(),
+//				"TC_MW_132",
+//				"To verify that the file upload content feature has a maximum file size limit(20MB), and uploading a file larger than the limit triggers an error message as File size exceeding maximum limit. Please upload files upto 20 MB.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_allows_multiple_files_to_be_uploaded_at_once_with_Limit_upto_20_files_of_supported_combination(),
+//				"TC_MW_133",
+//				"To verify that the file upload content feature allows multiple files to be uploaded at once with Limit upto 20 files of supported combination",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_allows_users_to_cancel_the_upload_if_he_wants_to_remove_the_file(),
+//				"TC_MW_134",
+//				"To verify that the file upload content feature allows users to cancel the upload if he wants to remove the file.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_file_upload_content_feature_correctly_saves_and_displays_the_content_from_an_uploaded_file_on_the_appropriate_page_once_it_is_validated_and_approved(),
+//				"TC_MW_135",
+//				"To verify that the file upload content feature correctly saves and displays the content from an uploaded file on the appropriate page once it is validated and approved.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_upload_20_files_with_combination_of_csv_txt_pdf_and_it_should_error_message_after_20_files_as_Maximum_file_upload_limit_of_20_is_exceeded(),
+//				"TC_MW_136",
+//				"To verify user able to upload 20 files with combination of csv txt pdf and it should error message after 20 files as Maximum file upload limit of 20 is exceeded",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_user_able_to_view_the_upload_file_in_the_Show_More_and_Show_Less_to_expand_and_collapse_to_view_the_uploaded_file(),
+//				"TC_MW_138",
+//				"To verify user able to view the upload file in the Show More and Show Less to expand and collapse to view the uploaded file",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_validation_of_file_name_with_70_characters_is_allows_and_exceed_should_show_message_as_Maximum_file_name_of_70_character_exceeded(),
+//				"TC_MW_139",
+//				"To verify validation of file name with 70 characters is allows and exceed should show message as Maximum file name of 70 character exceeded.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_click_on_Download_CSV_Sample_link(), "TC_MW_141",
+//				"To verify user able to click on Download CSV Sample link", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_success_message_on_click_on_the_link(),
+//				"TC_MW_142", "To verify user able to view the success message on click on the link", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_that_the_text_input_box_field_is_empty_and_ready_for_user_input(),
+//				"TC_MW_143", "To verify that the text input box field is empty and ready for user input.", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_enter_valid_text_data_into_the_input_box(),
+//				"TC_MW_144/TC_MW_145",
+//				"To verify user able to enter valid text data into the input box"
+//						+ "To verify that the entered text is correctly displayed and saved in the application without any modification.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_clear_text_input_box_field(), "TC_MW_146",
+//				"To verify user able to clear text input box field.", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_application_either_displays_an_error_message_indicating_the_text_exceeds_the_maximum_length_with_message_as_Maximum_characters_exceeded_Please_ensure_the_text_is_within_15000_characters(),
+//				"TC_MW_148",
+//				"To verify that the application either displays an error message indicating the text exceeds the maximum length with message as Maximum characters exceeded.Please ensure the text is within 15000 characters",
+//				context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace
+//						.To_verify_user_able_to_enter_special_characters_symbols_or_numbers_into_the_input_box(),
+//				"TC_MW_149", "To verify user able to enter special characters, symbols, or numbers into the input box",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace
+//				.To_verify_that_the_application_accepts_the_input_and_displays_saves_it_correctly_without_any_modification(),
+//				"TC_MW_150/TC_MW_151",
+//				"To verify that the application accepts the input and displays/saves it correctly without any modification."
+//						+ "To verify user able to input the text as lowercase letters, uppercase letters, numbers, special characters, and whitespace.",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_if_the_content_training_failed_Content_data_is_discarded(),
+//				"TC_MW_152", "To verify if the content training failed.Content data is discarded", context, test,
+//				softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_only_the_created_category_is_displayed(), "TC_MW_153",
+//				"To verify only the created category is displayed.", context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_can_edit_the_failed_workspace_and_update_the_training_data(),
+//				"TC_MW_154", "To verify user can edit the failed workspace and update the training data.", context,
+//				test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_retrain_the_content_again(), "TC_MW_155",
+//				"To verify user able to retrain the content again", context, test, softAssert);
+//
+//		verifyAssertion(
+//				genericWorkspace.To_verify_user_unable_to_toggle_between_other_tab_when_training_is_in_progress(),
+//				"TC_MW_156/TC_MW_157",
+//				"To verify user unable to toggle between other tab when training is in progress"
+//						+ "To_verify_user_able_to_view_the_message_as_You_have_unsaved_changes_Would_you_like_to_continue_with_Yes__No",
+//				context, test, softAssert);
+//
+//		verifyAssertion(genericWorkspace.To_verify_user_able_to_view_the_Success_message_on_Save_Train(), "TC_MW_158",
+//				"To verify user able to view the Success message on Save&Train", context, test, softAssert);
+//
+//		softAssert.assertAll();
+//
+//	}
+
+}

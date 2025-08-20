@@ -97,7 +97,6 @@ public class LoginPage extends BasePage {
 
 		String env = Configuration.getInstance().getProperty("Env");
 		logger.info("Loaded Env: '{}'", env);
-
 		if ("Prod".equalsIgnoreCase(env != null ? env.trim() : "")) {
 			logger.info("Environment is Prod — selecting organization...");
 			selectOrganisation();
@@ -105,7 +104,7 @@ public class LoginPage extends BasePage {
 			logger.info("Environment is not Prod. Skipping organization selection.");
 		}
 
-		changingProject(Configuration.getInstance().getProperty("Project"));
+		changingProject(Configuration.getInstance().getProperty("projectname"));
 		page.waitForLoadState();
 		logger.info("Login process completed");
 		page.waitForTimeout(5000);

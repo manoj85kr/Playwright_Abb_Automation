@@ -1,0 +1,736 @@
+package com.automation.tests;
+
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
+import org.testng.ITestContext;
+import org.testng.ITestResult;
+import org.testng.asserts.SoftAssert;
+import java.io.IOException;
+import java.lang.reflect.Method;
+
+import com.automation.pages.CommerceWorkspacePage;
+import com.automation.pages.GenericWorkspacePage;
+import com.automation.utils.TestLogger;
+import com.opencsv.exceptions.CsvException;
+import com.automation.utils.ScreenshotUtil;
+
+public class CommerceWorkspaceTest extends BaseTest {
+
+	private CommerceWorkspacePage commerceWorkspace;
+
+	@BeforeMethod
+	public void setUp(Method method) {
+		TestLogger.testStart(method.getName());
+		commerceWorkspace = new CommerceWorkspacePage(driver);
+		softAssert = new SoftAssert();
+	}
+
+	@AfterMethod
+	public void tearDown(ITestResult result) {
+		if (result.getStatus() == ITestResult.FAILURE || softAssert != null) { // Check for soft assertion failures
+			ScreenshotUtil.captureScreenshotOnFailure(driver, result.getName());
+			TestLogger.error("Test failed: " + result.getName(), result.getThrowable());
+		}
+		TestLogger.testEnd(result.getName(), result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "FAILED");
+	}
+
+	@Test(priority = 1, groups = { "Sanity",
+			"Regression" }, description = "TC_MW_01 / TC_MW_02: Verify AI Menu Visibility")
+	public void TC_MW_01_02_VerifyAIMenu(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_01 / TC_MW_02: Verify AI Menu Visibility");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_View_Click_AI_Menu_in_the_left_side_of_the_pane(),
+				"To verify user able to View & Click AI Menu in the left side of the pane"
+						+ "To verify user able to view AI page is loaded.",
+				"TC_MW_01 / TC_MW_02", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 2, description = "TC_MW_333: Verify Header Message")
+	public void TC_MW_333_VerifyHeaderMessage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_333: Verify Header Message");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Create_your_own_AI_powered_workflows_and_take_full_control_of_your_chatbot_responses_by_easily_integrating_with_your_data_sources_message_in_the_header(),
+				"To verify user able to view the Create your own AI powered workflows and take full control of your chatbot responses by easily integrating with your data sources. message in the header.",
+				"TC_MW_333", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 3, description = "TC_MW_335: Verify Create Workspace Button")
+	public void TC_MW_335_VerifyCreateWorkspaceButton(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_335: Verify Create Workspace Button");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_view_click_Create_Workspace_button(),
+				"To verify user able to view & click Create Workspace button", "TC_MW_335", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 4, description = "TC_MW_336: Verify Template Selection Prompt")
+	public void TC_MW_336_VerifyTemplatePrompt(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_336: Verify Template Selection Prompt");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Select_a_template_or_start_from_scratch_prompt_with_Start_from_Scratch_Commerce_option(),
+				"To verify user able to view the \"Select a template or start from scratch prompt with Start from Scratch & Commerce option.",
+				"TC_MW_336", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 5, description = "TC_MW_337: Verify Selecting Commerce Option")
+	public void TC_MW_337_VerifySelectCommerceOption(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_337: Verify Selecting Commerce Option");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_select_the_commerce_option(),
+				"To verify user able to select the Commerce option.", "TC_MW_337", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 6, description = "TC_MW_338: Verify Workspace Creation")
+	public void TC_MW_338_VerifyWorkspaceCreation(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_338: Verify Workspace Creation");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_create_a_workspace_with_default_workspace_Name(),
+				"To verify user able to view the message as Commerce_01 created successfully", "TC_MW_338", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 7, description = "TC_MW_339: Verify Domain Below Workspace")
+	public void TC_MW_339_VerifyDomainBelowWorkspace(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_339: Verify Domain Below Workspace");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_view_the_Domain_below_the_Commerce_Workspace_Name(),
+				"To verify user able to view the Domain below the Commerce Workspace Name.", "TC_MW_339", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 8, description = "TC_MW_339: Verify Max Character Limit for Workspace Name")
+	public void TC_MW_339_VerifyMaxCharacterLimit(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_339: Verify Max Character Limit for Workspace Name");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_enter_the_maximum_character_count_for_the_workspace_will_be_30_characters_limit(),
+				"To verify user able to view the Domain below the Commerce Workspace Name.", "TC_MW_339", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 9, description = "TC_MW_339: Verify Duplicate Workspace Name Message")
+	public void TC_MW_339_VerifyDuplicateWorkspaceName(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_339: Verify Duplicate Workspace Name Message");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Duplicate_Workspace_name_please_add_another_name_if_he_tries_a_duplicate_name(),
+				"To_verify_user_able_to_view_the_Duplicate_Workspace_name_please_add_another_name_if_he_tries_a_duplicate_name",
+				"TC_MW_339", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 10, description = "TC_MW_339: Verify Workspace Name Change")
+	public void TC_MW_339_VerifyWorkspaceNameChange(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_339: Verify Workspace Name Change");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Workspace_name_changed_from_Previous_to_New_when_user_edits_the_workspace_Name(),
+				"To_verify_user_able_to_view_the_Workspace_name_changed_from_Previous_to_New_when_user_edits_the_workspace_Name",
+				"TC_MW_339", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 11, description = "TC_MW_339: Verify Workspace Save Message")
+	public void TC_MW_339_VerifyWorkspaceSaveMessage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_339: Verify Workspace Save Message");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_workspace_saved_message_as_Workspace_WSXXX_created_successfully(),
+				"To_verify_user_able_to_view_the_workspace_saved_message_as_Workspace_WSXXX_created_successfully",
+				"TC_MW_339", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(priority = 12, description = "TC_MW_340–344: Verify Content Tab")
+	public void TC_MW_340_344_VerifyContentTab(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_340–344: Verify Content Tab and Helper Texts");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_view_and_click_on_Content_tab(),
+				"To verify user able view and click on Content tab."
+						+ "To verify user able to land on the Content page."
+						+ "To verify user able to view the Content Folder section"
+						+ "To verify user able to view the Content Category >> i button next to the label"
+						+ "To verify user able to view the helper text on i button as Select a mandatory Category to organize content. Your custom-created categories link directly to uploaded content, enabling efficient filtering and mapping of FAQs.",
+				"TC_MW_340/TC_MW_341/TC_MW_342/TC_MW_343/TC_MW_344", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 13, description = "TC_MW_345 - Verify Content Category dropdown visibility and click")
+	public void TC_MW_345_VerifyContentCategoryDropdown(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_345 - Verify Content Category dropdown visibility and click");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_view_and_click_on_the_Content_Category_dropdown(),
+				"To verify user able to view and click on the Content Category dropdown", "TC_MW_345", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 14, description = "TC_MW_346 - Error message when content created without category")
+	public void TC_MW_346_VerifyErrorWithoutContentCategory(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_346 - Error message when content created without category");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_error_message_as_Please_create_a_content_tag_if_user_tries_to_create_a_content_without_the_Content_Category(),
+				"To verify user able to view error message as Please create a content tag if user tries to create a content without the Content Category",
+				"TC_MW_346", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 15, description = "TC_MW_347/348 - Dropdown click and create new option")
+	public void TC_MW_347_348_VerifyDropdownAndCreateOption(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_347/348 - Dropdown click and create new option");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_click_on_the_Content_Category_dropdown(),
+				"To verify user able to click on the Content Category dropdown"
+						+ "To verify user able to view and click on + Create New Content Category in the dropdown",
+				"TC_MW_347/TC_MW_348", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 16, description = "TC_MW_349 to TC_MW_354 - New Category popup validations")
+	public void TC_MW_349_354_VerifyNewCategoryPopupValidations(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_349-354 - New Category popup validations");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_New_Category_popup_with_Enter_Content_tag_Name_field_with_Cancel_and_Create_button(),
+				"To verify user able to view the New Category popup with Enter Content tag Name field with Cancel and Create button."
+						+ "To verify user able to enter the category name in the field."
+						+ "To verify user able to view the empty validation in the category name field"
+						+ "To verify user able to enter 50 character limit validation in the category name field"
+						+ "To verify user able to enter minimum 5 character limit validation in the category name field"
+						+ "To verify user able to view the special character validation in the category name field",
+				"TC_MW_349/TC_MW_350/TC_MW_351/TC_MW_352/TC_MW_353/TC_MW_354", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 17, description = "TC_MW_355/356 - Max 20 categories validation")
+	public void TC_MW_355_356_VerifyMax20CategoryLimit(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_355/356 - Max 20 categories validation");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_add_maximum_20_category_for_a_workspace(),
+				"To verify user able to add maximum 20 category for a workspace"
+						+ "To verify user able to view the validation message if it exceeds 20 category for a workspace",
+				"TC_MW_355/TC_MW_356", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 18, description = "TC_MW_357/358 - Create button enable/disable logic")
+	public void TC_MW_357_358_VerifyCreateButtonBehavior(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_357/358 - Create button enable/disable logic");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_Create_button_should_be_in_disabled_mode_until_user_enters_the_Category_Name_Field(),
+				"To verify Create button should be in disabled mode until user enters the Category Name Field."
+						+ "To verify Create button should be enabled mode only when user enters the Category Name Field.",
+				"TC_MW_357/TC_MW_358", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 19, description = "TC_MW_359 - Duplicate category name validation")
+	public void TC_MW_359_VerifyDuplicateCategoryNameValidation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_359 - Duplicate category name validation");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_message_as_Category_name_already_exits_if_user_enters_the_duplicate_Category_Name_field(),
+				"To verify user able to view the message as Category name already exits, if user enters the duplicate Category Name field.",
+				"TC_MW_359", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 20, description = "TC_MW_360 - Success message after category creation")
+	public void TC_MW_360_VerifyCategoryCreatedSuccessMessage(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_360 - Success message after category creation");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Category_Tag_created_successfully_success_message_once_user_created_a_category(),
+				"To verify user able to view the Category_Tag created successfully success message once user created a category",
+				"TC_MW_360", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 21, description = "TC_MW_361 - No category by default")
+	public void TC_MW_361_VerifyNoCategoryByDefault(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_361 - No category by default");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_By_Default_no_category_would_be_created_available_on_the_Content_Category_dropdown(),
+				"To verify By Default, no category would be created/available on the Content Category dropdown",
+				"TC_MW_361", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 22, description = "TC_MW_362 - Add content after creating category")
+	public void TC_MW_362_VerifyAddContentAfterCategoryCreation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_362 - Add content after creating category");
+		verifyAssertion(commerceWorkspace
+				.To_verify_post_creation_of_the_first_category_user_would_be_able_to_add_the_content_and_create_a_new_category_from_the_dropdown(),
+				"To verify post creation of the first category, user would be able to add the content and create a new category from the dropdown",
+				"TC_MW_362", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 23, description = "TC_MW_363/364 - Order of category dropdown")
+	public void TC_MW_363_364_VerifyCategoryOrderInDropdown(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_363/364 - Order of category dropdown");
+		verifyAssertion(
+				commerceWorkspace.To_verify_Categories_would_display_in_the_order_of_the_creation_in_the_dropdown(),
+				"To verify Categories would display in the order of the creation in the dropdown"
+						+ "To verify created Category Name is displayed in the dropdown.",
+				"TC_MW_363/TC_MW_364", context, test, softAssert);
+		softAssert.assertAll();
+	}
+	
+	@Test(groups = { "Sanity", "Regression" }, priority = 24, description = "TC_MW_365 - Choose category from dropdown")
+	public void TC_MW_365_VerifyChooseCategoryFromDropdown(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_365 - Choose category from dropdown");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_choose_the_category_from_the_dropdown(),
+				"To verify user able to choose the category from the dropdown", "TC_MW_365", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 25, description = "TC_MW_366 - Define and create categories")
+	public void TC_MW_366_VerifyDefineAndCreateCategories(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_366 - Define and create categories");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_define_and_create_the_categories_of_the_content(),
+				"To verify user able to define and create the categories of the content", "TC_MW_366", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 26, description = "TC_MW_367/368 - Content mapped to selected category only")
+	public void TC_MW_367_368_VerifyContentMappingToCategory(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_367/368 - Content mapped to selected category only");
+		verifyAssertion(commerceWorkspace
+				.To_verify_uploaded_data_or_content_once_mapped_to_the_category_will_be_applied_to_selected_category_only(),
+				"To verify uploaded data or content once mapped to the category will be applied to selected category only."
+						+ "To verify user able to choose only one category for the workspace",
+				"TC_MW_367/TC_MW_368", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 27, description = "TC_MW_369/370 - Restriction while training is in progress")
+	public void TC_MW_369_370_VerifyRestrictionDuringTraining(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_369/370 - Restriction while training is in progress");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_one_category_training_is_inprogress_user_not_able_to_create_a_another_category(),
+				"To verify one category training is inprogress, user not able to create a another category"
+						+ "To_verify_user_unable_to_edit_the_content_of_that_category_until_the_training_is_successful",
+				"TC_MW_369/TC_MW_370", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 28, description = "TC_MW_371 - Create new category if training failed")
+	public void TC_MW_371_VerifyCreateNewCategoryOnFailure(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_371 - Create new category if training failed");
+		verifyAssertion(
+				commerceWorkspace.To_verify_user_able_to_create_a_new_category_in_case_the_training_failed_on_content(),
+				"To verify user able to create a new category in case the training failed on content.", "TC_MW_371",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 29, description = "TC_MW_372 - Edit and train failed category")
+	public void TC_MW_372_VerifyEditFailedCategory(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_372 - Edit and train failed category");
+		verifyAssertion(
+				commerceWorkspace.To_verify_failed_category_can_be_added_edited_and_later_can_be_saved_and_trained(),
+				"To verify failed category can be added/edited and later can be saved and trained.", "TC_MW_372",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 30, description = "TC_MW_373/374 - Category status stages")
+	public void TC_MW_373_374_VerifyCategoryStatusStages(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_373/374 - Category status stages");
+		verifyAssertion(commerceWorkspace.To_verify_status_of_the_category_is_maintained_in_four_stages(),
+				"To_verify_status_of_the_category_is_maintained_in_four_stages"
+						+ "To_verify_user_able_to_view_the_status_as_Ready_when_the_training_is_successfull",
+				"TC_MW_373/TC_MW_374", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 31, description = "TC_MW_375 - Only Ready workspaces in JB")
+	public void TC_MW_375_VerifyOnlyReadyWorkspacesInJB(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_375 - Only Ready workspaces in JB");
+		verifyAssertion(commerceWorkspace.To_verify_in_JB_only_the_Ready_state_workspace_will_be_displayed(),
+				"To verify in JB only the Ready state workspace will be displayed", "TC_MW_375", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 32, description = "TC_MW_376 - In progress status visibility")
+	public void TC_MW_376_VerifyInProgressStatus(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_376 - In progress status visibility");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_user_able_to_view_the_status_as_Inprgress_when_the_training_is_in_progress(),
+				"To verify user able to view the status as Inprgress when the training is in progress", "TC_MW_376",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 33, description = "TC_MW_377 - Failed status visibility")
+	public void TC_MW_377_VerifyFailedStatus(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_377 - Failed status visibility");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_user_able_to_view_the_status_as_Failed_when_the_training_is_in_Failed_state(),
+				"To verify user able to view the status as Failed when the training is in Failed state", "TC_MW_377",
+				context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 34, description = "TC_MW_378 - Draft status for empty category")
+	public void TC_MW_378_VerifyDraftStatusForEmptyCategory(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_378 - Draft status for empty category");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_status_as_Draft_If_there_is_a_category_created_but_no_content_is_uploaded_in_it_It_will_be_in_the_draft_status(),
+				"To verify user able to view the status as Draft If there is a category created but no content is uploaded in it. It will be in the draft status.",
+				"TC_MW_378", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 35, description = "TC_MW_379 - Read-only view in content tab")
+	public void TC_MW_379_VerifyReadOnlyContentTabView(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_379 - Read-only view in content tab");
+		verifyAssertion(
+				commerceWorkspace.To_verify_user_able_to_view_uploaded_data_in_the_content_tab_in_read_only_mode(),
+				"To verify user able to view uploaded data in the content tab in read only mode", "TC_MW_379", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity",
+			"Regression" }, priority = 36, description = "TC_MW_380/397 - Product search and Q&A intents")
+	public void TC_MW_380_397_VerifyProductSearchAndQAIntents(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_380/397 - Product search and Q&A intents");
+		verifyAssertion(commerceWorkspace
+				.To_verify_Product_search_and_QA_intent_will_be_created_by_default_when_user_upload_the_file_and_completes_the_training_in_the_content_section(),
+				"To verify Product search and Q&A intent will be created by default, when user upload the file and completes the training in the content section",
+				"TC_MW_380/TC_MW_397", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 37)
+	public void TC_MW_381_ViewUploadedCatalogueFile(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_381 - View uploaded catalogue file");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_user_able_to_view_the_uploaded_catalogue_file_and_uploaded_data_in_read_only_page(),
+				"To verify user able to view the uploaded catalogue file and uploaded data in read only page",
+				"TC_MW_381", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 38)
+	public void TC_MW_382_to_TC_MW_384_CatalogFieldDisplayedByDefault(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_382/383/384 - Catalog field default display");
+		verifyAssertion(commerceWorkspace
+				.To_verify_Catalog_field_display_by_default_in_the_first_category_created_in_the_Content_Tab_for_the_Commerce_Workspace(),
+				"To verify Catalog field display by default in the first category created in the Content Tab for the Commerce Workspace",
+				"TC_MW_382/TC_MW_383/TC_MW_384", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 39)
+	public void TC_MW_385_SaveAndTrainModalDisplay(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_385 - Save and Train modal display");
+		verifyAssertion(commerceWorkspace.To_verify_user_click_on_Save__Train_button_and_system_would_display_a_modal(),
+				"To verify user click on Save & Train button, and system would display a modal", "TC_MW_385", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 40)
+	public void TC_MW_386_VerifyProceedCancelModalMessage(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_386 - Modal message with Proceed and Cancel");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_modal_message_Catalog_upload_is_only_associated_to_one_category_Subsequent_catalog_uploads_for_the_same_category_are_only_permitted_with_Proceed_and_Cancel_button(),
+				"To verify user able to view the modal message Catalog upload is only associated to one category. Subsequent catalog uploads for the same category are only permitted with Proceed and Cancel button",
+				"TC_MW_386", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 41)
+	public void TC_MW_387_ProceedButtonTrainsCategory(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_387 - Proceed trains category");
+		verifyAssertion(commerceWorkspace
+				.To_verify_on_clicking_on_Proceed_button_the_content_category_with_the_catalog_would_be_trained(),
+				"To verify on clicking on “Proceed” button the content category with the catalog would be trained",
+				"TC_MW_387", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 42)
+	public void TC_MW_388_CancelReturnsToContentPage(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_388 - Cancel returns to content page");
+		verifyAssertion(commerceWorkspace
+				.To_verify_on_clicking_on_Cancel_user_will_be_taken_back_to_the_same_content_page_with_all_the_content_added(),
+				"To verify on clicking on “Cancel” user will be taken back to the same content page with all the content added.",
+				"TC_MW_388", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 43)
+	public void TC_MW_389_CannotCreateNewCategoryWhileTraining(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_389 - Restrict new category creation during training");
+		verifyAssertion(commerceWorkspace
+				.To_verify_while_catalog_associated_content_categorys_training_is_in_progress_user_unable_to_create_a_new_category(),
+				"To verify while catalog associated content category’s training is in progress, user unable to create a new category",
+				"TC_MW_389", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 44)
+	public void TC_MW_390_CreateCategoryOnlyIfStatusReady(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_390 - New category creation only if status is ready");
+		verifyAssertion(commerceWorkspace.To_verify_new_category_can_be_created_only_if_status_should_be_in_ready(),
+				"To verify new category can be created only if status should be in ready.", "TC_MW_390", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 45)
+	public void TC_MW_391_EditButtonDisabledUntilReady(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_391 - Edit content button disabled until ready");
+		verifyAssertion(commerceWorkspace
+				.To_verify_Edit_content_button_should_be_in_diabled_until_workspace_status_is_ready_state_Until_it_will_be_read_only_mode(),
+				"To verify Edit content button should be in disabled until workspace status is ready state. Until it will be read only mode.",
+				"TC_MW_391", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 46)
+	public void TC_MW_392_SwitchTabsWhileReadyState(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_392 - Switch to Intent/Entity/Teach tabs in ready state");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_can_switch_to_other_tabs_Intent_Entity_Teach_and_perform_the_respective_action_while_in_ready_state(),
+				"To verify user can switch to other tabs (Intent/Entity/Teach) and perform the respective action while in ready state.",
+				"TC_MW_392", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 47)
+	public void TC_MW_393_CannotCreateCategoryWithCatalogIfFailedExists(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_393 - Prevent new catalog category if failed one exists");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_will_not_be_able_to_create_a_new_category_with_catalog_when_already_a_category_with_catalog_is_in_failed_state(),
+				"To verify user will not be able to create a new category with catalog when already a category with catalog is in failed state.",
+				"TC_MW_393", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 48)
+	public void TC_MW_394_EditFailedCategoryAndRetrain(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_394 - Edit and retrain failed state category");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_can_able_to_edit_and_update_the_failed_state_category_with_catalog_to_retrain_again(),
+				"To verify user can able to edit and update the failed state category with catalog to retrain again.",
+				"TC_MW_394", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 49)
+	public void TC_MW_398_ProductCatalogMandatoryMessage(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_398 - Mandatory product catalog message");
+		verifyAssertion(commerceWorkspace
+				.To_verify_Product_catalogue_is_mandatory_message_should_be_displayed_on_click_save_and_train_button_if_there_is_no_catalog_file_is_uploaded_in_the_Commerce_Workspace_for_the_first_time(),
+				"To verify Product catalogue is mandatory message should be displayed on click save and train button, if there is no catalog file is uploaded in the Commerce Workspace for the first time.",
+				"TC_MW_398", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 50)
+	public void TC_MW_399_SuccessMessageAfterTraining(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_399 - Success message after content training");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_success_message_as_Content_data_trained_successfully_Created_and_trained_a_Product_Search_QA_Intent_Please_review_it_or_skip_to_go_back_to_the_Content_section_with_Review_Intent_and_Skip_button(),
+				"To verify user able to view the success message as Content data trained successfully. Created and trained a Product Search, Q&A Intent. Please review it or skip to go back to the Content section with Review Intent and Skip button.",
+				"TC_MW_399", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 51)
+	public void TC_MW_400_Verify_Review_Intent_Navigation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_400 - Verify Review Intent Navigation");
+		verifyAssertion(
+				commerceWorkspace.To_verify_if_user_clicks_on_Review_Intent_it_navigatest_to_the_Intent_Screen(),
+				"To verify if user clicks on Review Intent it navigatest to the Intent Screen", "TC_MW_400", context,
+				test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 52)
+	public void TC_MW_401_Verify_Skip_Button_Navigates_To_Content(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_401 - Verify Skip Button Navigates To Content");
+		verifyAssertion(commerceWorkspace.To_verify_user_clicks_on_the_skip_button_it_navigates_to_Content_screen(),
+				"To verify user clicks on the skip button it navigates to Content screen", "TC_MW_401", context, test,
+				softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 53)
+	public void TC_MW_402_Verify_Edit_Commerce_Category(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_402 - Verify Edit Commerce Category");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_Edit_the_commerce_of_Category(),
+				"To verify user able to Edit the commerce of Category", "TC_MW_402", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 54)
+	public void TC_MW_403_Verify_Update_Commerce_Catalogue_File(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_403 - Verify Update Commerce Catalogue File");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_update_the_commerce_catalogue_file(),
+				"To verify user able to update the commerce catalogue file"
+						+ "To verify user able to update the links, files in a particular category"
+						+ "To verify user able to view the Save & Train and Cancel button"
+						+ "To verify user able to click on Save & Train button",
+				"TC_MW_403/TC_MW_404/TC_MW_406/TC_MW_408", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 57)
+	public void TC_MW_407_Verify_Click_Cancel_Button(ITestContext context) throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_407 - Verify Click Cancel Button");
+		verifyAssertion(commerceWorkspace.To_verify_user_able_to_click_on_Cancel_button(),
+				"To verify user able to click on Cancel button", "TC_MW_407", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 59)
+	public void TC_MW_409_Verify_Edit_Disabled_During_Training(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_409 - Verify Edit Disabled During Training");
+		verifyAssertion(commerceWorkspace
+				.To_verify_once_user_update_category_training_is_in_progress_other_edit_and_update_of_category_will_not_happen(),
+				"To verify once user update category training is in progress, other edit and update of category will not happen",
+				"TC_MW_409", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 60)
+	public void TC_MW_410_Verify_Catalogue_Upload_And_Train(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_410 - Verify Catalogue Upload and Train");
+		verifyAssertion(
+				commerceWorkspace
+						.To_verify_user_able_to_upload_the_catalogue_file_and_trains_the_workspace_successfully(),
+				"To verify user able to upload the catalogue file and trains the workspace successfully"
+						+ "To verify user able to view the pre-created Intent Product Search & QnA",
+				"TC_MW_410/TC_MW_411", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 62)
+	public void TC_MW_412_Verify_View_Intent_Entity_Post_Training(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_412 - Verify View Intent and Entity Post Training");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_Intent_and_Entity_associated_to_Product_Search_QnA_on_successfully_training_of_catalog_data(),
+				"To verify user able to view the Intent and Entity associated to Product Search & QnA on successfully training of catalog data.",
+				"TC_MW_412", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 63)
+	public void TC_MW_413_Verify_Duplicate_Intent_Not_Allowed(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_413 - Verify Duplicate Intent Not Allowed");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_unable_to_create_a_Duplicate_Intent_name_wont_be_allowed_with_pre_created_Intent(),
+				"To verify user unable to create a Duplicate Intent name won’t be allowed with pre created Intent"
+						+ "To_verify_user_able_to_view_the_error_message_if_trying_to_create_a_FAQ_or_Product_Search_QA_Intent"
+						+ "To_verifty_user_able_to_view_the_error_message_as_Product_Search_QA_is_a_systemgenerated_intent_post_successfully_training_of_content_in_the_Content_Tab",
+				"TC_MW_413/TC_MW_414/TC_MW_416", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 66)
+	public void TC_MW_417_Verify_Default_Entity_Creation_Post_Train(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_417 - Verify Default Entity Creation After Train");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_able_to_view_the_price_range_tags_and_product_category_will_be_by_default_created_if_the_user_adds_any_catalog_and_trains(),
+				"To verify user able to view the price_range, tags and product_category will be by default created if the user adds any catalog and trains"
+						+ "To_verify_user_If_the_content_has_been_uploaded_by_the_user_and_the_Intent_is_created_its_Global_Entity_associated_with_the_Intents_also_will_be_created_and_trained",
+				"TC_MW_417/TC_MW_419", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 67)
+	public void TC_MW_418_Verify_Restricted_Entity_Creation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_418 - Verify Restricted Entity Creation");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_unable_to_create_a_entities_with_price_range_and_product_categorytags_named_entities(),
+				"To verify user unable to create a entities with price_range and product_category,tags named entities",
+				"TC_MW_418", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 69)
+	public void TC_MW_420_Verify_Duplicate_Entity_Name_Not_Allowed(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_420 - Verify Duplicate Entity Name Not Allowed");
+		verifyAssertion(commerceWorkspace
+				.To_Verify_duplicate_Entity_name_wont_be_allowed_along_with_the_Entity_that_got_created_along_with_the_global_entities_created_with_Product_search_QA_Intent(),
+				"To Verify duplicate Entity name won’t be allowed along with the Entity that got created along with the global entities created with Product search, Q&A Intent.",
+				"TC_MW_420", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 70)
+	public void TC_MW_421_Verify_ProductCategory_Entity_Not_Associable(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_421 - Verify Product Category Entity Not Associable");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_wont_be_allowed_to_associate_the_product_category_and_price_range_entity_with_any_other_Intent(),
+				"To verify user won’t be allowed to associate the product_category and price_range entity with any other Intent",
+				"TC_MW_421", context, test, softAssert);
+		softAssert.assertAll();
+	}
+
+	@Test(groups = { "Sanity", "Regression" }, priority = 71)
+	public void TC_MW_423_Verify_Error_On_PriceCategory_Entity_Creation(ITestContext context)
+			throws InterruptedException, IOException {
+		test = extent.createTest("TC_MW_423 - Verify Error on Price Range/Product Category Entity Creation");
+		verifyAssertion(commerceWorkspace
+				.To_verify_user_wont_be_allowed_to_associate_the_product_category_and_price_range_entity_with_any_other_Intent(),
+				"To verify system shows error message if the user is trying to create a price_range or product_category entity."
+						+ "To_verify_user_able_to_view_the_error_message_Entity_Name_is_a_systemgenerated_intent_post_successfully_training_of_content_in_the_Content_Tab",
+				"TC_MW_423/TC_MW_424", context, test, softAssert);
+		softAssert.assertAll();
+	}
+}
