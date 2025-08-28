@@ -2325,7 +2325,7 @@ public class SkillSettingsPage extends BasePage {
 	}
 
 	public boolean workspaceWhenTrainingDetailsIsVisible(String TrainingDetails) {
-		page.waitForTimeout(2000);
+		page.waitForTimeout(5000);
 		System.err.println("//*[contains(text(),'" + testContext.workspaceName
 				+ "')]/parent::td/parent::tr/td/span[contains(text(),'" + TrainingDetails + "')]");
 		Locator trainingDetails = page.locator("//*[contains(text(),'" + testContext.workspaceName

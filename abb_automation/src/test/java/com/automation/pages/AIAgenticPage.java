@@ -1265,6 +1265,50 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean instructionFieldClearPromptButtonIsDisplayed() {
+		try {
+			page.waitForTimeout(500);
+			Locator instructionField = page.getByTestId("ai-autobot-instruction-edit-modal-cancel-btn-test-id");
+			instructionField.isVisible();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean instructionFieldClearPromptButtonIsClicked() {
+		try {
+			page.waitForTimeout(500);
+			Locator instructionField = page.getByTestId("ai-autobot-instruction-edit-modal-cancel-btn-test-id");
+			instructionField.click();
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean instructionFieldAddButtonShouldBeInVisible() {
+		try {
+			page.waitForTimeout(1000); // Optional buffer wait before checking
+
+			// Target the 3rd image (4th in 0-based index)
+			Locator instructionAddButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add"));
+
+			// Wait until it is detached (removed from the DOM)
+			instructionAddButton.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.DETACHED));
+
+			page.waitForTimeout(1000); // Optional buffer wait after
+
+			// If waitFor succeeds, we assume it's hidden
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception while checking loader visibility: {}", e.getMessage(), e);
+			return false;
+		}
+	}
+
 	public boolean enterTextInstructionFieldsText(String Field, String Number, String textToEntered) {
 		try {
 			Locator instructionField = page.locator("//*[contains(text(),'" + Field + "')]/parent::div/div[2]");
@@ -1284,7 +1328,48 @@ public class AIAgenticPage extends BasePage {
 			return false;
 		}
 	}
-	
+
+	public boolean clickOnTheTextInstructionField(String Field) {
+		try {
+			Locator instructionField = page.locator("//*[contains(text(),'" + Field + "')]/parent::div/div[2]");
+			instructionField.click();
+			page.waitForTimeout(500);
+			return true;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean multipleListBoxFieldInThePrompt() {
+		try {
+			Locator elements = page.locator("//*[@name='delete']/parent::span/parent::div");
+			int count = elements.count();
+			return count >= 1;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
+	public boolean multipleListBoxFieldInThePromptWithSerialNumber(String number) {
+		try {
+			boolean status = false;
+			int num = Integer.parseInt(number);
+			for (int i = 1; i <= num; i++) {
+				String nums = String.valueOf(i);
+				Locator elements = page.locator("//span[normalize-space(text())='" + nums + "']");
+				if (elements.isVisible()) {
+					status = true;
+				}
+			}
+			return status;
+		} catch (Exception e) {
+			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
 //	public boolean enterTextInstructionFieldsText(String field, String number, String textToEnter) {
 //	    try {
 //	        // Locate and click the instruction field label

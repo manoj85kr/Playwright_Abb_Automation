@@ -1,4 +1,4 @@
-@ai_admin @automated @skill_knowledge_selection_commerce @skill_knowledge_selection
+@ai_admin @automated @skill_knowledge_selection_commerce @skill_knowledge_selection @regression
 Feature: Skill knowledge selection Management
   Feature for managing Skill knowledge selection functionality in AI Admin Console
   

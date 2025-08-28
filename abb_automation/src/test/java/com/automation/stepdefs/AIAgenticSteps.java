@@ -419,17 +419,52 @@ public class AIAgenticSteps {
 		Assert.assertTrue(result, "Text Entered In The Instruction Field");
 	}
 
+	@And("Instruction field add button button is invisible")
+	public void instructionFieldAddPromptButtonIsInvisible() {
+		boolean result = agenticPage.instructionFieldAddButtonShouldBeInVisible();
+		Assert.assertTrue(result, "add button should be invisible");
+	}
+
+	@And("Instruction field clear prompt button is displayed")
+	public void instructionFieldClearPromptButtonIsDisplayed() {
+		boolean result = agenticPage.instructionFieldClearPromptButtonIsDisplayed();
+		Assert.assertTrue(result, "Clear Prompt Button is displayed");
+	}
+
+	@And("Instruction field clear prompt button is clicked")
+	public void instructionFieldAddPromptButtonIsClicked() {
+		boolean result = agenticPage.instructionFieldClearPromptButtonIsClicked();
+		Assert.assertTrue(result, "Clear Prompt Button is Clicked");
+	}
+
 	@And("text entered in the {string} Text Instruction field of {string} with character as {string}")
 	public void enterTextInToolTextInstructionFields(String Fields, String Number, String generatedTextNumber) {
 		boolean result = agenticPage.enterTextInstructionFieldsText(Fields, Number, generatedTextNumber);
 		Assert.assertTrue(result, "Text Entered In The Instruction Fields");
 	}
 
+	@And("click on instruction fields of {string}")
+	public void observethetextboxinthefieldhasmultipletextbox(String fieldName) {
+		boolean result = agenticPage.clickOnTheTextInstructionField(fieldName);
+		Assert.assertTrue(result, "instruction fields is clicked");
+	}
+
+	@And("observe the text box in the field has multiple text box")
+	public void observethetextboxinthefieldhasmultipletextbox() {
+		boolean result = agenticPage.multipleListBoxFieldInThePrompt();
+		Assert.assertTrue(result, "Multiple Text Box In The Instruction Fields");
+	}
+
+	@Then("User should be able to view the serial number for the saved instructions count as {string}")
+	public void viewTheSerialNumberForTheSavedInstructionsRulesCount(String number) {
+		boolean result = agenticPage.multipleListBoxFieldInThePromptWithSerialNumber(number);
+		Assert.assertTrue(result, "Serial Count in Instruction Fields should be displayed");
+	}
+
 	@And("error text message should be displayed as {string}")
 	public void errorTextMessageShouldBeDisplayed(String text) {
 		boolean result = agenticPage.errorTextMessageShouldBeDisplayed(text);
 		Assert.assertTrue(result, "Error Text is Displayed In The Instruction Field");
-
 	}
 
 	@Then("I should see a list of available tools as {string}")
