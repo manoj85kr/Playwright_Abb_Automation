@@ -109,6 +109,68 @@ public class LoginPage extends BasePage {
 		logger.info("Login process completed");
 		page.waitForTimeout(5000);
 	}
+	
+	/**
+	 * Login with the given username and password.
+	 * 
+	 * @param username The username to use
+	 * @param password The password to use
+	 * @throws IOException          If there is an I/O error
+	 * @throws TranscoderException  If there is a transcoder error
+	 * @throws AsposeOCRException   If there is an OCR error
+	 * @throws InterruptedException If the thread is interrupted
+	 */
+	public void loginMod(String username, String password,String project)
+			throws IOException, TranscoderException, AsposeOCRException, InterruptedException {
+		logger.info("Starting login process for user: {}", username);
+		navigateToLoginPage();
+		int retryCount = 0;
+		boolean isCaptchaError = false;
+		do {
+			logger.info("Login attempt: {}", retryCount + 1);
+			loginActivate(username, password);
+			// Wait for either the dashboard (success) or captcha error (failure)
+			try {
+				page.waitForSelector("//span[@id='error-element-captcha']",
+						new Page.WaitForSelectorOptions().setTimeout(5000));
+			} catch (Exception e) {
+				logger.warn("Timeout waiting for dashboard or captcha error: {}", e.getMessage());
+			}
+			// Check for CAPTCHA error
+			isCaptchaError = page.locator("//span[@id='error-element-captcha']").isVisible();
+			if (isCaptchaError) {
+				logger.info("CAPTCHA error detected, retrying login attempt: {}", retryCount + 1);
+				page.waitForTimeout(2000);
+				// If CAPTCHA error persists, try to solve it again
+				if (isCaptchaVisible()) {
+					logger.info("Attempting to solve CAPTCHA again");
+					solveCaptcha();
+				}
+			}
+			retryCount++;
+		} while (isCaptchaError && retryCount < 10);
+
+		if (isCaptchaError) {
+			logger.error("CAPTCHA error persists after {} retries", retryCount);
+			throw new RuntimeException("Failed to login due to persistent CAPTCHA errors");
+		} else {
+			logger.info("Login successful after {} attempts", retryCount);
+		}
+
+		String env = Configuration.getInstance().getProperty("Env");
+		logger.info("Loaded Env: '{}'", env);
+		if ("Prod".equalsIgnoreCase(env != null ? env.trim() : "")) {
+			logger.info("Environment is Prod — selecting organization...");
+			selectOrganisation();
+		} else {
+			logger.info("Environment is not Prod. Skipping organization selection.");
+		}
+
+		changingProject(project);
+		page.waitForLoadState();
+		logger.info("Login process completed");
+		page.waitForTimeout(5000);
+	}
 
 	public void loginActivate(String email, String password)
 			throws InterruptedException, TranscoderException, IOException, AsposeOCRException {

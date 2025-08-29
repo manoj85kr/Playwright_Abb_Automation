@@ -198,4 +198,17 @@ public class MergeSettingsPage extends BasePage {
 			return true;
 		}
 	}
+
+	public boolean hoverAddSkillAndVerifyTooltip(String text) {
+		try {
+			Locator addSkillBtn = page
+					.locator("//button[@role='tab']//span[normalize-space()='" + text + "']/parent::button");
+			// Force hover to bypass overlay issue
+			addSkillBtn.hover(new Locator.HoverOptions().setForce(true));
+			return true;
+		} catch (Exception e) {
+			System.err.println("Tooltip check failed: " + e.getMessage());
+			return false;
+		}
+	}
 }

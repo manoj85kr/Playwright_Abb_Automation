@@ -1352,6 +1352,54 @@ public class AIAgenticPage extends BasePage {
 		}
 	}
 
+	public boolean clickOnDeleteIconInListBoxFieldInThePrompt() {
+	    try {
+	        Locator deleteButtons = page.locator("//*[@name='delete']");
+	        int count = deleteButtons.count();
+	        logger.info("Found delete buttons: " + count);
+
+	        while (count > 1) {
+	            // Always pick the first visible delete button
+	            Locator firstDeleteButton = deleteButtons.first();
+	            
+	            // Ensure it’s visible before clicking
+	            firstDeleteButton.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+	            firstDeleteButton.scrollIntoViewIfNeeded();
+	            firstDeleteButton.click();
+
+	            // Recalculate after click (DOM may have changed)
+	            count = deleteButtons.count();
+	            logger.info("Remaining delete buttons: " + count);
+	        }
+
+	        // When only 1 left, stop
+	        return true;
+
+	    } catch (Exception e) {
+	        logger.error("Exception in clicking delete icons: " + e.getMessage(), e);
+	        return false;
+	    }
+	}
+	
+//	public boolean clickOnDeleteIconInListBoxFieldInThePrompt() {
+//		try {
+//			Locator elements = page.locator("//*[@name='delete']");
+//			int count = elements.count();
+//			if (count >= 1) {
+//				for (int i = 1; i <= count; i++) {
+//					page.locator("(//*[@name='delete'])[" + i + "]").click();
+//					if (elements.count() == 1) {
+//						break;
+//					}
+//				}
+//			}
+//			return true;
+//		} catch (Exception e) {
+//			logger.error("Exception in entering the Text: " + e.getMessage(), e);
+//			return false;
+//		}
+//	}
+
 	public boolean multipleListBoxFieldInThePromptWithSerialNumber(String number) {
 		try {
 			boolean status = false;

@@ -517,7 +517,7 @@ Feature: Skills Management
   Scenario: Test skill editing functionality @skill_edit @tc_ai_agent_226 @tc_ai_agent_227 @tc_ai_agent_228 @tc_ai_agent_229 @tc_ai_agent_230 @tc_ai_agent_231 @tc_ai_agent_232
    Given I click on the "Add Skill" button
     When I enter "Travel Assistant" in the "Name" Field
-    Then it should accept the character with Agent name Field
+    Then Minimum 25 characters are required
     When I enter "Your smart travel companion for seamless trip planning and exploration. Get personalized itineraries, real-time updates, booking assistance, local recommendations, packing lists, and more—all in one place. Whether you’re traveling for work or adventure, the Travel Assistant makes every journey easier and more enjoyable." in the "Description" Field
     Then it should accept the character with Agent name Field
     And I click on the "Base Template (Optional)" dropdown

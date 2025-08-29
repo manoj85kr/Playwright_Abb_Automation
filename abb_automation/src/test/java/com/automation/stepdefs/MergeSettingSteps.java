@@ -84,5 +84,14 @@ public class MergeSettingSteps {
 		boolean result = mergeSettingsPage.exactValueOfButtonIsNotVisible(text);
 		Assert.assertTrue(result, "button is not be visible");
 	}
+	
+	@And("on Hovering the {string}")
+	public void on_hovering_the_text(String text) {
+		boolean result = mergeSettingsPage.hoverAddSkillAndVerifyTooltip(text);
+		Assert.assertTrue(result, "hovering is success");
+	}
+	
+	
+	
 
 }

@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.automation.config.Configuration;
 import com.automation.locators.Generic_Workspace_Locators;
 import com.automation.locators.generic_Workspace_Creation_Logic_Locators;
 import com.automation.utils.Console_8_0_Config;
@@ -469,6 +470,37 @@ public class genericWorkspaceCreationLogicPage extends BasePage {
 			page.waitForTimeout(2000);
 			page.locator("#layout_content_container_id").getByRole(AriaRole.BUTTON)
 					.filter(new Locator.FilterOptions().setHasText(Pattern.compile("^$"))).click();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean projectSelection(String project) {
+		try {
+			page.waitForTimeout(2000);
+			projectSelect(project);
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean clickOnTheBotStudioMenu() {
+		try {
+		    page.getByTestId("sidebar-menu-item-BOTS").locator("svg").click();
+			return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean clickOnTheAIAdminMenu() {
+		try {
+			page.getByTestId("sidebar-menu-item-BOTS").locator("div").nth(1).click();
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();

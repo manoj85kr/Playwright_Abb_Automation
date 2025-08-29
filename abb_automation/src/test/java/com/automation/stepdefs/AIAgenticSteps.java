@@ -454,6 +454,12 @@ public class AIAgenticSteps {
 		boolean result = agenticPage.multipleListBoxFieldInThePrompt();
 		Assert.assertTrue(result, "Multiple Text Box In The Instruction Fields");
 	}
+	
+	@And("click on the delete button in the text box in the field has multiple text box")
+	public void clickonthedeletebuttontextboxinthefieldhasmultipletextbox() {
+		boolean result = agenticPage.clickOnDeleteIconInListBoxFieldInThePrompt();
+		Assert.assertTrue(result, "Click on the Delete button in the Multiple Text Box In The Instruction Fields");
+	}
 
 	@Then("User should be able to view the serial number for the saved instructions count as {string}")
 	public void viewTheSerialNumberForTheSavedInstructionsRulesCount(String number) {

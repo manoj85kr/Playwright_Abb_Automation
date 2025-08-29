@@ -63,6 +63,13 @@ public class genericWorkspaceCreationLogicSteps {
 				Configuration.getInstance().getProperty("passWord"));
 	}
 
+	@Given("the user is logged into the application and project as {string}")
+	public void the_user_is_logged_into_the_application_and_project(String project) throws Exception {
+		loginPage.navigateToLoginPage();
+		loginPage.loginMod(Configuration.getInstance().getProperty("userName"),
+				Configuration.getInstance().getProperty("passWord"), project);
+	}
+
 	@When("the user clicks on the create workspace button")
 	public void the_user_clicks_on_the_create_workspace_button() throws Exception {
 		boolean result = genericWorkspacePageCreationLogicPage.clicksOnTheCreateWorkspaceButton();
@@ -134,4 +141,22 @@ public class genericWorkspaceCreationLogicSteps {
 		boolean result = genericWorkspacePageCreationLogicPage.UnSavedConfirmationPopUpCloseButton();
 		Assert.assertTrue(result, "UnSaved Confirmation Popup Close Button is Clicked");
 	}
+
+	@And("user able to change the project as {string}")
+	public void user_able_to_change_the_project(String project) {
+		boolean result = genericWorkspacePageCreationLogicPage.projectSelection(project);
+		Assert.assertTrue(result, "user able to change the project");
+	}
+
+	@And("user able to click on the Bot Studio menu")
+	public void user_able_to_click_on_the_bot_studio() {
+		boolean result = genericWorkspacePageCreationLogicPage.clickOnTheBotStudioMenu();
+		Assert.assertTrue(result, "user able to select the bot studio");
+	}
+
+	@And("user able to click on the AI Admin menu")
+	public void user_able_to_click_on_the_AI_Admin_Menu() {
+		boolean result = genericWorkspacePageCreationLogicPage.clickOnTheAIAdminMenu();
+	}
+
 }

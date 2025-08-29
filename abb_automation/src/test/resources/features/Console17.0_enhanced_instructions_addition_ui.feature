@@ -44,8 +44,8 @@ Feature: Enhanced Instructions Addition UI Management
 		And verify user view the "Overview" as text in the Personality page
     And I am on the "Skills" sub tab
 
-  @tc_Enhanced @Instructions_Addition_UI_01 @Instructions_Addition_UI_02 @Instructions_Addition_UI_03 @Instructions_Addition_UI_04 @Instructions_Addition_UI_05 @Instructions_Addition_UI_06 @Instructions_Addition_UI_07 @Instructions_Addition_UI_08 @Instructions_Addition_UI_09 @Instructions_Addition_UI_10 @Instructions_Addition_UI_11 @Instructions_Addition_UI_12 @Instructions_Addition_UI_13 @regression @functional
-  Scenario: To verify user able to view the Text box is appearing to add prompt in the skills page @tc_Enhanced @Instructions_Addition_UI_01 @Instructions_Addition_UI_02 @Instructions_Addition_UI_03 @Instructions_Addition_UI_04 @Instructions_Addition_UI_05 @Instructions_Addition_UI_06 @Instructions_Addition_UI_07 @Instructions_Addition_UI_08 @Instructions_Addition_UI_09 @Instructions_Addition_UI_10 @Instructions_Addition_UI_11 @Instructions_Addition_UI_12 @Instructions_Addition_UI_12 @Instructions_Addition_UI_13 @regression @functional
+  @tc_Enhanced @Instructions_Addition_UI_01 @Instructions_Addition_UI_02 @Instructions_Addition_UI_03 @Instructions_Addition_UI_04 @Instructions_Addition_UI_05 @Instructions_Addition_UI_06 @Instructions_Addition_UI_07 @Instructions_Addition_UI_08 @Instructions_Addition_UI_09 @Instructions_Addition_UI_10 @Instructions_Addition_UI_11 @Instructions_Addition_UI_12 @Instructions_Addition_UI_13  @Instructions_Addition_UI_43 @Instructions_Addition_UI_45 @Instructions_Addition_UI_47 @Instructions_Addition_UI_48 @regression @functional
+  Scenario: To verify user able to view the Text box is appearing to add prompt in the skills page @tc_Enhanced @Instructions_Addition_UI_01 @Instructions_Addition_UI_02 @Instructions_Addition_UI_03 @Instructions_Addition_UI_04 @Instructions_Addition_UI_05 @Instructions_Addition_UI_06 @Instructions_Addition_UI_07 @Instructions_Addition_UI_08 @Instructions_Addition_UI_09 @Instructions_Addition_UI_10 @Instructions_Addition_UI_11 @Instructions_Addition_UI_12 @Instructions_Addition_UI_13  @Instructions_Addition_UI_43 @Instructions_Addition_UI_45 @Instructions_Addition_UI_47 @Instructions_Addition_UI_48 @regression @functional
     User can add prompt in a single para or multiple text box depending upon the data type returned for the instruction fields (string or list). Ex Skill Objective is returned as a string and Engagement rules as list.
     Given I click on the "Add Skill" button 
     When I enter "Assistant" in the "Name" Field
@@ -111,6 +111,7 @@ Feature: Enhanced Instructions Addition UI Management
 		And I observe the "Add new tool or view existing in Tools tab." text is displayed
 		When I observe the "Skip" button
 		And I click on the "Skip" button
+		Then the user should be able to logout the application
 		
 	@tc_Enhanced @Instructions_Addition_UI_14 @Instructions_Addition_UI_15 @Instructions_Addition_UI_16 @Instructions_Addition_UI_17 @Instructions_Addition_UI_18 @Instructions_Addition_UI_19 @tc_Enhanced @Instructions_Addition_UI_20 @regression @functional
   Scenario: To verify user able to view the +Add button in the List type text box @tc_Enhanced @Instructions_Addition_UI_14 @Instructions_Addition_UI_15 @Instructions_Addition_UI_16 @Instructions_Addition_UI_17 @Instructions_Addition_UI_18 @Instructions_Addition_UI_19 @tc_Enhanced_Instructions_Addition_UI_20 @regression @functional
@@ -236,9 +237,10 @@ Feature: Enhanced Instructions Addition UI Management
 		And I observe the "Add new tool or view existing in Tools tab." text is displayed
 		When I observe the "Skip" button
 		And I click on the "Skip" button
+		Then the user should be able to logout the application
 		
-	@Instructions_Addition_UI_20 @Instructions_Addition_UI_21 @Instructions_Addition_UI_22 @Instructions_Addition_UI_23 @Instructions_Addition_UI_24 @regression @functional
-  Scenario: To verify user able to add more than 10 rows @Instructions_Addition_UI_20 @Instructions_Addition_UI_21 @Instructions_Addition_UI_22 @Instructions_Addition_UI_23 @Instructions_Addition_UI_24 @regression @functional
+	@Instructions_Addition_UI_20 @Instructions_Addition_UI_21 @Instructions_Addition_UI_22 @Instructions_Addition_UI_23 @Instructions_Addition_UI_24 @Instructions_Addition_UI_25 @regression @functional
+  Scenario: To verify user able to add more than 10 rows @Instructions_Addition_UI_20 @Instructions_Addition_UI_21 @Instructions_Addition_UI_22 @Instructions_Addition_UI_23 @Instructions_Addition_UI_24 @Instructions_Addition_UI_25 @regression @functional
     Given I click on the "Add Skill" button 
     When I enter "Travel Assistant" in the "Name" Field
     Then it should accept the character with Agent name Field
@@ -406,430 +408,166 @@ Feature: Enhanced Instructions Addition UI Management
 		And I observe the "Add new tool or view existing in Tools tab." text is displayed
 		When I observe the "Skip" button
 		And I click on the "Skip" button
+		Then the user should be able to logout the application
 
-  #@tc_Enhanced Instructions Addition UI_25 @regression @functional
-  #Scenario: To verify user able to click on the Clear prompts button
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #Then User should be able to click on the Clear prompts button
-#
-  #@tc_Enhanced Instructions Addition UI_26 @regression @functional
-  #Scenario: To verify user able to view the Data is cleared when click on the clear prompts
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #Then User should be able to view the Data is cleared when click on the clear prompts
-#
-  #@tc_Enhanced Instructions Addition UI_27 @regression @functional
-  #Scenario: To verify user unable to save the prompt if the content is empty
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #Then User should not be able to save the prompt if the content is empty
-#
-  #@tc_Enhanced Instructions Addition UI_28 @regression @functional
-  #Scenario: To verify user able to enter the content in the text box
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #And Enter the context in the text box
-    #Then User able to enter the content in the text box
-#
-  #@tc_Enhanced Instructions Addition UI_29 @regression @functional
-  #Scenario: To verify user should not be able to add more than 5000 character limit
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #And Enter the context in the text box
-    #Then User should not be able to able to add more than 5000 character limit
-#
-  #@tc_Enhanced Instructions Addition UI_30 @regression @functional
-  #Scenario: To verify user able to view the error message as Max 5000 Character limit is exceeded if exceeds the character limit
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Observe the Save and Clear prompts
-    #And Click on Clear prompts
-    #And Enter the context in the text box
-    #Then User should be able to view the error message as Max 5000 Character limit is exceeded if exceeds the character limit
-#
-  #@tc_Enhanced Instructions Addition UI_31 @regression @functional
-  #Scenario: To verify user able to view the Save and +Add button is in disabled status if the error message is appears
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save & Add button
-    #Then User should be able to view the Save and +Add button is in disabled status if the error message is appears
-#
-  #@tc_Enhanced Instructions Addition UI_32 @regression @functional
-  #Scenario: To verify user able to view the X icon on the Modal
-    #X icon to close the modal
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save & Add button
-    #And X icon on the modal
-    #Then User should be able to view the X icon on the Modal
-#
-  #@tc_Enhanced Instructions Addition UI_33 @regression @functional
-  #Scenario: To verify user able to click on the X button
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save & Add button
-    #And Click on X icon on the modal
-    #Then User should be able to click on the X button
-#
-  #@tc_Enhanced Instructions Addition UI_34 @regression @functional
-  #Scenario: To verify user able to close the prompt on click
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save & Add button
-    #And Click on X icon on the modal
-    #Then User should be able to close the prompt on click
-#
-  #@tc_Enhanced Instructions Addition UI_35 @regression @functional
-  #Scenario: To verify New / returning user able to view the Clear Prompt will be active if any content is present in the text box
-    #Clear Prompt
-#For New & Returning User: It will always be active if any text content is present. Will become inactive if all the content is removed
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Clear prompt
-    #Then New / returning user able to view the Clear Prompt will be active if any content is present in the text box
-#
-  #@tc_Enhanced Instructions Addition UI_36 @regression @functional
-  #Scenario: To verify user able to click on the Clear Prompt to clear the data.
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Click the Clear prompt
-    #Then User should be able to click on the Clear Prompt to clear the data.
-#
-  #@tc_Enhanced Instructions Addition UI_37 @regression @functional
-  #Scenario: To verify user able to view the Clear Prompt button is disabled status when there is no data
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Clear prompt
-    #Then User should be able to view the Clear Prompt button is disabled status when there is no data
-#
-  #@tc_Enhanced Instructions Addition UI_38 @regression @functional
-  #Scenario: To verify once the data is entered, again Clear propmt will be active
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Clear prompt
-    #Then once the data is entered, again Clear propmt will be active
-#
-  #@tc_Enhanced Instructions Addition UI_39 @regression @functional
-  #Scenario: To verify New / returning user able to view the Save Button will be disabled.
-    #Save Button:
-#For new & Returning user: It will be in disabled stated if user didn’t make any change. Will become enabled when user starts editing
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save button
-    #Then New / returning user able to view the Save Button will be disabled.
-#
-  #@tc_Enhanced Instructions Addition UI_40 @regression @functional
-  #Scenario: To verify user able to view the Save Button will be active once any changes / updates are done in the text box
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Observe the Save button
-    #Then User should be able to view the Save Button will be active once any changes / updates are done in the text box
-#
-  #@tc_Enhanced Instructions Addition UI_41 @regression @functional
-  #Scenario: To verify user able to click on the save button
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Click the Save button
-    #Then User should be able to click on the save button
-#
-  #@tc_Enhanced Instructions Addition UI_42 @regression @functional
-  #Scenario: To verify data is saved properly
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And CLick on the +Add button
-    #And Observe the New Text box
-    #And Enter the context in the text box
-    #And Click the Save button
-    #And Observe the saved data
-    #Then data is saved properly
-#
-  #@tc_Enhanced Instructions Addition UI_43 @regression @functional
-  #Scenario: To verify user able to add text box when data type returned is list
-    #Acceptance Ceriteria:
-#User should be able to add or delete text box when data type returned is list
-#User can not add or delete text box when data type returned is string
-#skill instructions in the skill creation screen should be visible along with the serial number
-#Max 10 rows can be added in a single text box without scroll
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #Then User should be able to add text box when data type returned is list
-#
-  #@tc_Enhanced Instructions Addition UI_44 @regression @functional
-  #Scenario: To verify user able to delete text box when data type returned is list
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #Then User should be able to delete text box when data type returned is list
-#
-  #@tc_Enhanced Instructions Addition UI_45 @regression @functional
-  #Scenario: To verify user not able to add text box when data type returned is String
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #Then User should be able to add text box when data type returned is String
-#
-  #@tc_Enhanced Instructions Addition UI_46 @regression @functional
-  #Scenario: To verify user not able to delete text box when data type returned is String
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #Then User should be able to delete text box when data type returned is String
-#
-  #@tc_Enhanced Instructions Addition UI_47 @regression @functional
-  #Scenario: To verify user able to view skill instructions in the skill creation screen should be visible along with the serial number
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #Then User should be able to view skill instructions in the skill creation screen should be visible along with the serial number
-#
-  #@tc_Enhanced Instructions Addition UI_48 @regression @functional
-  #Scenario: To verify user able to add Max 10 rows  in a single text box without scroll
-    #Given I am logged into the AI Admin interface
-    #When Login to the Admin Console
-    #And Navigate to AI admin
-    #And Click on the Commerce Create Workspace
-    #And Create Intent / Content in the Workspace
-    #And Navigate to the AI agent
-    #And Create the Personality Tab
-    #And Create the Skills
-    #And Click on the Generate Instructions
-    #And Click on the engagement rules box
-    #And Click on Add button
-    #Then User should be able to add Max 10 rows  in a single text box without scroll
+@tc_Enhanced @Instructions_Addition_UI_25 @tc_Enhanced @Instructions_Addition_UI_26 @tc_Enhanced @Instructions_Addition_UI_27 @tc_Enhanced @Instructions_Addition_UI_28 @tc_Enhanced @Instructions_Addition_UI_29 @tc_Enhanced @Instructions_Addition_UI_30 @Instructions_Addition_UI_31 @regression @functional
+ Scenario: To verify user able to click on the Clear prompts button @tc_Enhanced @Instructions_Addition_UI_25 @tc_Enhanced @Instructions_Addition_UI_26 @tc_Enhanced @Instructions_Addition_UI_27 @tc_Enhanced @Instructions_Addition_UI_28 @tc_Enhanced @Instructions_Addition_UI_29 @tc_Enhanced @Instructions_Addition_UI_30 @Instructions_Addition_UI_31 @regression @functional
+  Given I click on the "Add Skill" button 
+    When I enter "Assistant" in the "Name" Field
+    Then it should accept the character with Agent name Field
+    When I enter "Your smart travel companion for seamless trip planning and exploration. Get personalized itineraries, real-time updates, booking assistance, local recommendations, packing lists, and more—all in one place. Whether you’re traveling for work or adventure, the Travel Assistant makes every journey easier and more enjoyable." in the "Description" Field
+    Then it should accept the character with Agent name Field
+    And I click on the "Base Template (Optional)" dropdown
+    And I click on the "Travel Assistant Agent" text
+    And I click on the "Select Intent" dropdown
+    And I click on the "Flight_Booking" text
+		And I click on the "Clear" button
+		And I click on the "Select Intent" dropdown
+    And I click on the "mobile_recharge" text    
+    When I observe the "Generate Generate Instructions" button
+		And I click on the "Generate Generate Instructions" button
+  	And "Engagement Rules" Instruction field is clicked
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "1" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "2" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "3" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "4" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "5" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "6" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "7" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "8" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "9" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "10" with character count as "10000"
+  	And I click on the "Save" button
+  	And error text message should be displayed as "Maximum 100000 characters limit exceeded"
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "10"
+  	And I click on the "Add" button
+  	And I click on the "Save" button
+  	And error text message should be displayed as "Minimum 25 characters are required"
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "25"
+  	And I click on the "Add" button
+  	And I click on the "Save" button
+  	Then it should accept the character with Agent name Field	
+  	Then the user should be able to logout the application
 
+  @tc_Enhanced_Instructions_Addition_UI_32 @tc_Enhanced_Instructions_Addition_UI_33 @tc_Enhanced_Instructions_Addition_UI_34 @tc_Enhanced_Instructions_Addition_UI_35 @tc_Enhanced_Instructions_Addition_UI_36 @tc_Enhanced_Instructions_Addition_UI_37 @tc_Enhanced_Instructions_Addition_UI_38 @regression @functional
+  Scenario: To verify user able to view the X icon on the Modal @tc_Enhanced_Instructions_Addition_UI_32 @tc_Enhanced_Instructions_Addition_UI_33 @tc_Enhanced_Instructions_Addition_UI_34 @tc_Enhanced_Instructions_Addition_UI_35 @tc_Enhanced_Instructions_Addition_UI_36 @tc_Enhanced_Instructions_Addition_UI_37 @tc_Enhanced_Instructions_Addition_UI_38 @regression @functional
+    X icon to close the modal
+   Given I click on the "Add Skill" button 
+    When I enter "Assistant" in the "Name" Field
+    Then it should accept the character with Agent name Field
+    When I enter "Your smart travel companion for seamless trip planning and exploration. Get personalized itineraries, real-time updates, booking assistance, local recommendations, packing lists, and more—all in one place. Whether you’re traveling for work or adventure, the Travel Assistant makes every journey easier and more enjoyable." in the "Description" Field
+    Then it should accept the character with Agent name Field
+    And I click on the "Base Template (Optional)" dropdown
+    And I click on the "Travel Assistant Agent" text
+    And I click on the "Select Intent" dropdown
+    And I click on the "Flight_Booking" text
+		And I click on the "Clear" button
+		And I click on the "Select Intent" dropdown
+    And I click on the "mobile_recharge" text    
+    When I observe the "Generate Generate Instructions" button
+		And I click on the "Generate Generate Instructions" button
+  	And "Engagement Rules" Instruction field is clicked
+  	When I observe the "Clear Prompt" button
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "1" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "2" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "3" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "4" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "5" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "6" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "7" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "8" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "9" with character count as "10000"
+  	And I click on the "Add" button
+  	And text entered in the Instruction field of "10" with character count as "10000"
+  	And I click on the "Save" button
+  	And error text message should be displayed as "Maximum 100000 characters limit exceeded"
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "10"
+  	And I click on the "Add" button
+  	And I click on the "Save" button
+  	And error text message should be displayed as "Minimum 25 characters are required"
+  	And clear prompt button is clicked
+  	And closing the error Prompt
+  	And text "Clear Prompt" is not visible
+  	Then the user should be able to logout the application
+  	
+  @tc_Enhanced_Instructions_Addition_UI_39 @tc_Enhanced_Instructions_Addition_UI_40 @tc_Enhanced_Instructions_Addition_UI_41 @tc_Enhanced_Instructions_Addition_UI_42 @regression @functional
+  Scenario: To verify New / returning user able to view the Save Button will be disabled Save Button For new & Returning user: It will be in disabled stated if user didn’t make any change. Will become enabled when user starts editing   @tc_Enhanced_Instructions_Addition_UI_39 @tc_Enhanced_Instructions_Addition_UI_40 @tc_Enhanced_Instructions_Addition_UI_41 @tc_Enhanced_Instructions_Addition_UI_42 @regression @functional
+   Given I click on the "Add Skill" button 
+    When I enter "Assistant" in the "Name" Field
+    Then it should accept the character with Agent name Field
+    When I enter "Your smart travel companion for seamless trip planning and exploration. Get personalized itineraries, real-time updates, booking assistance, local recommendations, packing lists, and more—all in one place. Whether you’re traveling for work or adventure, the Travel Assistant makes every journey easier and more enjoyable." in the "Description" Field
+    Then it should accept the character with Agent name Field
+    And I click on the "Base Template (Optional)" dropdown
+    And I click on the "Travel Assistant Agent" text
+    And I click on the "Select Intent" dropdown
+    And I click on the "Flight_Booking" text
+		And I click on the "Clear" button
+		And I click on the "Select Intent" dropdown
+    And I click on the "mobile_recharge" text    
+    When I observe the "Generate Generate Instructions" button
+		And I click on the "Generate Generate Instructions" button
+  	And "Engagement Rules" Instruction field is clicked
+  	When I observe the "Clear Prompt" button
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character count as "10"
+  	And I click on the "Add" button
+  	And I click on the "Save" button
+  	And error text message should be displayed as "Minimum 25 characters are required"
+  	Then verify "Save" button is disabled
+  	And text entered in the Instruction field of "0" with character as "Initiate the conversation by asking for the user's preferred travel date."
+  	Then verify "Save" button is enabled
+  	And I click on the "Save" button
+  	And I observe the "Initiate the conversation by asking for the user's preferred travel date." text is displayed
+  	Then the user should be able to logout the application
+  
+  @tc_Enhanced_Instructions_Addition_UI_44 @tc_Enhanced_Instructions_Addition_UI_46 @regression @functional
+  Scenario: To verify user able to delete text box when data type returned is list @tc_Enhanced_Instructions_Addition_UI_44 @tc_Enhanced_Instructions_Addition_UI_46 @regression @functional
+  Given I click on the "Add Skill" button 
+    When I enter "Assistant" in the "Name" Field
+    Then it should accept the character with Agent name Field
+    When I enter "Your smart travel companion for seamless trip planning and exploration. Get personalized itineraries, real-time updates, booking assistance, local recommendations, packing lists, and more—all in one place. Whether you’re traveling for work or adventure, the Travel Assistant makes every journey easier and more enjoyable." in the "Description" Field
+    Then it should accept the character with Agent name Field
+    And I click on the "Base Template (Optional)" dropdown
+    And I click on the "Travel Assistant Agent" text
+    And I click on the "Select Intent" dropdown
+    And I click on the "Flight_Booking" text
+		And I click on the "Clear" button
+		And I click on the "Select Intent" dropdown
+    And I click on the "mobile_recharge" text    
+    When I observe the "Generate Generate Instructions" button
+		And I click on the "Generate Generate Instructions" button
+  	And "Engagement Rules" Instruction field is clicked
+  	And click on the delete button in the text box in the field has multiple text box
+  	When I observe the "Clear Prompt" button
+  	And clear prompt button is clicked
+  	And text entered in the Instruction field of "0" with character as "Initiate the conversation by asking for the user's preferred travel date."
+  	Then verify "Save" button is enabled
+  	And I click on the "Save" button
+  	And I observe the "Initiate the conversation by asking for the user's preferred travel date." text is displayed
+  	Then the user should be able to logout the application
